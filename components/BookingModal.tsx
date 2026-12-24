@@ -37,7 +37,7 @@ export function BookingModal({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader className="mb-5 pr-8">
-          <p className="text-xs font-medium uppercase tracking-[0.14em] text-brass">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-terracotta">
             Direct Reservation Desk
           </p>
           <DialogTitle>Check availability &amp; enquire</DialogTitle>
@@ -47,11 +47,10 @@ export function BookingModal({
           </DialogDescription>
         </DialogHeader>
 
-        {/* Instant Stay Summary + Fast WhatsApp Action when initiated from Hero Bar or Room */}
         {hasStayDates && (
-          <div className="mb-6 bg-sand/55 border border-ink/12 px-4 py-3.5 rounded-[4px] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="mb-6 bg-ivory border border-espresso/12 px-4 py-3.5 rounded-[5px] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="text-xs sm:text-[13px] text-ink leading-relaxed">
-              <p className="font-medium">
+              <p className="font-semibold">
                 {formatDisplayDate(initialDraft!.checkIn!)} &rarr;{" "}
                 {formatDisplayDate(initialDraft!.checkOut!)}
                 {nights > 0 && (
@@ -76,12 +75,9 @@ export function BookingModal({
               href={buildQuickWhatsAppUrl(initialDraft ?? {})}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 shrink-0 bg-walnut text-ivory px-4 py-2.5 rounded-[4px] text-xs font-medium transition-colors duration-300 hover:bg-walnut-deep"
+              className="inline-flex items-center justify-center gap-2 shrink-0 bg-terracotta text-ivory px-4 py-2.5 rounded-[5px] text-xs font-medium transition-colors duration-300 hover:bg-terracotta-dark"
             >
-              <MessageCircle
-                className="h-3.5 w-3.5 text-brass-light"
-                aria-hidden="true"
-              />
+              <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
               WhatsApp Desk
             </a>
           </div>

@@ -1,86 +1,79 @@
-import Image from "next/image";
-import { HOTEL_INFO } from "@/lib/hotel-data";
-import { FiveArrowzCrestDivider } from "@/components/FiveArrowzMotif";
-import { EditorialImageReveal } from "@/components/EditorialImageReveal";
+import { BedDouble, Clock, Plane } from "lucide-react";
+
+const EXPERIENCE_HIGHLIGHTS = [
+  {
+    title: "Airport Convenience",
+    description:
+      "Conveniently positioned on Andheri-Kurla Road near Mumbai International Airport.",
+    icon: Plane,
+  },
+  {
+    title: "24-Hour Hospitality",
+    description:
+      "Round-the-clock front desk and room service, always at your service.",
+    icon: Clock,
+  },
+  {
+    title: "Comfortable Rooms",
+    description:
+      "Well-appointed, air-conditioned rooms designed for a restful stay.",
+    icon: BedDouble,
+  },
+] as const;
 
 export function AboutSection() {
   return (
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="bg-ivory text-ink pt-16 sm:pt-20 pb-20 sm:pb-28 lg:pb-32"
+      className="bg-ivory text-ink pt-20 sm:pt-24 lg:pt-28 pb-16 sm:pb-20 lg:pb-24"
     >
-      <FiveArrowzCrestDivider
-        label="Sakinaka, Mumbai"
-        tone="light"
-        className="mb-14 sm:mb-20"
-      />
+      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* Left: Experience Label + Display Heading + Terracotta Accent Bar */}
+          <div className="lg:col-span-6 space-y-5 lg:pr-8">
+            <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-terracotta">
+              The Five Arrowz Experience
+            </p>
 
-      <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-14">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left: Vertical Architectural Room Photograph */}
-          <div className="lg:col-span-5">
-            <figure className="space-y-3.5">
-              <EditorialImageReveal className="relative aspect-[4/5] w-full bg-sand">
-                <Image
-                  src="/assets/images/room-bed-wide.jpg"
-                  alt="Air-conditioned guest room at Five Arrowz Hotel Sakinaka featuring walnut panelling, upholstered headboard, and warm bedside sconces"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover object-center"
-                />
-              </EditorialImageReveal>
-              <figcaption className="flex items-center justify-between gap-4 text-xs text-taupe">
-                <span>Safed Pool, Andheri-Kurla Road</span>
-                <span className="text-ink/75">Guest Room</span>
-              </figcaption>
-            </figure>
-          </div>
-
-          {/* Right: Editorial Dossier on Warm Ivory */}
-          <div className="lg:col-span-6 lg:col-start-7 lg:pt-8 space-y-8">
             <h2
               id="about-heading"
-              className="font-editorial text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.08] tracking-[-0.015em] text-ink heading-balance"
+              className="font-editorial text-4xl sm:text-5xl lg:text-[50px] font-normal leading-[1.1] tracking-[-0.015em] text-ink heading-balance"
             >
-              A quiet address on Andheri-Kurla Road
+              Comfort, Convenience, &amp; Warm Hospitality
             </h2>
 
-            <div className="space-y-5 text-[15px] sm:text-base leading-[1.82] text-ink/85 max-w-xl body-pretty">
-              <p>
-                Five Arrowz Hotel sits at Ahuja Center in Sakinaka, positioned
-                for business travellers, visiting families, and guests arriving
-                through Mumbai&apos;s International Airport.
-              </p>
-              <p className="text-taupe">
-                Inside, natural walnut panelling and calm air-conditioned rooms
-                meet practical round-the-clock hospitality — a 24-hour front
-                desk, room service, free Wi-Fi, laundry care, travel assistance,
-                and airport pickup support.
-              </p>
-            </div>
+            <div
+              aria-hidden="true"
+              className="h-[2px] w-12 bg-terracotta pt-0"
+            />
+          </div>
 
-            {/* Minimal Architectural Key-Facts Baseline */}
-            <dl className="pt-8 border-t border-ink/14 grid grid-cols-3 gap-6 max-w-lg">
-              <div>
-                <dt className="text-xs font-medium text-taupe">Check-in</dt>
-                <dd className="font-editorial text-2xl sm:text-[28px] text-ink mt-1.5">
-                  {HOTEL_INFO.checkIn}
-                </dd>
-              </div>
-              <div className="border-l border-ink/12 pl-6">
-                <dt className="text-xs font-medium text-taupe">Check-out</dt>
-                <dd className="font-editorial text-2xl sm:text-[28px] text-ink mt-1.5">
-                  {HOTEL_INFO.checkOut}
-                </dd>
-              </div>
-              <div className="border-l border-ink/12 pl-6">
-                <dt className="text-xs font-medium text-taupe">Categories</dt>
-                <dd className="font-editorial text-2xl sm:text-[28px] text-brass mt-1.5">
-                  Five Tiers
-                </dd>
-              </div>
-            </dl>
+          {/* Right: Three Concise Highlights Separated by Subtle Vertical Divider */}
+          <div className="lg:col-span-6 lg:border-l lg:border-gold/45 lg:pl-12 xl:pl-14">
+            <ul className="space-y-6 sm:space-y-7">
+              {EXPERIENCE_HIGHLIGHTS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <li key={item.title} className="flex items-start gap-5">
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold/55 text-gold mt-0.5"
+                    >
+                      <Icon className="h-[18px] w-[18px]" strokeWidth={1.5} />
+                    </span>
+                    <div className="space-y-1">
+                      <h3 className="font-sans text-[15px] sm:text-base font-semibold text-ink leading-snug">
+                        {item.title}
+                      </h3>
+                      <p className="text-sm text-taupe leading-relaxed body-pretty">
+                        {item.description}
+                      </p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </div>
       </div>

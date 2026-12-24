@@ -25,7 +25,7 @@ const dmSans = DM_Sans({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#342820",
+  themeColor: "#29160E",
   width: "device-width",
   initialScale: 1,
 };
@@ -57,9 +57,9 @@ export const metadata: Metadata = {
       "A comfortable and convenient stay in Sakinaka, Andheri-Kurla Road, Mumbai. Air-conditioned rooms, 24-hour front desk, airport transfer, free Wi-Fi, and complimentary breakfast.",
     images: [
       {
-        url: "/assets/images/og-image.jpg",
-        width: 1200,
-        height: 630,
+        url: "/assets/images/hero-bedroom.webp",
+        width: 1600,
+        height: 900,
         alt: "Five Arrowz Hotel Mumbai guest room interior",
       },
     ],
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
     title: "Five Arrowz Hotel, Mumbai — Close to International Airport",
     description:
       "Comfortable air-conditioned accommodation in Sakinaka, Andheri-Kurla Road, close to Mumbai International Airport.",
-    images: ["/assets/images/og-image.jpg"],
+    images: ["/assets/images/hero-bedroom.webp"],
   },
   robots: {
     index: true,
@@ -101,7 +101,7 @@ function buildHotelJsonLd() {
     description:
       "Five Arrowz Hotel is located in Sakinaka on Andheri-Kurla Road, Mumbai, offering well-appointed air-conditioned rooms close to Mumbai International Airport.",
     url: SITE_URL,
-    image: `${SITE_URL}/assets/images/og-image.jpg`,
+    image: `${SITE_URL}/assets/images/hero-bedroom.webp`,
     logo: `${SITE_URL}/assets/images/logo.png`,
     telephone: HOTEL_INFO.phones.map((p) => p.display),
     email: HOTEL_INFO.email,
@@ -129,7 +129,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${newsreader.variable} ${dmSans.variable} bg-ivory`}
+      className={`${newsreader.variable} ${dmSans.variable} bg-espresso`}
     >
       <body className="font-sans bg-ivory text-ink antialiased">
         <script

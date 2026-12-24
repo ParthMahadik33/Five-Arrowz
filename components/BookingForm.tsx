@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
+  ArrowRight,
   Check,
   Copy,
   Mail,
@@ -11,7 +12,6 @@ import {
   Phone,
   RotateCcw,
 } from "lucide-react";
-import { DirectionalCue } from "@/components/FiveArrowzMotif";
 import {
   bookingEnquirySchema,
   ROOM_PREFERENCE_OPTIONS,
@@ -20,7 +20,6 @@ import {
 } from "@/lib/validations";
 import {
   addDaysIso,
-  calculateNights,
   formatDisplayDate,
   formatGuestSummary,
   getDefaultBookingDates,
@@ -124,8 +123,8 @@ export function BookingForm({
   if (prepared) {
     return (
       <div className="space-y-6">
-        <div className="border-t border-b border-ink/15 py-6 space-y-4">
-          <p className="text-xs font-medium uppercase tracking-[0.14em] text-brass">
+        <div className="border-t border-b border-ink/14 py-5 space-y-4">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-terracotta">
             {prepared.mode === "api"
               ? "Enquiry Submitted"
               : "Enquiry Summary Ready — Direct Desk Confirmation"}
@@ -177,34 +176,33 @@ export function BookingForm({
           </dl>
         </div>
 
-        {/* Primary Honest Direct Enquiry Actions: WhatsApp + Email + Copy */}
-        <div className="flex flex-wrap items-center gap-3.5">
+        <div className="flex flex-wrap items-center gap-3">
           <a
             href={prepared.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 bg-walnut text-ivory px-6 py-3.5 rounded-[5px] text-sm font-medium transition-colors duration-300 hover:bg-walnut-deep"
+            className="inline-flex items-center gap-2.5 bg-terracotta text-ivory px-6 py-3 rounded-[5px] text-sm font-medium transition-colors duration-300 hover:bg-terracotta-dark"
           >
-            <MessageCircle className="h-4 w-4 text-brass-light" aria-hidden="true" />
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
             Enquire via WhatsApp
           </a>
 
           <a
             href={prepared.mailtoUrl}
-            className="inline-flex items-center gap-2.5 border border-ink/25 px-5 py-3.5 rounded-[5px] text-sm font-medium text-ink transition-colors duration-300 hover:border-brass hover:text-brass"
+            className="inline-flex items-center gap-2.5 border border-ink/25 px-5 py-3 rounded-[5px] text-sm font-medium text-ink transition-colors duration-300 hover:border-espresso hover:bg-espresso hover:text-ivory"
           >
-            <Mail className="h-4 w-4 text-taupe" aria-hidden="true" />
+            <Mail className="h-4 w-4" aria-hidden="true" />
             Send via Email
           </a>
 
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-2 border border-ink/18 px-4 py-3.5 rounded-[5px] text-sm font-medium text-taupe transition-colors duration-300 hover:border-ink/40 hover:text-ink cursor-pointer"
+            className="inline-flex items-center gap-2 border border-ink/18 px-4 py-3 rounded-[5px] text-sm font-medium text-taupe transition-colors duration-300 hover:border-ink/40 hover:text-ink cursor-pointer"
           >
             {copied ? (
               <>
-                <Check className="h-4 w-4 text-brass" aria-hidden="true" />
+                <Check className="h-4 w-4 text-terracotta" aria-hidden="true" />
                 Copied
               </>
             ) : (
@@ -221,16 +219,16 @@ export function BookingForm({
             <span className="font-medium text-taupe">Call Front Desk:</span>
             <a
               href={prepared.primaryPhoneHref}
-              className="inline-flex items-center gap-1.5 text-ink hover:text-brass transition-colors"
+              className="inline-flex items-center gap-1.5 text-ink hover:text-terracotta transition-colors"
             >
-              <Phone className="h-3.5 w-3.5 text-brass" aria-hidden="true" />
+              <Phone className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
               {prepared.primaryPhoneDisplay}
             </a>
             <a
               href={prepared.secondaryPhoneHref}
-              className="inline-flex items-center gap-1.5 text-ink hover:text-brass transition-colors"
+              className="inline-flex items-center gap-1.5 text-ink hover:text-terracotta transition-colors"
             >
-              <Phone className="h-3.5 w-3.5 text-brass" aria-hidden="true" />
+              <Phone className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
               {prepared.secondaryPhoneDisplay}
             </a>
           </div>
@@ -238,7 +236,7 @@ export function BookingForm({
           <button
             type="button"
             onClick={() => setPrepared(null)}
-            className="inline-flex items-center gap-1.5 text-brass hover:text-ink transition-colors self-start sm:self-auto cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-terracotta hover:text-ink transition-colors self-start sm:self-auto cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             Edit Enquiry
@@ -249,9 +247,9 @@ export function BookingForm({
   }
 
   const inputBase =
-    "w-full bg-transparent border-0 border-b border-ink/22 px-0 py-2.5 text-sm text-ink placeholder:text-taupe/70 transition-colors duration-300 focus:border-brass focus:outline-none";
+    "w-full bg-transparent border-0 border-b border-ink/22 px-0 py-2.5 text-sm text-ink placeholder:text-taupe/70 transition-colors duration-300 focus:border-terracotta focus:outline-none";
   const labelBase = "block text-xs font-medium text-taupe mb-1";
-  const errorClass = "mt-1.5 text-xs text-[#9A4A2E]";
+  const errorClass = "mt-1.5 text-xs text-terracotta";
 
   return (
     <form
@@ -270,7 +268,7 @@ export function BookingForm({
             autoComplete="name"
             placeholder="Your full name"
             aria-invalid={Boolean(errors.fullName)}
-            className={cn(inputBase, errors.fullName && "border-[#9A4A2E]")}
+            className={cn(inputBase, errors.fullName && "border-terracotta")}
             {...register("fullName")}
           />
           {errors.fullName && (
@@ -290,7 +288,7 @@ export function BookingForm({
             autoComplete="tel"
             placeholder="+91 98XXX XXXXX"
             aria-invalid={Boolean(errors.phone)}
-            className={cn(inputBase, errors.phone && "border-[#9A4A2E]")}
+            className={cn(inputBase, errors.phone && "border-terracotta")}
             {...register("phone")}
           />
           {errors.phone && (
@@ -311,7 +309,7 @@ export function BookingForm({
             type="date"
             min={todayIso || undefined}
             aria-invalid={Boolean(errors.checkIn)}
-            className={cn(inputBase, errors.checkIn && "border-[#9A4A2E]")}
+            className={cn(inputBase, errors.checkIn && "border-terracotta")}
             {...register("checkIn")}
           />
           {errors.checkIn && (
@@ -328,9 +326,11 @@ export function BookingForm({
           <input
             id={`${idPrefix}-checkOut`}
             type="date"
-            min={checkInValue ? addDaysIso(checkInValue, 1) : todayIso || undefined}
+            min={
+              checkInValue ? addDaysIso(checkInValue, 1) : todayIso || undefined
+            }
             aria-invalid={Boolean(errors.checkOut)}
-            className={cn(inputBase, errors.checkOut && "border-[#9A4A2E]")}
+            className={cn(inputBase, errors.checkOut && "border-terracotta")}
             {...register("checkOut")}
           />
           {errors.checkOut && (
@@ -352,7 +352,7 @@ export function BookingForm({
             min={1}
             max={16}
             aria-invalid={Boolean(errors.adults)}
-            className={cn(inputBase, errors.adults && "border-[#9A4A2E]")}
+            className={cn(inputBase, errors.adults && "border-terracotta")}
             {...register("adults")}
           />
           {errors.adults && (
@@ -372,7 +372,7 @@ export function BookingForm({
             min={0}
             max={12}
             aria-invalid={Boolean(errors.children)}
-            className={cn(inputBase, errors.children && "border-[#9A4A2E]")}
+            className={cn(inputBase, errors.children && "border-terracotta")}
             {...register("children")}
           />
           {errors.children && (
@@ -391,13 +391,13 @@ export function BookingForm({
             aria-invalid={Boolean(errors.roomPreference)}
             className={cn(
               inputBase,
-              "bg-ivory cursor-pointer",
-              errors.roomPreference && "border-[#9A4A2E]"
+              "bg-paper cursor-pointer",
+              errors.roomPreference && "border-terracotta"
             )}
             {...register("roomPreference")}
           >
             {ROOM_PREFERENCE_OPTIONS.map((option) => (
-              <option key={option} value={option} className="bg-ivory text-ink">
+              <option key={option} value={option} className="bg-paper text-ink">
                 {option}
               </option>
             ))}
@@ -438,12 +438,16 @@ export function BookingForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="group inline-flex items-center justify-between gap-6 min-w-[236px] h-[52px] px-7 rounded-[5px] bg-walnut text-ivory font-sans text-[15px] font-medium transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-walnut-deep active:scale-[0.985] disabled:opacity-60 cursor-pointer"
+          className="group inline-flex items-center justify-center gap-3 min-w-[220px] h-[50px] px-7 rounded-[5px] bg-terracotta text-ivory font-sans text-sm font-medium transition-colors duration-300 hover:bg-terracotta-dark active:scale-[0.985] disabled:opacity-60 cursor-pointer"
         >
           <span>
             {isSubmitting ? "Preparing Enquiry..." : "Review Stay Enquiry"}
           </span>
-          <DirectionalCue className="text-brass-light group-hover:translate-x-1" />
+          <ArrowRight
+            className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+            strokeWidth={1.8}
+            aria-hidden="true"
+          />
         </button>
 
         <p className="text-xs text-taupe leading-relaxed">

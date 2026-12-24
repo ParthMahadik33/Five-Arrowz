@@ -17,7 +17,7 @@ const DialogOverlay = React.forwardRef<
   <DialogPrimitive.Overlay
     ref={ref}
     className={cn(
-      "fixed inset-0 z-50 bg-walnut-deep/70 backdrop-blur-sm transition-opacity duration-300 data-[state=open]:opacity-100 data-[state=closed]:opacity-0",
+      "fixed inset-0 z-50 bg-espresso-deep/75 backdrop-blur-sm transition-opacity duration-300 data-[state=open]:opacity-100 data-[state=closed]:opacity-0",
       className
     )}
     {...props}
@@ -35,7 +35,7 @@ const DialogContent = React.forwardRef<
       ref={ref}
       data-lenis-prevent
       className={cn(
-        "fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-xl max-h-[90svh] -translate-x-1/2 -translate-y-1/2 overflow-y-auto bg-ivory border border-walnut/15 p-6 sm:p-10 text-ink shadow-[0_24px_64px_rgba(36,27,21,0.28)] rounded-[6px] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none",
+        "fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-xl max-h-[90svh] -translate-x-1/2 -translate-y-1/2 overflow-y-auto bg-paper border border-espresso/15 p-6 sm:p-10 text-ink shadow-[0_24px_64px_rgba(29,15,9,0.34)] rounded-[6px] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none",
         className
       )}
       {...props}
@@ -43,7 +43,7 @@ const DialogContent = React.forwardRef<
       {children}
       <DialogPrimitive.Close
         aria-label="Close modal"
-        className="absolute right-5 top-5 inline-flex h-9 w-9 items-center justify-center text-taupe transition-colors duration-300 hover:text-ink focus-visible:outline-2 focus-visible:outline-brass cursor-pointer"
+        className="absolute right-5 top-5 inline-flex h-9 w-9 items-center justify-center text-taupe transition-colors duration-300 hover:text-ink focus-visible:outline-2 focus-visible:outline-gold cursor-pointer"
       >
         <X className="h-5 w-5" strokeWidth={1.5} />
       </DialogPrimitive.Close>

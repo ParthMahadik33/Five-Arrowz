@@ -1,113 +1,122 @@
+import Image from "next/image";
+import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { HOTEL_INFO } from "@/lib/hotel-data";
-import {
-  DirectionalCue,
-  FiveArrowzCrestDivider,
-} from "@/components/FiveArrowzMotif";
 
 export function LocationSection() {
   return (
     <section
-      id="location"
+      id="contact"
       aria-labelledby="location-heading"
-      className="bg-sand text-ink pt-16 sm:pt-20 pb-24 sm:pb-32 lg:pb-36"
+      className="relative bg-ivory text-ink overflow-hidden"
     >
-      <FiveArrowzCrestDivider
-        label="Safed Pool · Andheri-Kurla Road"
-        tone="light"
-        className="mb-14 sm:mb-20"
-      />
+      <div id="location" className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+        {/* Left: Full-Bleed Golden-Hour Mumbai Airport Visual Fading Smoothly Into Warm Cream */}
+        <div className="relative lg:col-span-4 min-h-[240px] sm:min-h-[280px] lg:min-h-[300px]">
+          <Image
+            src="/assets/images/location-airport.webp"
+            alt="Mumbai International Airport architectural canopy at golden hour representing Five Arrowz Hotel's convenient airport connectivity"
+            fill
+            sizes="(max-width: 1024px) 100vw, 35vw"
+            className="object-cover object-left"
+          />
+          {/* Smooth right fade into warm ivory canvas on desktop & bottom fade on mobile */}
+          <div
+            aria-hidden="true"
+            className="hidden lg:block absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(90deg, rgba(244,232,216,0) 45%, rgba(244,232,216,0.75) 82%, rgba(244,232,216,1) 100%)",
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="lg:hidden absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(244,232,216,0) 55%, rgba(244,232,216,1) 100%)",
+            }}
+          />
+        </div>
 
-      <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-14">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left: Warm-Toned Natural Map Embed */}
-          <div className="lg:col-span-7 order-2 lg:order-1">
-            <div className="relative aspect-[16/11] w-full overflow-hidden bg-ivory border border-ink/12">
-              <iframe
-                title="Five Arrowz Hotel Sakinaka Mumbai Map Location"
-                src={HOTEL_INFO.mapsEmbedUrl}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="h-full w-full border-0 sepia-[0.22] saturate-[0.72] contrast-[0.96] transition-all duration-700 hover:sepia-[0.05] hover:saturate-100"
-              />
-            </div>
-            <p className="mt-3.5 text-xs text-taupe leading-relaxed">
-              Map indicates Safed Pool along Andheri-Kurla Road in Sakinaka,
-              Mumbai. Call reception ahead of arrival for directions or airport
-              pickup coordination.
-            </p>
-          </div>
-
-          {/* Right: Editorial Coordinates & Verified Address Dossier */}
-          <div className="lg:col-span-5 order-1 lg:order-2 space-y-8 lg:pt-2">
-            <div className="space-y-4">
+        {/* Center + Right: Location Heading, Verified Address/Phone/Email & View on Map CTA */}
+        <div className="lg:col-span-8 mx-auto w-full max-w-[1000px] px-5 sm:px-8 lg:px-10 py-12 sm:py-14 lg:py-16 flex items-center">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-6 items-center w-full">
+            {/* Heading */}
+            <div className="md:col-span-5 space-y-2.5">
+              <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-terracotta">
+                Our Location
+              </p>
               <h2
                 id="location-heading"
-                className="font-editorial text-4xl sm:text-5xl lg:text-[50px] font-normal leading-[1.08] tracking-[-0.015em] text-ink heading-balance"
+                className="font-editorial text-3xl sm:text-4xl lg:text-[38px] font-normal leading-[1.12] tracking-[-0.015em] text-ink heading-balance"
               >
-                Sakinaka, close to the International Airport
+                Well Connected To The City, And The World.
               </h2>
-              <p className="text-sm sm:text-[15px] leading-[1.82] text-ink/78 body-pretty">
-                Positioned at Ahuja Center opposite Dattani Plaza near MTNL, the
-                hotel connects guests directly with Andheri-Kurla Road and
-                Mumbai&apos;s international air corridor.
-              </p>
             </div>
 
-            <dl className="space-y-6 border-t border-ink/14 pt-7">
-              <div>
-                <dt className="text-xs font-medium text-taupe mb-1.5">
-                  Address
-                </dt>
-                <dd>
-                  <address className="not-italic text-sm sm:text-[15px] text-ink leading-[1.75]">
-                    {HOTEL_INFO.address}
-                  </address>
-                </dd>
+            {/* Verified Contact Details */}
+            <div className="md:col-span-5 space-y-3.5 text-sm text-ink/90">
+              <div className="flex items-start gap-3">
+                <MapPin
+                  className="h-4 w-4 shrink-0 mt-1 text-gold"
+                  strokeWidth={1.6}
+                  aria-hidden="true"
+                />
+                <address className="not-italic leading-relaxed">
+                  {HOTEL_INFO.address}
+                </address>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-1">
-                <div>
-                  <dt className="text-xs font-medium text-taupe mb-1.5">
-                    Telephone
-                  </dt>
-                  <dd className="flex flex-col gap-1 text-sm sm:text-[15px]">
-                    {HOTEL_INFO.phones.map((phone) => (
+              <div className="flex items-start gap-3">
+                <Phone
+                  className="h-4 w-4 shrink-0 mt-0.5 text-gold"
+                  strokeWidth={1.6}
+                  aria-hidden="true"
+                />
+                <div className="flex flex-wrap gap-x-2 gap-y-1">
+                  {HOTEL_INFO.phones.map((phone, idx) => (
+                    <span key={phone.raw} className="inline-flex items-center">
+                      {idx > 0 && <span className="mr-2 text-taupe">/</span>}
                       <a
-                        key={phone.raw}
                         href={phone.href}
-                        className="text-ink hover:text-brass transition-colors w-fit"
+                        className="hover:text-terracotta transition-colors"
                       >
                         {phone.display}
                       </a>
-                    ))}
-                  </dd>
-                </div>
-
-                <div>
-                  <dt className="text-xs font-medium text-taupe mb-1.5">
-                    Email
-                  </dt>
-                  <dd className="text-sm sm:text-[15px]">
-                    <a
-                      href={HOTEL_INFO.emailHref}
-                      className="text-ink hover:text-brass transition-colors break-all"
-                    >
-                      {HOTEL_INFO.email}
-                    </a>
-                  </dd>
+                    </span>
+                  ))}
                 </div>
               </div>
-            </dl>
 
-            <div className="pt-2">
+              <div className="flex items-start gap-3">
+                <Mail
+                  className="h-4 w-4 shrink-0 mt-0.5 text-gold"
+                  strokeWidth={1.6}
+                  aria-hidden="true"
+                />
+                <a
+                  href={HOTEL_INFO.emailHref}
+                  className="hover:text-terracotta transition-colors break-all"
+                >
+                  {HOTEL_INFO.email}
+                </a>
+              </div>
+            </div>
+
+            {/* View on Map CTA */}
+            <div className="md:col-span-2 md:flex md:justify-end">
               <a
                 href={HOTEL_INFO.mapsDirectionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-3.5 text-sm font-medium text-ink transition-colors duration-300 hover:text-brass"
+                className="group inline-flex items-center gap-2 border border-gold text-ink px-4 py-2.5 rounded-[5px] text-xs font-medium transition-colors duration-300 hover:bg-espresso hover:text-ivory hover:border-espresso whitespace-nowrap"
               >
-                <span>Directions on Google Maps</span>
-                <DirectionalCue className="text-brass group-hover:translate-x-1.5" />
+                <span>View on Map</span>
+                <ArrowRight
+                  className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5"
+                  strokeWidth={1.8}
+                  aria-hidden="true"
+                />
               </a>
             </div>
           </div>

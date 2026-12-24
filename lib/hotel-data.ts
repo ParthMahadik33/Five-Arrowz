@@ -233,57 +233,56 @@ export interface GalleryItem {
   alt: string;
   caption: string;
   detail: string;
-  aspect: "wide" | "tall" | "standard";
-  isVideo?: boolean;
+  isConceptual?: boolean;
 }
 
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
-    id: "signature-suite",
+    id: "real-guest-room",
     src: "/assets/images/room-signature.jpg",
-    alt: "Five Arrowz Hotel guest room showing plush bedding, warm wood panelling, halo bedside sconce, and work desk",
-    caption: "Warm Walnut & Soft Neutrals",
-    detail: "Guest Room Interior",
-    aspect: "wide",
+    alt: "Actual guest room interior at Five Arrowz Hotel Sakinaka showing crisp white bedding, dark brown cushions, warm walnut panelling, and work desk",
+    caption: "Guest Room Interior",
+    detail: "Hotel Photograph",
+    isConceptual: false,
   },
   {
-    id: "bed-symmetrical",
+    id: "dining-lounge",
+    src: "/assets/images/gallery-dining.webp",
+    alt: "Conceptual dining and breakfast lounge inspired by Five Arrowz Hotel warm walnut and cream material palette",
+    caption: "Dining & Breakfast Space",
+    detail: "Conceptual Interior Preview",
+    isConceptual: true,
+  },
+  {
+    id: "reception-lobby",
+    src: "/assets/images/gallery-lobby.webp",
+    alt: "Conceptual boutique hotel reception lobby featuring veined cream marble desk and warm walnut wall panelling",
+    caption: "Reception & Welcome Desk",
+    detail: "Conceptual Interior Preview",
+    isConceptual: true,
+  },
+  {
+    id: "real-bed-wide",
     src: "/assets/images/room-bed-wide.jpg",
-    alt: "Symmetrical view of upholstered grey headboard, concealed cove illumination, twin wall sconces, and bedside direct-dial telephone",
+    alt: "Actual Five Arrowz Hotel bedroom view with upholstered headboard, twin circular bedside sconces, and direct-dial telephone",
     caption: "Evening Cove Illumination",
-    detail: "Headboard & Bedside Comfort",
-    aspect: "standard",
+    detail: "Hotel Photograph",
+    isConceptual: false,
   },
   {
-    id: "sconce-detail",
-    src: "/assets/images/room-sconce-detail.jpg",
-    alt: "Close-up of sculptural circular bedside lamp, walnut side table, and in-room direct dialling telephone",
-    caption: "Architectural Lighting & Direct Dial",
-    detail: "Bedside Detail",
-    aspect: "tall",
-  },
-  {
-    id: "workspace-corner",
+    id: "real-workspace",
     src: "/assets/images/room-workspace.jpg",
-    alt: "In-room walnut desk and chocolate velvet chair beside floor-to-ceiling drapery",
-    caption: "Dedicated Work Corner",
-    detail: "Business & Transit Utility",
-    aspect: "standard",
+    alt: "Actual guest room desk corner with warm walnut table, velvet chair, and full-length curtains at Five Arrowz Hotel",
+    caption: "In-Room Work Corner",
+    detail: "Hotel Photograph",
+    isConceptual: false,
   },
   {
-    id: "headboard-linens",
-    src: "/assets/images/room-headboard.jpg",
-    alt: "Crisp white hotel linens with dark chocolate accent cushions against a soft upholstered headboard",
-    caption: "Restful Linens & Quiet Textures",
-    detail: "Sleep Sanctuary",
-    aspect: "standard",
-  },
-  {
-    id: "desk-detail",
-    src: "/assets/images/room-desk-detail.jpg",
-    alt: "Warm wooden panelling, bedside circular light, and upholstered desk seating",
-    caption: "Tailored Woodwork",
-    detail: "Interior Craft",
-    aspect: "wide",
+    id: "real-sconce-detail",
+    src: "/assets/images/room-sconce-detail.jpg",
+    alt: "Close-up of actual Five Arrowz Hotel circular bedside light and in-room telephone",
+    caption: "Bedside Lighting & Direct Dial",
+    detail: "Hotel Photograph",
+    isConceptual: false,
   },
 ];

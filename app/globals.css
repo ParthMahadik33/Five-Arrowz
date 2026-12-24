@@ -1,16 +1,21 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Contemporary Material Hospitality Palette */
-  --color-ivory: #f1ece3;
-  --color-sand: #ded3c3;
-  --color-taupe: #81776a;
-  --color-walnut: #342820;
-  --color-walnut-deep: #241b15;
-  --color-brass: #a88755;
-  --color-brass-dark: #8f7043;
-  --color-brass-light: #c8ab7c;
-  --color-ink: #302820;
+  /* Approved Five Arrowz Hospitality Palette */
+  --color-espresso: #29160e;
+  --color-espresso-deep: #1d0f09;
+  --color-chocolate: #3a2115;
+  --color-ivory: #f4e8d8;
+  --color-cream: #ede0ce;
+  --color-paper: #faf4ec;
+  --color-terracotta: #a8492b;
+  --color-terracotta-dark: #8e3b21;
+  --color-gold: #b58a4d;
+  --color-gold-soft: #d4aa70;
+  --color-gold-pale: #e5c293;
+  --color-ink: #291b14;
+  --color-taupe: #6e5b4d;
+  --color-taupe-light: #c8b6a4;
 
   /* Editorial Typography Tokens */
   --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
@@ -19,18 +24,18 @@
 
 :root {
   color-scheme: light;
-  --surface-ivory: #f1ece3;
-  --surface-sand: #ded3c3;
-  --surface-walnut: #342820;
-  --surface-walnut-deep: #241b15;
-  --accent-brass: #a88755;
-  --accent-brass-light: #c8ab7c;
-  --ink-primary: #302820;
-  --ink-muted: #81776a;
+  --surface-espresso: #29160e;
+  --surface-chocolate: #3a2115;
+  --surface-ivory: #f4e8d8;
+  --surface-cream: #ede0ce;
+  --accent-terracotta: #a8492b;
+  --accent-gold: #b58a4d;
+  --ink-primary: #291b14;
+  --ink-muted: #6e5b4d;
 }
 
 html {
-  background-color: var(--surface-ivory);
+  background-color: var(--surface-espresso);
   color: var(--ink-primary);
   scroll-behavior: auto;
   overflow-x: clip;
@@ -46,17 +51,15 @@ body {
 }
 
 ::selection {
-  background-color: rgba(168, 135, 85, 0.24);
-  color: #302820;
+  background-color: rgba(168, 73, 43, 0.2);
+  color: #291b14;
 }
 
-/* Focus accessibility */
 :focus-visible {
-  outline: 2px solid #a88755;
+  outline: 2px solid #b58a4d;
   outline-offset: 3px;
 }
 
-/* Reusable editorial typography & surface helpers */
 .font-editorial {
   font-family: var(--font-newsreader), Georgia, serif;
 }
@@ -69,22 +72,6 @@ body {
   text-wrap: pretty;
 }
 
-.surface-ivory {
-  background-color: var(--surface-ivory);
-  color: var(--ink-primary);
-}
-
-.surface-sand {
-  background-color: var(--surface-sand);
-  color: var(--ink-primary);
-}
-
-.surface-walnut {
-  background-color: var(--surface-walnut);
-  color: var(--surface-ivory);
-}
-
-/* Subtle horizontal scrollbar hiding for mobile amenities strip */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -93,7 +80,6 @@ body {
   scrollbar-width: none;
 }
 
-/* Subtle warm tinting for native date picker icon on light surfaces */
 input[type="date"]::-webkit-calendar-picker-indicator {
   cursor: pointer;
   opacity: 0.65;
@@ -121,7 +107,6 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* Reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
