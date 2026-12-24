@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-espresso: #211710;
+  --color-espresso-deep: #17100b;
+  --color-deep-brown: #302016;
+  --color-walnut: #3e2a1d;
+  --color-gold: #d9ad56;
+  --color-gold-soft: #e9c77d;
+  --color-ivory: #f6f0e6;
+  --color-taupe: #a99a8a;
+  --color-taupe-muted: #7c6f62;
+
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-espresso: #211710;
+  --bg-espresso-deep: #17100b;
+  --bg-deep-brown: #302016;
+  --accent-gold: #d9ad56;
+  --accent-gold-soft: #e9c77d;
+  --text-ivory: #f6f0e6;
+  --text-taupe: #a99a8a;
+}
+
+html {
+  background-color: var(--bg-espresso);
+  color: var(--text-ivory);
+  scroll-behavior: auto;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-espresso);
+  color: var(--text-ivory);
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: rgba(217, 173, 86, 0.28);
+  color: #f6f0e6;
+}
+
+/* Focus accessibility */
+:focus-visible {
+  outline: 2px solid #d9ad56;
+  outline-offset: 3px;
+}
+
+/* Editorial typography utilities */
+.font-editorial {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.heading-balance {
+  text-wrap: balance;
+}
+
+.body-pretty {
+  text-wrap: pretty;
+}
+
+/* Subtle horizontal scrollbar hiding for mobile amenities strip */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Dark date input picker icon tinting */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.84) sepia(0.32) saturate(1.1) hue-rotate(8deg);
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+/* Lenis smooth scroll baseline */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
