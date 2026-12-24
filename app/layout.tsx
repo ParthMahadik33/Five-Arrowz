@@ -1,26 +1,31 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { Newsreader, DM_Sans } from "next/font/google";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
-import { AMENITY_GROUPS, HOTEL_INFO, SITE_URL } from "@/lib/hotel-data";
+import {
+  AMENITY_GROUPS,
+  HOTEL_INFO,
+  ROOM_CATEGORIES,
+  SITE_URL,
+} from "@/lib/hotel-data";
 
-const cormorant = Cormorant_Garamond({
+const newsreader = Newsreader({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["300", "400", "500"],
   style: ["normal", "italic"],
-  variable: "--font-cormorant",
+  variable: "--font-newsreader",
   display: "swap",
 });
 
-const manrope = Manrope({
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-manrope",
+  weight: ["400", "500", "600"],
+  variable: "--font-dm-sans",
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#211710",
+  themeColor: "#342820",
   width: "device-width",
   initialScale: 1,
 };
@@ -81,9 +86,17 @@ function buildHotelJsonLd() {
     }))
   );
 
+  const verifiedOffers = ROOM_CATEGORIES.map((room) => ({
+    "@type": "Offer",
+    name: room.name,
+    price: room.tariff.replace(/[^\d]/g, ""),
+    priceCurrency: "INR",
+    description: `${room.name} at ${HOTEL_INFO.name} (${HOTEL_INFO.taxNote})`,
+  }));
+
   return {
     "@context": "https://schema.org",
-    "@type": "Hotel",
+    "@type": ["Hotel", "LocalBusiness"],
     name: HOTEL_INFO.name,
     description:
       "Five Arrowz Hotel is located in Sakinaka on Andheri-Kurla Road, Mumbai, offering well-appointed air-conditioned rooms close to Mumbai International Airport.",
@@ -102,6 +115,7 @@ function buildHotelJsonLd() {
       addressCountry: HOTEL_INFO.country,
     },
     amenityFeature: verifiedAmenities,
+    makesOffer: verifiedOffers,
   };
 }
 
@@ -115,9 +129,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${manrope.variable} bg-[#211710]`}
+      className={`${newsreader.variable} ${dmSans.variable} bg-ivory`}
     >
-      <body className="font-sans bg-[#211710] text-[#F6F0E6] antialiased">
+      <body className="font-sans bg-ivory text-ink antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

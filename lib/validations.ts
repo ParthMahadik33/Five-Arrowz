@@ -1,10 +1,20 @@
 import { z } from "zod";
 import { ROOM_CATEGORIES } from "@/lib/hotel-data";
 
+export const ANY_ROOM_OPTION = "Any Available Category";
+
 export const ROOM_PREFERENCE_OPTIONS = [
+  ANY_ROOM_OPTION,
   ...ROOM_CATEGORIES.map((r) => `${r.name} (${r.tariff})`),
-  "Not sure yet — please advise",
 ] as const;
+
+export interface BookingDraft {
+  checkIn: string;
+  checkOut: string;
+  adults: number;
+  children: number;
+  roomPreference: string;
+}
 
 export const bookingEnquirySchema = z
   .object({
@@ -24,11 +34,16 @@ export const bookingEnquirySchema = z
       ),
     checkIn: z.string().min(1, "Please select a check-in date."),
     checkOut: z.string().min(1, "Please select a check-out date."),
-    guests: z.coerce
+    adults: z.coerce
       .number()
-      .int("Guests must be a whole number.")
-      .min(1, "At least 1 guest is required.")
-      .max(20, "For group enquiries above 20 guests, please note it in the message."),
+      .int("Adults must be a whole number.")
+      .min(1, "At least 1 adult is required.")
+      .max(16, "For group enquiries above 16 adults, please note it below."),
+    children: z.coerce
+      .number()
+      .int("Children must be a whole number.")
+      .min(0, "Children cannot be negative.")
+      .max(12, "For larger family groups, please note it below."),
     roomPreference: z.string().min(1, "Please choose a room preference."),
     message: z
       .string()

@@ -12,15 +12,32 @@ import { LocationSection } from "@/components/LocationSection";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
 import { BookingModal } from "@/components/BookingModal";
+import { MobileStickyBooking } from "@/components/MobileStickyBooking";
+import { FiveArrowzProgressRail } from "@/components/FiveArrowzMotif";
+import { getDefaultBookingDates, resolveRoomOption } from "@/lib/booking";
+import type { BookingDraft } from "@/lib/validations";
 
 export function HomeClient() {
   const [modalOpen, setModalOpen] = useState(false);
-  const [selectedRoom, setSelectedRoom] = useState<string | undefined>(
-    undefined
-  );
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [bookingDraft, setBookingDraft] = useState<
+    Partial<BookingDraft> | undefined
+  >(undefined);
 
-  const openBookingModal = useCallback((roomName?: string) => {
-    setSelectedRoom(roomName);
+  const openBookingModal = useCallback((draft?: Partial<BookingDraft>) => {
+    setBookingDraft(draft);
+    setModalOpen(true);
+  }, []);
+
+  const openRoomEnquiry = useCallback((roomName: string) => {
+    const defaults = getDefaultBookingDates();
+    setBookingDraft({
+      checkIn: defaults.checkIn,
+      checkOut: defaults.checkOut,
+      adults: 2,
+      children: 0,
+      roomPreference: resolveRoomOption(roomName),
+    });
     setModalOpen(true);
   }, []);
 
@@ -28,18 +45,25 @@ export function HomeClient() {
     <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-[#D9AD56] focus:text-[#211710] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:uppercase focus:tracking-widest"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-walnut focus:text-ivory focus:px-4 focus:py-2 focus:text-xs focus:font-medium"
       >
         Skip to main content
       </a>
 
-      <Navbar onOpenBooking={() => openBookingModal()} />
+      <Navbar
+        onOpenBooking={() => openBookingModal()}
+        onMobileMenuChange={setMobileMenuOpen}
+      />
+      <FiveArrowzProgressRail />
 
       <main id="main-content">
-        <Hero onOpenBooking={() => openBookingModal()} />
+        <Hero
+          onOpenBooking={() => openBookingModal()}
+          onCheckAvailability={(draft) => openBookingModal(draft)}
+        />
         <AboutSection />
         <EditorialStatement />
-        <RoomsSection onEnquireRoom={(name) => openBookingModal(name)} />
+        <RoomsSection onEnquireRoom={openRoomEnquiry} />
         <AmenitiesSection />
         <GallerySection />
         <LocationSection />
@@ -48,10 +72,15 @@ export function HomeClient() {
 
       <Footer />
 
+      <MobileStickyBooking
+        onOpenBooking={() => openBookingModal()}
+        hidden={modalOpen || mobileMenuOpen}
+      />
+
       <BookingModal
         open={modalOpen}
         onOpenChange={setModalOpen}
-        defaultRoom={selectedRoom}
+        initialDraft={bookingDraft}
       />
     </>
   );

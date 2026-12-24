@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { HOTEL_INFO, NAV_LINKS } from "@/lib/hotel-data";
+import { FiveArrowzMark } from "@/components/FiveArrowzMotif";
 import {
   Dialog,
   DialogContent,
@@ -18,9 +19,9 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#16100B] border-t border-[#F6F0E6]/10 text-[#F6F0E6]">
+    <footer className="bg-walnut text-ivory pb-16 lg:pb-0">
       <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-14 py-16 sm:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-14 pb-14 border-b border-[#F6F0E6]/10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-14 pb-14 border-b border-ivory/12">
           {/* Brand Column */}
           <div className="md:col-span-5 space-y-5">
             <a href="#home" className="inline-block">
@@ -32,7 +33,7 @@ export function Footer() {
                 className="h-16 w-auto object-contain"
               />
             </a>
-            <p className="text-sm text-[#A99A8A] leading-[1.8] max-w-sm">
+            <p className="text-sm text-sand/80 leading-[1.8] max-w-sm">
               {HOTEL_INFO.name} &mdash; {HOTEL_INFO.tagline}. Well-appointed
               air-conditioned accommodation in Sakinaka, Mumbai.
             </p>
@@ -40,22 +41,25 @@ export function Footer() {
 
           {/* Quick Navigation */}
           <div className="md:col-span-3 space-y-4">
-            <p className="text-[11px] uppercase tracking-[0.26em] text-[#D9AD56]">
+            <p className="text-xs font-medium uppercase tracking-[0.16em] text-brass-light">
               Explore
             </p>
-            <nav aria-label="Footer Navigation" className="flex flex-col space-y-2.5">
+            <nav
+              aria-label="Footer Navigation"
+              className="flex flex-col space-y-2.5"
+            >
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
-                  className="text-sm text-[#F6F0E6]/82 transition-colors duration-300 hover:text-[#E9C77D] w-fit"
+                  className="text-sm text-ivory/82 transition-colors duration-300 hover:text-brass-light w-fit"
                 >
                   {link.label}
                 </a>
               ))}
               <a
                 href="#location"
-                className="text-sm text-[#F6F0E6]/82 transition-colors duration-300 hover:text-[#E9C77D] w-fit"
+                className="text-sm text-ivory/82 transition-colors duration-300 hover:text-brass-light w-fit"
               >
                 Location
               </a>
@@ -64,10 +68,10 @@ export function Footer() {
 
           {/* Verified Contact Details */}
           <div className="md:col-span-4 space-y-4">
-            <p className="text-[11px] uppercase tracking-[0.26em] text-[#D9AD56]">
+            <p className="text-xs font-medium uppercase tracking-[0.16em] text-brass-light">
               Address &amp; Contact
             </p>
-            <address className="not-italic text-sm text-[#A99A8A] leading-[1.8]">
+            <address className="not-italic text-sm text-sand/80 leading-[1.8]">
               {HOTEL_INFO.address}
             </address>
             <div className="space-y-1.5 text-sm">
@@ -75,7 +79,7 @@ export function Footer() {
                 <div key={phone.raw}>
                   <a
                     href={phone.href}
-                    className="text-[#F6F0E6]/90 transition-colors hover:text-[#E9C77D]"
+                    className="text-ivory/90 transition-colors hover:text-brass-light"
                   >
                     {phone.display}
                   </a>
@@ -84,7 +88,7 @@ export function Footer() {
               <div className="pt-1">
                 <a
                   href={HOTEL_INFO.emailHref}
-                  className="text-[#F6F0E6]/90 transition-colors hover:text-[#E9C77D]"
+                  className="text-ivory/90 transition-colors hover:text-brass-light"
                 >
                   {HOTEL_INFO.email}
                 </a>
@@ -94,24 +98,26 @@ export function Footer() {
         </div>
 
         {/* Bottom Copyright & Policies */}
-        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#A99A8A]">
-          <p>
-            &copy; {currentYear} {HOTEL_INFO.name}, Sakinaka, Mumbai. All rights
-            reserved.
-          </p>
+        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-sand/70">
+          <div className="flex items-center gap-3.5">
+            <FiveArrowzMark size="xs" tone="dark" />
+            <p>
+              &copy; {currentYear} {HOTEL_INFO.name}, Sakinaka, Mumbai.
+            </p>
+          </div>
 
           <div className="flex items-center gap-6">
             <button
               type="button"
               onClick={() => setPolicyModal("policies")}
-              className="hover:text-[#E9C77D] transition-colors cursor-pointer"
+              className="hover:text-ivory transition-colors cursor-pointer"
             >
               Stay &amp; Tariff Notes
             </button>
             <button
               type="button"
               onClick={() => setPolicyModal("privacy")}
-              className="hover:text-[#E9C77D] transition-colors cursor-pointer"
+              className="hover:text-ivory transition-colors cursor-pointer"
             >
               Enquiry Privacy
             </button>
@@ -119,7 +125,7 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Stay Notes / Privacy Dialog */}
+      {/* Stay Notes / Privacy Dialog (Warm Ivory Surface) */}
       <Dialog
         open={policyModal !== null}
         onOpenChange={(open) => {
@@ -128,7 +134,7 @@ export function Footer() {
       >
         <DialogContent>
           <DialogHeader className="mb-4 pr-8">
-            <p className="text-[11px] uppercase tracking-[0.26em] text-[#D9AD56]">
+            <p className="text-xs font-medium uppercase tracking-[0.16em] text-brass">
               {HOTEL_INFO.name}
             </p>
             <DialogTitle>
@@ -144,16 +150,16 @@ export function Footer() {
           </DialogHeader>
 
           {policyModal === "policies" ? (
-            <div className="space-y-4 text-sm text-[#F6F0E6]/85 leading-relaxed">
+            <div className="space-y-4 text-sm text-ink/85 leading-relaxed">
               <p>
-                <strong className="font-medium text-[#E9C77D]">
+                <strong className="font-medium text-ink">
                   Check-in &amp; Check-out:
                 </strong>{" "}
                 Standard check-in is at {HOTEL_INFO.checkIn} and check-out is at{" "}
                 {HOTEL_INFO.checkOut}.
               </p>
               <p>
-                <strong className="font-medium text-[#E9C77D]">
+                <strong className="font-medium text-ink">
                   Tariffs &amp; Taxes:
                 </strong>{" "}
                 Displayed room tariffs and extra-person charges (
@@ -162,32 +168,30 @@ export function Footer() {
                 availability directly with our front desk prior to arrival.
               </p>
               <p>
-                <strong className="font-medium text-[#E9C77D]">
-                  Payments:
-                </strong>{" "}
+                <strong className="font-medium text-ink">Payments:</strong>{" "}
                 Major credit cards are accepted at the property.
               </p>
             </div>
           ) : (
-            <div className="space-y-4 text-sm text-[#F6F0E6]/85 leading-relaxed">
+            <div className="space-y-4 text-sm text-ink/85 leading-relaxed">
               <p>
                 Details entered into the booking enquiry form are used solely to
                 prepare your room availability and tariff enquiry for{" "}
                 {HOTEL_INFO.name}.
               </p>
               <p>
-                No payment card numbers are collected on this website. For direct
-                assistance, contact our reception at{" "}
+                No payment card numbers are collected on this website. For
+                direct assistance, contact our reception at{" "}
                 <a
                   href={HOTEL_INFO.phones[0].href}
-                  className="text-[#E9C77D] underline underline-offset-4"
+                  className="text-brass underline underline-offset-4 hover:text-ink"
                 >
                   {HOTEL_INFO.phones[0].display}
                 </a>{" "}
                 or{" "}
                 <a
                   href={HOTEL_INFO.emailHref}
-                  className="text-[#E9C77D] underline underline-offset-4"
+                  className="text-brass underline underline-offset-4 hover:text-ink"
                 >
                   {HOTEL_INFO.email}
                 </a>

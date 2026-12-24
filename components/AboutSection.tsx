@@ -1,121 +1,86 @@
-"use client";
-
-import { useEffect, useRef } from "react";
 import Image from "next/image";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { HOTEL_INFO } from "@/lib/hotel-data";
-
-gsap.registerPlugin(ScrollTrigger);
+import { FiveArrowzCrestDivider } from "@/components/FiveArrowzMotif";
+import { EditorialImageReveal } from "@/components/EditorialImageReveal";
 
 export function AboutSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from(".about-reveal", {
-        y: 28,
-        opacity: 0,
-        duration: 0.85,
-        stagger: 0.12,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 78%",
-          once: true,
-        },
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
     <section
       id="about"
-      ref={sectionRef}
       aria-labelledby="about-heading"
-      className="bg-[#211710] py-24 sm:py-32 lg:py-40"
+      className="bg-ivory text-ink pt-16 sm:pt-20 pb-20 sm:pb-28 lg:pb-32"
     >
+      <FiveArrowzCrestDivider
+        label="Sakinaka, Mumbai"
+        tone="light"
+        className="mb-14 sm:mb-20"
+      />
+
       <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-14">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center">
-          {/* Editorial Copy */}
-          <div className="lg:col-span-5 space-y-7">
-            <p className="about-reveal text-xs uppercase tracking-[0.3em] text-[#D9AD56]">
-              Sakinaka &middot; Mumbai
-            </p>
-
-            <h2
-              id="about-heading"
-              className="about-reveal font-editorial text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.06] text-[#F6F0E6] heading-balance"
-            >
-              Stay Close.{" "}
-              <span className="italic text-[#E9C77D]">Stay Comfortable.</span>
-            </h2>
-
-            <p className="about-reveal text-[15px] sm:text-base leading-[1.85] text-[#F6F0E6]/82 body-pretty">
-              Welcome to Five Arrowz Hotel. Situated on Andheri-Kurla Road in
-              Sakinaka, Mumbai, the hotel offers well-appointed air-conditioned
-              rooms designed for restful business trips, family visits, and
-              convenient airport stopovers.
-            </p>
-
-            <p className="about-reveal text-[15px] sm:text-base leading-[1.85] text-[#A99A8A] body-pretty">
-              Guests enjoy attentive everyday conveniences including a 24-hour
-              front desk, round-the-clock room service, complimentary Wi-Fi,
-              laundry services, travel assistance, and airport transfer support.
-            </p>
-
-            {/* Quiet unboxed hairline details */}
-            <div className="about-reveal pt-6 border-t border-[#F6F0E6]/12 flex flex-wrap gap-x-10 gap-y-4">
-              <div>
-                <p className="text-[11px] uppercase tracking-[0.22em] text-[#A99A8A]">
-                  Check-in
-                </p>
-                <p className="font-editorial text-2xl text-[#F6F0E6] mt-1">
-                  {HOTEL_INFO.checkIn}
-                </p>
-              </div>
-              <div>
-                <p className="text-[11px] uppercase tracking-[0.22em] text-[#A99A8A]">
-                  Check-out
-                </p>
-                <p className="font-editorial text-2xl text-[#F6F0E6] mt-1">
-                  {HOTEL_INFO.checkOut}
-                </p>
-              </div>
-              <div>
-                <p className="text-[11px] uppercase tracking-[0.22em] text-[#A99A8A]">
-                  Reception
-                </p>
-                <p className="font-editorial text-2xl text-[#E9C77D] mt-1">
-                  24 Hours
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Unboxed Architectural Photograph */}
-          <div className="lg:col-span-7 lg:pl-6 about-reveal">
-            <figure className="space-y-4">
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#17100B]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left: Vertical Architectural Room Photograph */}
+          <div className="lg:col-span-5">
+            <figure className="space-y-3.5">
+              <EditorialImageReveal className="relative aspect-[4/5] w-full bg-sand">
                 <Image
                   src="/assets/images/room-bed-wide.jpg"
-                  alt="Well-appointed air-conditioned guest room with walnut wood panelling, soft headboard, and bedside lighting at Five Arrowz Hotel Sakinaka"
+                  alt="Air-conditioned guest room at Five Arrowz Hotel Sakinaka featuring walnut panelling, upholstered headboard, and warm bedside sconces"
                   fill
-                  sizes="(max-width: 1024px) 100vw, 58vw"
-                  className="object-cover transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03]"
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover object-center"
                 />
-              </div>
-              <figcaption className="flex items-center justify-between gap-4 text-xs text-[#A99A8A] tracking-[0.08em]">
-                <span>Warm walnut panelling, concealed cove light &amp; crisp linens</span>
-                <span className="hidden sm:inline uppercase tracking-[0.2em] text-[#D9AD56]/80">
-                  Andheri-Kurla Road
-                </span>
+              </EditorialImageReveal>
+              <figcaption className="flex items-center justify-between gap-4 text-xs text-taupe">
+                <span>Safed Pool, Andheri-Kurla Road</span>
+                <span className="text-ink/75">Guest Room</span>
               </figcaption>
             </figure>
+          </div>
+
+          {/* Right: Editorial Dossier on Warm Ivory */}
+          <div className="lg:col-span-6 lg:col-start-7 lg:pt-8 space-y-8">
+            <h2
+              id="about-heading"
+              className="font-editorial text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.08] tracking-[-0.015em] text-ink heading-balance"
+            >
+              A quiet address on Andheri-Kurla Road
+            </h2>
+
+            <div className="space-y-5 text-[15px] sm:text-base leading-[1.82] text-ink/85 max-w-xl body-pretty">
+              <p>
+                Five Arrowz Hotel sits at Ahuja Center in Sakinaka, positioned
+                for business travellers, visiting families, and guests arriving
+                through Mumbai&apos;s International Airport.
+              </p>
+              <p className="text-taupe">
+                Inside, natural walnut panelling and calm air-conditioned rooms
+                meet practical round-the-clock hospitality — a 24-hour front
+                desk, room service, free Wi-Fi, laundry care, travel assistance,
+                and airport pickup support.
+              </p>
+            </div>
+
+            {/* Minimal Architectural Key-Facts Baseline */}
+            <dl className="pt-8 border-t border-ink/14 grid grid-cols-3 gap-6 max-w-lg">
+              <div>
+                <dt className="text-xs font-medium text-taupe">Check-in</dt>
+                <dd className="font-editorial text-2xl sm:text-[28px] text-ink mt-1.5">
+                  {HOTEL_INFO.checkIn}
+                </dd>
+              </div>
+              <div className="border-l border-ink/12 pl-6">
+                <dt className="text-xs font-medium text-taupe">Check-out</dt>
+                <dd className="font-editorial text-2xl sm:text-[28px] text-ink mt-1.5">
+                  {HOTEL_INFO.checkOut}
+                </dd>
+              </div>
+              <div className="border-l border-ink/12 pl-6">
+                <dt className="text-xs font-medium text-taupe">Categories</dt>
+                <dd className="font-editorial text-2xl sm:text-[28px] text-brass mt-1.5">
+                  Five Tiers
+                </dd>
+              </div>
+            </dl>
           </div>
         </div>
       </div>

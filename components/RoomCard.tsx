@@ -1,76 +1,119 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
 import type { RoomCategory } from "@/lib/hotel-data";
+import { DirectionalCue } from "@/components/FiveArrowzMotif";
+import { cn } from "@/lib/utils";
 
 interface RoomCardProps {
   room: RoomCategory;
+  isActive: boolean;
+  onSelect: () => void;
   onEnquire: (roomName: string) => void;
 }
 
-export function RoomCard({ room, onEnquire }: RoomCardProps) {
+export function RoomCard({
+  room,
+  isActive,
+  onSelect,
+  onEnquire,
+}: RoomCardProps) {
   return (
-    <article className="room-row group border-t border-[#F6F0E6]/12 py-10 sm:py-12 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#D9AD56]/40">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
-        {/* Editorial Room Still */}
-        <div className="lg:col-span-4">
-          <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#17100B]">
-            <Image
-              src={room.image}
-              alt={room.imageAlt}
-              fill
-              sizes="(max-width: 1024px) 100vw, 33vw"
-              className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
-            />
+    <article
+      onMouseEnter={onSelect}
+      onFocus={onSelect}
+      className={cn(
+        "group border-t border-ink/14 transition-colors duration-300",
+        isActive && "border-brass/70"
+      )}
+    >
+      <div className="py-7 sm:py-8 lg:py-9">
+        <div className="flex items-start justify-between gap-6">
+          {/* Left: Index + Category Title */}
+          <button
+            type="button"
+            onClick={onSelect}
+            aria-expanded={isActive}
+            className="flex-1 text-left focus-visible:outline-2 focus-visible:outline-brass cursor-pointer"
+          >
+            <div className="flex items-baseline gap-4 sm:gap-6">
+              <span
+                className={cn(
+                  "font-sans text-xs font-medium tracking-[0.14em] transition-colors duration-300",
+                  isActive ? "text-brass" : "text-taupe"
+                )}
+              >
+                {room.index}
+              </span>
+              <h3
+                className={cn(
+                  "font-editorial text-[28px] sm:text-[36px] lg:text-[40px] font-normal leading-[1.1] transition-colors duration-300",
+                  isActive
+                    ? "text-ink"
+                    : "text-ink/72 group-hover:text-ink"
+                )}
+              >
+                {room.name}
+              </h3>
+            </div>
+          </button>
+
+          {/* Right: Displayed Tariff */}
+          <div className="text-right shrink-0 pt-1">
+            <p
+              className={cn(
+                "font-editorial text-2xl sm:text-[30px] font-normal leading-none transition-colors duration-300",
+                isActive ? "text-walnut" : "text-ink/80"
+              )}
+            >
+              {room.tariff}
+            </p>
+            <p className="text-[11px] font-medium text-taupe mt-1.5">
+              + Taxes
+            </p>
           </div>
         </div>
 
-        {/* Flowing Room Copy */}
-        <div className="lg:col-span-5 space-y-3.5">
-          <div className="flex items-baseline gap-4">
-            <span className="text-xs font-medium tracking-[0.24em] text-[#D9AD56]">
-              {room.index}
-            </span>
-            <h3 className="font-editorial text-3xl sm:text-[36px] font-normal leading-tight text-[#F6F0E6] transition-colors duration-300 group-hover:text-[#E9C77D]">
-              {room.name}
-            </h3>
-          </div>
+        {/* Expanded Editorial Details */}
+        <div
+          className={cn(
+            "pl-8 sm:pl-11 pt-4 space-y-4 transition-opacity duration-300",
+            isActive
+              ? "opacity-100"
+              : "opacity-80 lg:opacity-70 lg:group-hover:opacity-95"
+          )}
+        >
+          {/* Mobile-only contextual room preview when active */}
+          {isActive && (
+            <div className="lg:hidden relative aspect-[16/10] w-full overflow-hidden bg-ivory my-2">
+              <Image
+                src={room.image}
+                alt={room.imageAlt}
+                fill
+                sizes="100vw"
+                className="object-cover"
+              />
+            </div>
+          )}
 
-          <p className="text-sm sm:text-[15px] leading-[1.75] text-[#A99A8A] body-pretty max-w-lg">
+          <p className="text-sm sm:text-[15px] leading-[1.78] text-ink/78 max-w-xl body-pretty">
             {room.summary}
           </p>
 
-          <p className="text-xs tracking-[0.04em] text-[#F6F0E6]/72 pt-1 leading-relaxed">
-            {room.highlights.join("  ·  ")}
-          </p>
-        </div>
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+            <p className="text-xs text-taupe">
+              {room.highlights.join("  ·  ")}
+            </p>
 
-        {/* Tariff & Uncluttered Action */}
-        <div className="lg:col-span-3 flex flex-row lg:flex-col items-end justify-between lg:items-end lg:justify-center gap-4 pt-2 lg:pt-0">
-          <div className="text-left lg:text-right">
-            <p className="text-[11px] uppercase tracking-[0.2em] text-[#A99A8A]">
-              Displayed Tariff
-            </p>
-            <p className="font-editorial text-3xl sm:text-4xl font-normal text-[#E9C77D] mt-0.5">
-              {room.tariff}
-            </p>
-            <p className="text-[11px] text-[#A99A8A]/85 mt-0.5">
-              Taxes as applicable
-            </p>
+            <button
+              type="button"
+              onClick={() => onEnquire(room.name)}
+              className="group/btn inline-flex items-center gap-3 text-sm font-medium text-ink transition-colors duration-300 hover:text-brass cursor-pointer"
+            >
+              <span>Enquire</span>
+              <DirectionalCue className="text-brass group-hover/btn:translate-x-1" />
+            </button>
           </div>
-
-          <button
-            type="button"
-            onClick={() => onEnquire(room.name)}
-            className="inline-flex items-center gap-2 border-b border-[#D9AD56]/70 pb-1 text-xs font-medium uppercase tracking-[0.2em] text-[#F6F0E6] transition-all duration-300 hover:border-[#E9C77D] hover:text-[#E9C77D] cursor-pointer"
-          >
-            <span>Enquire</span>
-            <ArrowUpRight
-              className="h-3.5 w-3.5 text-[#D9AD56] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              aria-hidden="true"
-            />
-          </button>
         </div>
       </div>
     </article>

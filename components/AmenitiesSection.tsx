@@ -1,147 +1,69 @@
-"use client";
-
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import {
-  Wind,
-  Droplets,
-  Wifi,
-  Tv,
-  Coffee,
-  PhoneCall,
-  Sparkles,
-  Clock,
-  Bell,
-  Plane,
-  CheckCircle2,
-  Shirt,
-  Briefcase,
-  Compass,
-  Ticket,
-  Stethoscope,
-  Utensils,
-  Users,
-  Car,
-  ArrowUpDown,
-  ShieldCheck,
-  CreditCard,
-  type LucideIcon,
-} from "lucide-react";
 import { AMENITY_GROUPS } from "@/lib/hotel-data";
-
-gsap.registerPlugin(ScrollTrigger);
-
-const AMENITY_ICONS: Record<string, LucideIcon> = {
-  Wind,
-  Droplets,
-  Wifi,
-  Tv,
-  Coffee,
-  PhoneCall,
-  Sparkles,
-  Clock,
-  Bell,
-  Plane,
-  CheckCircle2,
-  Shirt,
-  Briefcase,
-  Compass,
-  Ticket,
-  Stethoscope,
-  Utensils,
-  Users,
-  Car,
-  ArrowUpDown,
-  ShieldCheck,
-  CreditCard,
-};
+import { FiveArrowzMark } from "@/components/FiveArrowzMotif";
 
 export function AmenitiesSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from(".amenity-column", {
-        y: 26,
-        opacity: 0,
-        duration: 0.85,
-        stagger: 0.14,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 75%",
-          once: true,
-        },
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
     <section
       id="amenities"
-      ref={sectionRef}
       aria-labelledby="amenities-heading"
-      className="bg-[#1A120C] border-t border-[#F6F0E6]/8 py-24 sm:py-32 lg:py-40"
+      className="bg-walnut text-ivory py-24 sm:py-32 lg:py-36"
     >
       <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-14">
-        <div className="max-w-2xl space-y-4 mb-16 sm:mb-20">
-          <p className="text-xs uppercase tracking-[0.3em] text-[#D9AD56]">
-            Amenities &amp; Services
-          </p>
-          <h2
-            id="amenities-heading"
-            className="font-editorial text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.06] text-[#F6F0E6] heading-balance"
-          >
-            Considered Care for{" "}
-            <span className="italic text-[#E9C77D]">Every Journey</span>
-          </h2>
-          <p className="text-sm sm:text-[15px] leading-[1.8] text-[#A99A8A] body-pretty">
-            From airport transfers and 24-hour reception to conference facilities
-            and round-the-clock room service, every essential is close at hand.
-          </p>
-        </div>
-
-        {/* Three open editorial columns — zero boxes, zero icon fills */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-14 lg:gap-16">
-          {AMENITY_GROUPS.map((group) => (
-            <div
-              key={group.id}
-              className="amenity-column border-t border-[#D9AD56]/35 pt-8 space-y-6"
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-start">
+          {/* Left Sticky Editorial Index Header */}
+          <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
+            <FiveArrowzMark size="md" tone="dark" />
+            <h2
+              id="amenities-heading"
+              className="font-editorial text-4xl sm:text-5xl lg:text-[52px] font-normal leading-[1.08] tracking-[-0.015em] text-ivory heading-balance"
             >
-              <div className="space-y-2">
-                <h3 className="font-editorial text-3xl font-normal text-[#F6F0E6]">
-                  {group.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-[#A99A8A] leading-relaxed">
-                  {group.subtitle}
-                </p>
-              </div>
+              House services &amp; facilities
+            </h2>
+            <p className="text-sm sm:text-[15px] leading-[1.85] text-sand/80 max-w-sm body-pretty">
+              Practical comforts maintained across the property — from
+              round-the-clock room service and airport transfers to conference
+              and banquet spaces on Andheri-Kurla Road.
+            </p>
+          </div>
 
-              <ul className="space-y-4 pt-1">
-                {group.items.map((item) => {
-                  const Icon = AMENITY_ICONS[item.icon] ?? Sparkles;
-                  return (
+          {/* Right: Pure Typographic Hospitality Directory on Deep Walnut */}
+          <div className="lg:col-span-7 lg:col-start-6 divide-y divide-ivory/12 border-t border-b border-ivory/12">
+            {AMENITY_GROUPS.map((group, groupIndex) => (
+              <div
+                key={group.id}
+                className="py-10 sm:py-12 first:pt-8 lg:first:pt-2"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-7">
+                  <div className="flex items-baseline gap-4">
+                    <span className="font-sans text-xs font-medium tracking-[0.14em] text-brass-light">
+                      0{groupIndex + 1}
+                    </span>
+                    <h3 className="font-editorial text-3xl sm:text-[34px] font-normal text-ivory">
+                      {group.title}
+                    </h3>
+                  </div>
+                  <p className="text-xs text-sand/75 sm:text-right max-w-xs">
+                    {group.subtitle}
+                  </p>
+                </div>
+
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-3.5 pl-0 sm:pl-9">
+                  {group.items.map((item) => (
                     <li
                       key={item.label}
-                      className="group flex items-start gap-3.5 text-sm sm:text-[15px] text-[#F6F0E6]/88 transition-colors duration-300 hover:text-[#F6F0E6]"
+                      className="flex items-baseline gap-3 text-sm sm:text-[15px] text-ivory/88 leading-relaxed"
                     >
-                      <Icon
-                        className="h-[18px] w-[18px] shrink-0 mt-0.5 text-[#D9AD56]/90 transition-transform duration-300 group-hover:translate-x-0.5"
-                        strokeWidth={1.45}
+                      <span
                         aria-hidden="true"
+                        className="h-[3px] w-[3px] shrink-0 translate-y-[-3px] rotate-45 bg-brass-light/85"
                       />
-                      <span className="leading-snug">{item.label}</span>
+                      <span>{item.label}</span>
                     </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

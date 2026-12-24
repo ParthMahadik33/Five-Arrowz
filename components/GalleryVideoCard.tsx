@@ -44,8 +44,7 @@ export function GalleryVideoCard() {
 
     const conn = (navigator as Navigator & { connection?: NetworkConnection })
       .connection;
-    const preferMobile =
-      window.innerWidth < 768 || Boolean(conn?.saveData);
+    const preferMobile = window.innerWidth < 768 || Boolean(conn?.saveData);
 
     setVideoSrc(
       preferMobile
@@ -93,9 +92,8 @@ export function GalleryVideoCard() {
   };
 
   return (
-    <div ref={containerRef} className="gallery-figure space-y-5">
-      <div className="relative aspect-video w-full overflow-hidden bg-[#17100B]">
-        {/* Crisp poster fallback — prevents CLS and avoids downloading video before interaction */}
+    <div ref={containerRef} className="space-y-5">
+      <div className="relative aspect-video w-full overflow-hidden bg-walnut">
         {!hasStarted && (
           <Image
             src="/assets/posters/gallery-poster.jpg"
@@ -106,7 +104,6 @@ export function GalleryVideoCard() {
           />
         )}
 
-        {/* Lazy-attached responsive MP4 (never autoplays, never downloads on initial load) */}
         <video
           ref={videoRef}
           src={videoSrc ?? undefined}
@@ -139,40 +136,41 @@ export function GalleryVideoCard() {
           }`}
           style={{
             background:
-              "linear-gradient(180deg, rgba(20,13,9,0.12) 0%, rgba(20,13,9,0.28) 55%, rgba(20,13,9,0.72) 100%)",
+              "linear-gradient(180deg, rgba(36,27,21,0.10) 0%, rgba(36,27,21,0.22) 55%, rgba(36,27,21,0.58) 100%)",
           }}
         />
 
-        {/* Center Editorial Play Button (shown when paused / before starting) */}
+        {/* Center Editorial Play Button */}
         {!isPlaying && (
           <button
             type="button"
             onClick={togglePlay}
             aria-label={
-              hasStarted ? "Resume room walkthrough video" : "Play room walkthrough video"
+              hasStarted
+                ? "Resume room walkthrough video"
+                : "Play room walkthrough video"
             }
-            className="group absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-3.5 bg-[#19110B]/82 backdrop-blur-sm border border-[#D9AD56]/55 px-6 sm:px-7 py-3.5 sm:py-4 rounded-[6px] text-[#F6F0E6] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#D9AD56] hover:text-[#211710] hover:border-[#D9AD56] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#E9C77D] cursor-pointer"
+            className="group absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-3 bg-walnut/88 border border-ivory/25 px-6 sm:px-7 py-3.5 rounded-[7px] text-ivory transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-ivory hover:text-ink hover:border-ivory focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brass-light cursor-pointer"
           >
             <Play
-              className="h-4 w-4 fill-current text-[#D9AD56] transition-colors duration-300 group-hover:text-[#211710]"
+              className="h-4 w-4 fill-current text-brass-light transition-colors duration-300 group-hover:text-walnut"
               aria-hidden="true"
             />
-            <span className="text-xs sm:text-[13px] font-medium uppercase tracking-[0.2em]">
-              {hasStarted ? "Resume Tour" : "Play Room Tour"}
+            <span className="text-sm font-medium">
+              {hasStarted ? "Resume Room Tour" : "Play Room Tour"}
             </span>
           </button>
         )}
 
-        {/* Minimal Custom Controls Bar (visible once started or during playback) */}
+        {/* Minimal Custom Controls Bar */}
         {hasStarted && (
-          <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#140D09]/88 via-[#140D09]/45 to-transparent px-5 sm:px-7 pt-8 pb-4 space-y-3">
-            {/* Subtle hairline progress track */}
+          <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-walnut-deep/90 via-walnut-deep/45 to-transparent px-5 sm:px-7 pt-8 pb-4 space-y-3">
             <div
-              className="h-[2px] w-full bg-[#F6F0E6]/20 overflow-hidden"
+              className="h-[2px] w-full bg-ivory/25 overflow-hidden"
               aria-hidden="true"
             >
               <div
-                className="h-full bg-[#D9AD56] transition-[width] duration-150 ease-linear"
+                className="h-full bg-brass-light transition-[width] duration-150 ease-linear"
                 style={{ width: `${progress}%` }}
               />
             </div>
@@ -182,16 +180,19 @@ export function GalleryVideoCard() {
                 type="button"
                 onClick={togglePlay}
                 aria-label={isPlaying ? "Pause video" : "Play video"}
-                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#F6F0E6] transition-colors duration-300 hover:text-[#E9C77D] cursor-pointer"
+                className="inline-flex items-center gap-2 text-xs font-medium text-ivory transition-colors duration-300 hover:text-brass-light cursor-pointer"
               >
                 {isPlaying ? (
                   <>
-                    <Pause className="h-4 w-4 text-[#D9AD56]" aria-hidden="true" />
+                    <Pause className="h-4 w-4 text-brass-light" aria-hidden="true" />
                     <span>Pause</span>
                   </>
                 ) : (
                   <>
-                    <Play className="h-4 w-4 text-[#D9AD56] fill-current" aria-hidden="true" />
+                    <Play
+                      className="h-4 w-4 text-brass-light fill-current"
+                      aria-hidden="true"
+                    />
                     <span>Play</span>
                   </>
                 )}
@@ -201,16 +202,16 @@ export function GalleryVideoCard() {
                 type="button"
                 onClick={toggleMute}
                 aria-label={isMuted ? "Unmute video" : "Mute video"}
-                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#F6F0E6]/85 transition-colors duration-300 hover:text-[#E9C77D] cursor-pointer"
+                className="inline-flex items-center gap-2 text-xs font-medium text-ivory/85 transition-colors duration-300 hover:text-brass-light cursor-pointer"
               >
                 {isMuted ? (
                   <>
-                    <VolumeX className="h-4 w-4 text-[#A99A8A]" aria-hidden="true" />
+                    <VolumeX className="h-4 w-4 text-sand/75" aria-hidden="true" />
                     <span className="hidden sm:inline">Muted</span>
                   </>
                 ) : (
                   <>
-                    <Volume2 className="h-4 w-4 text-[#D9AD56]" aria-hidden="true" />
+                    <Volume2 className="h-4 w-4 text-brass-light" aria-hidden="true" />
                     <span className="hidden sm:inline">Sound On</span>
                   </>
                 )}
@@ -219,27 +220,26 @@ export function GalleryVideoCard() {
           </div>
         )}
 
-        {/* Graceful Playback Error Message */}
         {hasError && (
-          <div className="absolute inset-x-0 bottom-4 mx-auto max-w-md bg-[#19110B]/92 border border-[#D9AD56]/30 px-4 py-2.5 text-center text-xs text-[#E9C77D]">
+          <div className="absolute inset-x-0 bottom-4 mx-auto max-w-md bg-walnut/95 border border-brass-light/30 px-4 py-2.5 text-center text-xs text-ivory">
             Unable to play video on this connection. Tap Play to try again.
           </div>
         )}
       </div>
 
-      {/* Editorial Caption */}
-      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-[#F6F0E6]/10 pb-6">
+      {/* Editorial Caption on Warm Ivory */}
+      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-ink/12 pb-6">
         <div>
-          <p className="font-editorial text-2xl sm:text-[26px] font-normal text-[#F6F0E6]">
-            Corridor to Guest Suite Walkthrough
+          <p className="font-editorial text-2xl sm:text-[26px] font-normal text-ink">
+            Corridor to guest suite walkthrough
           </p>
-          <p className="text-xs sm:text-sm text-[#A99A8A] mt-1">
+          <p className="text-sm text-taupe mt-1">
             An authentic look from our warmly lit guest floor corridor into an
             air-conditioned room interior.
           </p>
         </div>
-        <span className="text-[11px] uppercase tracking-[0.24em] text-[#D9AD56]/85 shrink-0">
-          Property Film &middot; Click to Play
+        <span className="text-xs font-medium text-brass shrink-0">
+          Property Film · Click to Play
         </span>
       </div>
     </div>
