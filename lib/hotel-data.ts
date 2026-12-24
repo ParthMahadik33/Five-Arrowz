@@ -68,6 +68,7 @@ export interface RoomCategory {
   id: string;
   index: string;
   name: string;
+  tierLabel: string;
   tariff: string;
   summary: string;
   highlights: string[];
@@ -80,6 +81,7 @@ export const ROOM_CATEGORIES: RoomCategory[] = [
     id: "arrowz-classic",
     index: "01",
     name: "Arrowz Classic",
+    tierLabel: "Essential Comfort",
     tariff: "₹3,999/-",
     summary:
       "Well-appointed air-conditioned accommodation with warm wood panelling, crisp bedding, and essential comforts for a restful stay in Sakinaka.",
@@ -89,14 +91,15 @@ export const ROOM_CATEGORIES: RoomCategory[] = [
       "Tea & coffee facilities",
       "Running hot & cold water",
     ],
-    image: "/assets/images/room-bed-wide.jpg",
+    image: "/assets/rooms/arrowz-classic.webp",
     imageAlt:
-      "Arrowz Classic air-conditioned guest room interior with upholstered headboard and warm wall sconces at Five Arrowz Hotel Mumbai",
+      "Conceptual interior preview of Arrowz Classic featuring warm walnut panelling, charcoal-grey headboard, crisp white linens, dark chocolate cushions, and bedside lighting",
   },
   {
     id: "arrowz-deluxe",
     index: "02",
     name: "Arrowz Deluxe",
+    tierLabel: "Refined Stay",
     tariff: "₹4,599/-",
     summary:
       "Refined guest accommodation tailored for business and transit travellers visiting Andheri-Kurla Road and the International Airport precinct.",
@@ -106,14 +109,15 @@ export const ROOM_CATEGORIES: RoomCategory[] = [
       "Complimentary toiletries",
       "Daily housekeeping",
     ],
-    image: "/assets/images/room-signature.jpg",
+    image: "/assets/rooms/arrowz-deluxe.webp",
     imageAlt:
-      "Arrowz Deluxe room interior featuring upholstered bed, walnut study desk, and warm ambient lighting at Five Arrowz Hotel",
+      "Conceptual interior preview of Arrowz Deluxe with warm wood joinery, upholstered headboard, tea and coffee console, and natural drapery",
   },
   {
     id: "arrowz-executive",
     index: "03",
     name: "Arrowz Executive",
+    tierLabel: "Business Friendly",
     tariff: "₹5,499/-",
     summary:
       "Designed around quiet comfort and practical work convenience, paired with round-the-clock room service and hotel travel assistance.",
@@ -123,14 +127,15 @@ export const ROOM_CATEGORIES: RoomCategory[] = [
       "Round-the-clock room service",
       "Laundry & concierge access",
     ],
-    image: "/assets/images/room-workspace.jpg",
+    image: "/assets/rooms/arrowz-executive.webp",
     imageAlt:
-      "Arrowz Executive room view highlighting the dedicated walnut work desk, upholstered chair, and full-length drapery",
+      "Conceptual interior preview of Arrowz Executive highlighting the built-in walnut work desk, upholstered chair, warm task lamp, and double bed",
   },
   {
     id: "arrowz-premium",
     index: "04",
     name: "Arrowz Premium",
+    tierLabel: "Elevated Presentation",
     tariff: "₹6,499/-",
     summary:
       "Elevated stay category offering attentive hospitality, calm evening lighting, and seamless access to front desk and airport transfer services.",
@@ -140,14 +145,15 @@ export const ROOM_CATEGORIES: RoomCategory[] = [
       "Complimentary toiletries",
       "24-hour front desk support",
     ],
-    image: "/assets/images/room-headboard.jpg",
+    image: "/assets/rooms/arrowz-premium.webp",
     imageAlt:
-      "Arrowz Premium room showing soft upholstered headboard, crisp linens, and architectural halo bedside lighting",
+      "Conceptual interior preview of Arrowz Premium showing a wide warm walnut wall, concealed cove lighting, crisp hotel linens, and sheer window drapes",
   },
   {
     id: "arrowz-royal-suite",
     index: "05",
     name: "Arrowz Royal Suite",
+    tierLabel: "Flagship Category",
     tariff: "₹7,499/-",
     summary:
       "Our flagship accommodation category at Five Arrowz Hotel, pairing understated warmth with full access to guest services and concierge care.",
@@ -157,9 +163,9 @@ export const ROOM_CATEGORIES: RoomCategory[] = [
       "Round-the-clock room service",
       "Airport transfer assistance",
     ],
-    image: "/assets/images/room-desk-detail.jpg",
+    image: "/assets/rooms/arrowz-royal-suite.webp",
     imageAlt:
-      "Arrowz Royal Suite warm interior palette with walnut panelling, halo wall sconce, and tailored seating",
+      "Conceptual interior preview of Arrowz Royal Suite with warm walnut wood panelling, charcoal headboard, and sunlit lounge seating corner",
   },
 ];
 
