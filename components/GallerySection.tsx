@@ -4,19 +4,18 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ChevronLeft, ChevronRight, Expand, Play, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { GALLERY_ITEMS } from "@/lib/hotel-data";
+import { GalleryVideoCard } from "@/components/GalleryVideoCard";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function GallerySection() {
   const sectionRef = useRef<HTMLElement>(null);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const [videoOpen, setVideoOpen] = useState(false);
 
   const closeAll = useCallback(() => {
     setActiveIndex(null);
-    setVideoOpen(false);
   }, []);
 
   const showPrev = useCallback(() => {
@@ -32,14 +31,12 @@ export function GallerySection() {
   }, []);
 
   useEffect(() => {
-    if (activeIndex === null && !videoOpen) return;
+    if (activeIndex === null) return;
 
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeAll();
-      if (activeIndex !== null) {
-        if (e.key === "ArrowLeft") showPrev();
-        if (e.key === "ArrowRight") showNext();
-      }
+      if (e.key === "ArrowLeft") showPrev();
+      if (e.key === "ArrowRight") showNext();
     };
 
     document.body.style.overflow = "hidden";
@@ -48,7 +45,7 @@ export function GallerySection() {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", handleKey);
     };
-  }, [activeIndex, videoOpen, closeAll, showPrev, showNext]);
+  }, [activeIndex, closeAll, showPrev, showNext]);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -93,20 +90,15 @@ export function GallerySection() {
             </h2>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center gap-5">
-            <p className="text-sm text-[#A99A8A] max-w-sm leading-relaxed">
-              Curated perspectives captured from our hotel room walkthrough.
-              Select any image to inspect closely.
-            </p>
-            <button
-              type="button"
-              onClick={() => setVideoOpen(true)}
-              className="inline-flex items-center gap-2.5 self-start sm:self-auto border-b border-[#D9AD56]/70 pb-1 text-xs font-medium uppercase tracking-[0.2em] text-[#E9C77D] transition-colors duration-300 hover:text-[#F6F0E6] hover:border-[#F6F0E6] cursor-pointer shrink-0"
-            >
-              <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-              Watch Room Film
-            </button>
-          </div>
+          <p className="text-sm text-[#A99A8A] max-w-sm leading-relaxed">
+            Explore our room walkthrough film and curated interior details.
+            Select any photograph to view in full screen.
+          </p>
+        </div>
+
+        {/* Supporting Hotel Walkthrough Film — IMG_3174.MOV (lazy-loaded, custom controls) */}
+        <div className="mb-14 sm:mb-20">
+          <GalleryVideoCard />
         </div>
 
         {/* Organic Asymmetric Editorial Flow — alternating proportions, unboxed */}
@@ -240,49 +232,6 @@ export function GallerySection() {
                 <ChevronRight className="h-5 w-5" strokeWidth={1.5} />
               </button>
             </div>
-          </div>
-        </div>
-      )}
-
-      {/* Room Walkthrough Film Lightbox */}
-      {videoOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Five Arrowz Hotel Room Walkthrough Film"
-          className="fixed inset-0 z-50 bg-[#120C08]/95 backdrop-blur-md flex flex-col items-center justify-center p-5 sm:p-10"
-          onClick={closeAll}
-        >
-          <div
-            className="w-full max-w-5xl space-y-4"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between">
-              <p className="font-editorial text-2xl text-[#F6F0E6]">
-                Guest Room Walkthrough
-              </p>
-              <button
-                type="button"
-                onClick={closeAll}
-                aria-label="Close room film"
-                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#F6F0E6] hover:text-[#D9AD56] transition-colors cursor-pointer"
-              >
-                <span>Close</span>
-                <X className="h-5 w-5" strokeWidth={1.5} />
-              </button>
-            </div>
-
-            <video
-              controls
-              autoPlay
-              loop
-              muted
-              playsInline
-              poster="/assets/images/hero-poster.jpg"
-              className="w-full aspect-video bg-[#17100B] object-cover"
-            >
-              <source src="/assets/video/hero-room.mp4" type="video/mp4" />
-            </video>
           </div>
         </div>
       )}

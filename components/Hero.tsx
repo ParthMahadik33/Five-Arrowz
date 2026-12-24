@@ -14,13 +14,25 @@ interface HeroProps {
 export function Hero({ onOpenBooking }: HeroProps) {
   const heroRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoSrc, setVideoSrc] = useState<string | null>(null);
   const [videoReady, setVideoReady] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReducedMotion(mq.matches);
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } })
+      .connection;
+    const skipVideo = mq.matches || Boolean(conn?.saveData);
+    setReducedMotion(skipVideo);
+
+    if (!skipVideo) {
+      setVideoSrc(
+        window.innerWidth < 768
+          ? "/assets/videos/hero-room-mobile.mp4"
+          : "/assets/videos/hero-room.mp4"
+      );
+    }
 
     if (mq.matches) {
       return;
@@ -49,11 +61,11 @@ export function Hero({ onOpenBooking }: HeroProps) {
 
   useEffect(() => {
     const v = videoRef.current;
-    if (!v || reducedMotion) return;
+    if (!v || !videoSrc || reducedMotion) return;
     v.play().catch(() => {
       // Autoplay blocked on strict low-power browsers — poster image stays seamlessly visible
     });
-  }, [reducedMotion]);
+  }, [videoSrc, reducedMotion]);
 
   return (
     <section
@@ -64,18 +76,19 @@ export function Hero({ onOpenBooking }: HeroProps) {
       {/* Full-screen Hotel Room Video + Graceful Poster Fallback */}
       <div className="absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
         <Image
-          src="/assets/images/hero-poster.jpg"
+          src="/assets/posters/hero-poster.jpg"
           alt="Five Arrowz Hotel guest room interior with warm walnut panelling, upholstered headboard, and soft lighting"
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[66%_center] sm:object-[60%_center] scale-[1.01]"
+          className="object-cover object-[64%_center] sm:object-[58%_center] lg:object-[56%_center] scale-[1.01]"
         />
 
-        {!reducedMotion && !videoFailed && (
+        {!reducedMotion && !videoFailed && videoSrc && (
           <video
             ref={videoRef}
-            className={`absolute inset-0 h-full w-full object-cover object-[66%_center] sm:object-[60%_center] transition-opacity duration-1000 ${
+            src={videoSrc}
+            className={`absolute inset-0 h-full w-full object-cover object-[64%_center] sm:object-[58%_center] lg:object-[56%_center] transition-opacity duration-1000 ${
               videoReady ? "opacity-100" : "opacity-0"
             }`}
             autoPlay
@@ -83,12 +96,10 @@ export function Hero({ onOpenBooking }: HeroProps) {
             loop
             playsInline
             preload="metadata"
-            poster="/assets/images/hero-poster.jpg"
+            poster="/assets/posters/hero-poster.jpg"
             onCanPlay={() => setVideoReady(true)}
             onError={() => setVideoFailed(true)}
-          >
-            <source src="/assets/video/hero-room.mp4" type="video/mp4" />
-          </video>
+          />
         )}
 
         {/* Directional dark espresso gradient — strongest on the left for legibility, luminous over bed & sconce on the right */}
