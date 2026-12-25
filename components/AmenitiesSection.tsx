@@ -4,7 +4,6 @@ import { useState } from "react";
 import {
   Bell,
   Car,
-  Clock,
   MinusCircle,
   Plane,
   PlusCircle,
@@ -19,7 +18,6 @@ const PRIMARY_AMENITIES = [
   { label: "Free Parking", icon: Car },
   { label: "Room Service", icon: Bell },
   { label: "Airport Transfer", icon: Plane },
-  { label: "24-Hour Front Desk", icon: Clock },
 ] as const;
 
 export function AmenitiesSection() {
@@ -29,29 +27,28 @@ export function AmenitiesSection() {
     <section
       id="amenities"
       aria-labelledby="amenities-heading"
-      className="bg-ivory text-ink py-16 sm:py-20 lg:py-22"
+      className="bg-cream text-ink py-14 sm:py-16 lg:py-18"
     >
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-          {/* Left: Strong Editorial Heading */}
-          <div className="lg:col-span-4 space-y-2.5">
-            <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-gold">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+          {/* Left: Bold Dark Chocolate Serif Heading */}
+          <div className="lg:col-span-4 space-y-2">
+            <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-ink">
               Amenities
             </p>
             <h2
               id="amenities-heading"
-              className="font-editorial text-3xl sm:text-4xl lg:text-[40px] font-normal leading-[1.12] tracking-[-0.015em] text-ink heading-balance"
+              className="font-editorial text-3xl sm:text-4xl lg:text-[38px] font-medium leading-[1.14] tracking-[-0.015em] text-ink heading-balance"
             >
-              Everything You Need{" "}
-              <span className="block text-terracotta">
-                For A Comfortable Stay.
-              </span>
+              Everything You Need
+              <br />
+              For A Comfortable Stay.
             </h2>
           </div>
 
-          {/* Right: Horizontal Restrained Line-Icon Strip */}
-          <div className="lg:col-span-8 lg:border-l lg:border-ink/12 lg:pl-6">
-            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 divide-y sm:divide-y-0 lg:divide-x divide-ink/10">
+          {/* Right: 6-Item Horizontal Bold Line-Icon Strip */}
+          <div className="lg:col-span-8 lg:border-l lg:border-ink/18 lg:pl-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 lg:divide-x divide-ink/15">
               {PRIMARY_AMENITIES.map((item) => {
                 const Icon = item.icon;
                 return (
@@ -60,39 +57,38 @@ export function AmenitiesSection() {
                     className="flex flex-col items-center justify-center text-center gap-2.5 px-3 py-4 lg:py-2"
                   >
                     <Icon
-                      className="h-6 w-6 text-gold"
-                      strokeWidth={1.45}
+                      className="h-[26px] w-[26px] text-ink"
+                      strokeWidth={1.85}
                       aria-hidden="true"
                     />
-                    <span className="font-sans text-xs font-medium text-ink/90 leading-snug">
+                    <span className="font-sans text-xs font-semibold text-ink leading-snug">
                       {item.label}
                     </span>
                   </div>
                 );
               })}
 
-              {/* Additional Amenities Expand Toggle */}
               <button
                 type="button"
                 onClick={() => setShowAll((prev) => !prev)}
                 aria-expanded={showAll}
-                className="col-span-2 sm:col-span-1 flex flex-col items-center justify-center text-center gap-2.5 px-3 py-4 lg:py-2 text-ink transition-colors duration-200 hover:text-terracotta cursor-pointer"
+                className="flex flex-col items-center justify-center text-center gap-2.5 px-3 py-4 lg:py-2 text-ink transition-colors duration-200 hover:text-walnut-btn cursor-pointer"
               >
                 {showAll ? (
                   <MinusCircle
-                    className="h-6 w-6 text-terracotta"
-                    strokeWidth={1.45}
+                    className="h-[26px] w-[26px] text-walnut-btn"
+                    strokeWidth={1.85}
                     aria-hidden="true"
                   />
                 ) : (
                   <PlusCircle
-                    className="h-6 w-6 text-gold"
-                    strokeWidth={1.45}
+                    className="h-[26px] w-[26px] text-ink"
+                    strokeWidth={1.85}
                     aria-hidden="true"
                   />
                 )}
-                <span className="font-sans text-xs font-medium leading-snug">
-                  {showAll ? "Show Less" : "Additional Amenities"}
+                <span className="font-sans text-xs font-semibold leading-snug">
+                  {showAll ? "Less" : "& More"}
                 </span>
               </button>
             </div>
@@ -101,18 +97,18 @@ export function AmenitiesSection() {
 
         {/* Expandable Complete Verified Amenities Directory */}
         {showAll && (
-          <div className="mt-10 pt-8 border-t border-ink/12 grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="mt-10 pt-8 border-t border-ink/15 grid grid-cols-1 md:grid-cols-3 gap-8">
             {AMENITY_GROUPS.map((group) => (
               <div key={group.id} className="space-y-3">
-                <h3 className="font-editorial text-2xl font-normal text-ink">
+                <h3 className="font-editorial text-2xl font-medium text-ink">
                   {group.title}
                 </h3>
-                <ul className="space-y-2 text-sm text-taupe">
+                <ul className="space-y-2 text-sm text-ink-muted">
                   {group.items.map((item) => (
                     <li key={item.label} className="flex items-baseline gap-2.5">
                       <span
                         aria-hidden="true"
-                        className="h-1 w-1 rounded-full bg-terracotta shrink-0 translate-y-[-3px]"
+                        className="h-1.5 w-1.5 rounded-full bg-walnut-btn shrink-0 translate-y-[-2px]"
                       />
                       <span>{item.label}</span>
                     </li>

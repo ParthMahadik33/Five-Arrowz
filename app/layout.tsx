@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Newsreader, DM_Sans } from "next/font/google";
+import { Newsreader, Playfair_Display, DM_Sans } from "next/font/google";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import {
@@ -9,9 +9,16 @@ import {
   SITE_URL,
 } from "@/lib/hotel-data";
 
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-playfair",
+  display: "swap",
+});
+
 const newsreader = Newsreader({
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
+  weight: ["400", "500", "600"],
   style: ["normal", "italic"],
   variable: "--font-newsreader",
   display: "swap",
@@ -19,13 +26,13 @@ const newsreader = Newsreader({
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-dm-sans",
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#29160E",
+  themeColor: "#FAF0E6",
   width: "device-width",
   initialScale: 1,
 };
@@ -57,9 +64,9 @@ export const metadata: Metadata = {
       "A comfortable and convenient stay in Sakinaka, Andheri-Kurla Road, Mumbai. Air-conditioned rooms, 24-hour front desk, airport transfer, free Wi-Fi, and complimentary breakfast.",
     images: [
       {
-        url: "/assets/images/hero-bedroom.webp",
-        width: 1600,
-        height: 900,
+        url: "/assets/rooms/arrowz-royal-suite.webp",
+        width: 1280,
+        height: 960,
         alt: "Five Arrowz Hotel Mumbai guest room interior",
       },
     ],
@@ -69,7 +76,7 @@ export const metadata: Metadata = {
     title: "Five Arrowz Hotel, Mumbai — Close to International Airport",
     description:
       "Comfortable air-conditioned accommodation in Sakinaka, Andheri-Kurla Road, close to Mumbai International Airport.",
-    images: ["/assets/images/hero-bedroom.webp"],
+    images: ["/assets/rooms/arrowz-royal-suite.webp"],
   },
   robots: {
     index: true,
@@ -101,7 +108,7 @@ function buildHotelJsonLd() {
     description:
       "Five Arrowz Hotel is located in Sakinaka on Andheri-Kurla Road, Mumbai, offering well-appointed air-conditioned rooms close to Mumbai International Airport.",
     url: SITE_URL,
-    image: `${SITE_URL}/assets/images/hero-bedroom.webp`,
+    image: `${SITE_URL}/assets/rooms/arrowz-royal-suite.webp`,
     logo: `${SITE_URL}/assets/images/logo.png`,
     telephone: HOTEL_INFO.phones.map((p) => p.display),
     email: HOTEL_INFO.email,
@@ -129,9 +136,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${newsreader.variable} ${dmSans.variable} bg-espresso`}
+      className={`${playfair.variable} ${newsreader.variable} ${dmSans.variable} bg-cream`}
     >
-      <body className="font-sans bg-ivory text-ink antialiased">
+      <body className="font-sans bg-cream text-ink antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

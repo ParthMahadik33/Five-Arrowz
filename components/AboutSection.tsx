@@ -1,24 +1,46 @@
-import { BedDouble, Clock, Plane } from "lucide-react";
+import { BedDouble, Plane, Wifi } from "lucide-react";
 
-const EXPERIENCE_HIGHLIGHTS = [
-  {
-    title: "Airport Convenience",
-    description:
-      "Conveniently positioned on Andheri-Kurla Road near Mumbai International Airport.",
-    icon: Plane,
-  },
-  {
-    title: "24-Hour Hospitality",
-    description:
-      "Round-the-clock front desk and room service, always at your service.",
-    icon: Clock,
-  },
-  {
-    title: "Comfortable Rooms",
-    description:
-      "Well-appointed, air-conditioned rooms designed for a restful stay.",
-    icon: BedDouble,
-  },
+function Icon24Hours({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
+      <path
+        d="M21 12a9 9 0 1 1-2.64-6.36"
+        stroke="currentColor"
+        strokeWidth="1.85"
+        strokeLinecap="round"
+      />
+      <path
+        d="M21 4.5V8.5H17"
+        stroke="currentColor"
+        strokeWidth="1.85"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <text
+        x="11.5"
+        y="15"
+        textAnchor="middle"
+        fill="currentColor"
+        fontSize="8.2"
+        fontWeight="700"
+        fontFamily="var(--font-dm-sans), sans-serif"
+      >
+        24
+      </text>
+    </svg>
+  );
+}
+
+const TOP_STRIP_ITEMS = [
+  { label: "Airport Convenience", icon: Plane },
+  { label: "24-Hour Hospitality", icon: Icon24Hours },
+  { label: "Comfortable Rooms", icon: BedDouble },
+  { label: "Free Wi-Fi", icon: Wifi },
 ] as const;
 
 export function AboutSection() {
@@ -26,54 +48,64 @@ export function AboutSection() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="bg-ivory text-ink pt-20 sm:pt-24 lg:pt-28 pb-16 sm:pb-20 lg:pb-24"
+      className="bg-cream text-ink pt-20 sm:pt-24 lg:pt-24 pb-16 sm:pb-20 lg:pb-22"
     >
-      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          {/* Left: Experience Label + Display Heading + Terracotta Accent Bar */}
-          <div className="lg:col-span-6 space-y-5 lg:pr-8">
-            <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-terracotta">
-              The Five Arrowz Experience
-            </p>
+      <div className="mx-auto max-w-[1220px] px-5 sm:px-8 lg:px-12">
+        {/* 4-Item Compact Highlight Row Directly Below Overlapping Booking Bar */}
+        <ul
+          aria-label="Key Hotel Highlights"
+          className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-ink/18 pb-10 sm:pb-12 mb-10 sm:mb-12 border-b border-ink/12"
+        >
+          {TOP_STRIP_ITEMS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <li
+                key={item.label}
+                className="flex items-center justify-center gap-3 px-4 py-3 lg:py-1 text-center"
+              >
+                <Icon
+                  className="h-[22px] w-[22px] shrink-0 text-ink"
+                  strokeWidth={1.85}
+                  aria-hidden="true"
+                />
+                <span className="font-sans text-[13.5px] sm:text-[14px] font-semibold text-ink">
+                  {item.label}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+
+        {/* Editorial Two-Column Experience Statement */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* Left: Label with Horizontal Hairline + Display Heading */}
+          <div className="lg:col-span-6 space-y-3.5 lg:pr-6">
+            <div className="flex items-center gap-3">
+              <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-ink">
+                The Five Arrowz Experience
+              </p>
+              <span
+                aria-hidden="true"
+                className="h-[1.5px] w-9 bg-bronze shrink-0"
+              />
+            </div>
 
             <h2
               id="about-heading"
-              className="font-editorial text-4xl sm:text-5xl lg:text-[50px] font-normal leading-[1.1] tracking-[-0.015em] text-ink heading-balance"
+              className="font-editorial text-4xl sm:text-[44px] lg:text-[48px] font-medium leading-[1.1] tracking-[-0.015em] text-ink heading-balance"
             >
-              Comfort, Convenience, &amp; Warm Hospitality
+              Comfort, Convenience
+              <br />
+              &amp; Warm Hospitality.
             </h2>
-
-            <div
-              aria-hidden="true"
-              className="h-[2px] w-12 bg-terracotta pt-0"
-            />
           </div>
 
-          {/* Right: Three Concise Highlights Separated by Subtle Vertical Divider */}
-          <div className="lg:col-span-6 lg:border-l lg:border-gold/45 lg:pl-12 xl:pl-14">
-            <ul className="space-y-6 sm:space-y-7">
-              {EXPERIENCE_HIGHLIGHTS.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <li key={item.title} className="flex items-start gap-5">
-                    <span
-                      aria-hidden="true"
-                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold/55 text-gold mt-0.5"
-                    >
-                      <Icon className="h-[18px] w-[18px]" strokeWidth={1.5} />
-                    </span>
-                    <div className="space-y-1">
-                      <h3 className="font-sans text-[15px] sm:text-base font-semibold text-ink leading-snug">
-                        {item.title}
-                      </h3>
-                      <p className="text-sm text-taupe leading-relaxed body-pretty">
-                        {item.description}
-                      </p>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
+          {/* Right: Clean Vertical Hairline Divider + Grounded Factual Copy */}
+          <div className="lg:col-span-6 lg:border-l lg:border-ink/28 lg:pl-12 xl:pl-14">
+            <p className="font-sans text-[15px] sm:text-base font-medium leading-[1.72] text-ink max-w-md body-pretty">
+              Well-appointed rooms, thoughtful amenities, and a prime location
+              in Sakinaka, Mumbai, close to the International Airport.
+            </p>
           </div>
         </div>
       </div>

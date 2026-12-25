@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { HOTEL_INFO, NAV_LINKS } from "@/lib/hotel-data";
 import {
   Dialog,
@@ -16,15 +16,31 @@ export function Footer() {
   const [policyModal, setPolicyModal] = useState<"privacy" | "terms" | null>(
     null
   );
+  const [newsletterEmail, setNewsletterEmail] = useState("");
+  const [newsletterStatus, setNewsletterStatus] = useState<
+    "idle" | "error" | "sent"
+  >("idle");
+
   const currentYear = new Date().getFullYear();
 
+  const handleNewsletterSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = newsletterEmail.trim();
+    if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+      setNewsletterStatus("error");
+      return;
+    }
+    setNewsletterStatus("sent");
+    setNewsletterEmail("");
+  };
+
   return (
-    <footer className="bg-espresso text-ivory pb-16 lg:pb-0">
+    <footer className="bg-walnut-footer text-ivory-text pb-16 lg:pb-0">
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 pt-14 sm:pt-16 pb-8">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b border-ivory/12">
-          {/* Left: Five Arrowz Logo */}
-          <div className="md:col-span-4 space-y-4">
-            <a href="#home" className="inline-block">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-ivory-text/16">
+          {/* Column 1: Five Arrowz Logo */}
+          <div className="md:col-span-3 flex flex-col justify-start">
+            <a href="#home" className="inline-block w-fit">
               <Image
                 src="/assets/images/logo.png"
                 alt="Five Arrowz Hotel logo"
@@ -33,26 +49,22 @@ export function Footer() {
                 className="h-16 w-auto object-contain"
               />
             </a>
-            <p className="text-sm text-taupe-light leading-relaxed max-w-xs">
-              {HOTEL_INFO.name} &mdash; {HOTEL_INFO.tagline}. Comfortable
-              air-conditioned accommodation in Sakinaka, Mumbai.
-            </p>
           </div>
 
-          {/* Middle: Quick Links */}
-          <div className="md:col-span-3 md:border-l md:border-ivory/12 md:pl-8 space-y-4">
-            <p className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-ivory">
+          {/* Column 2: Quick Links */}
+          <div className="md:col-span-2 md:border-l md:border-ivory-text/18 md:pl-7 space-y-3.5">
+            <p className="font-sans text-xs font-semibold tracking-[0.04em] text-ivory-text">
               Quick Links
             </p>
             <nav
               aria-label="Footer Navigation"
-              className="flex flex-col space-y-2.5"
+              className="flex flex-col space-y-2"
             >
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
-                  className="text-sm text-taupe-light transition-colors duration-200 hover:text-gold-pale w-fit"
+                  className="text-sm text-taupe-light transition-colors duration-200 hover:text-ivory-text w-fit"
                 >
                   {link.label}
                 </a>
@@ -60,58 +72,110 @@ export function Footer() {
             </nav>
           </div>
 
-          {/* Right: Verified Contact Information & Address */}
-          <div className="md:col-span-5 space-y-4">
-            <p className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-ivory">
-              Contact Us
+          {/* Column 3: Contact Info & Address */}
+          <div className="md:col-span-4 md:border-l md:border-ivory-text/18 md:pl-7 space-y-3.5">
+            <p className="font-sans text-xs font-semibold tracking-[0.04em] text-ivory-text">
+              Contact
             </p>
-            <div className="space-y-3 text-sm text-taupe-light">
-              <div className="flex items-start gap-3">
+            <div className="space-y-2.5 text-sm text-taupe-light">
+              <div className="flex items-start gap-2.5">
                 <Phone
-                  className="h-4 w-4 shrink-0 mt-0.5 text-gold-soft"
-                  strokeWidth={1.6}
+                  className="h-4 w-4 shrink-0 mt-0.5 text-ivory-text"
+                  strokeWidth={1.85}
                   aria-hidden="true"
                 />
-                <div className="flex flex-wrap gap-x-3 gap-y-1">
-                  {HOTEL_INFO.phones.map((phone, idx) => (
-                    <span key={phone.raw} className="inline-flex items-center">
-                      {idx > 0 && <span className="mr-3 text-ivory/30">/</span>}
-                      <a
-                        href={phone.href}
-                        className="text-ivory/90 hover:text-gold-pale transition-colors"
-                      >
-                        {phone.display}
-                      </a>
-                    </span>
+                <div className="flex flex-col gap-0.5">
+                  {HOTEL_INFO.phones.map((phone) => (
+                    <a
+                      key={phone.raw}
+                      href={phone.href}
+                      className="text-ivory-text/92 hover:text-ivory-text transition-colors w-fit"
+                    >
+                      {phone.display}
+                    </a>
                   ))}
                 </div>
               </div>
 
-              <div className="flex items-start gap-3">
+              <div className="flex items-start gap-2.5">
                 <Mail
-                  className="h-4 w-4 shrink-0 mt-0.5 text-gold-soft"
-                  strokeWidth={1.6}
+                  className="h-4 w-4 shrink-0 mt-0.5 text-ivory-text"
+                  strokeWidth={1.85}
                   aria-hidden="true"
                 />
                 <a
                   href={HOTEL_INFO.emailHref}
-                  className="text-ivory/90 hover:text-gold-pale transition-colors"
+                  className="text-ivory-text/92 hover:text-ivory-text transition-colors break-all"
                 >
                   {HOTEL_INFO.email}
                 </a>
               </div>
 
-              <div className="flex items-start gap-3">
+              <div className="flex items-start gap-2.5">
                 <MapPin
-                  className="h-4 w-4 shrink-0 mt-0.5 text-gold-soft"
-                  strokeWidth={1.6}
+                  className="h-4 w-4 shrink-0 mt-0.5 text-ivory-text"
+                  strokeWidth={1.85}
                   aria-hidden="true"
                 />
-                <address className="not-italic leading-relaxed">
+                <address className="not-italic leading-relaxed text-xs sm:text-[13px]">
                   {HOTEL_INFO.address}
                 </address>
               </div>
             </div>
+          </div>
+
+          {/* Column 4: Stay Updated */}
+          <div className="md:col-span-3 md:border-l md:border-ivory-text/18 md:pl-7 space-y-3.5">
+            <p className="font-sans text-xs font-semibold tracking-[0.04em] text-ivory-text">
+              Stay Updated
+            </p>
+            <p className="text-xs text-taupe-light leading-relaxed">
+              Get updates on offers and stays.
+            </p>
+            <form
+              onSubmit={handleNewsletterSubmit}
+              noValidate
+              className="flex items-stretch"
+            >
+              <label htmlFor="footer-newsletter-email" className="sr-only">
+                Email address
+              </label>
+              <input
+                id="footer-newsletter-email"
+                type="email"
+                value={newsletterEmail}
+                onChange={(e) => {
+                  setNewsletterEmail(e.target.value);
+                  if (newsletterStatus !== "idle") setNewsletterStatus("idle");
+                }}
+                placeholder="Enter your email"
+                className="min-w-0 flex-1 bg-walnut-deep/45 border border-ivory-text/28 border-r-0 rounded-l-[4px] px-3.5 py-2.5 text-xs text-ivory-text placeholder:text-taupe-light/65 focus:outline-none focus:border-paper"
+              />
+              <button
+                type="submit"
+                aria-label="Request stay updates"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-r-[4px] bg-paper text-ink transition-colors duration-200 hover:bg-cream cursor-pointer"
+              >
+                <ArrowRight className="h-4 w-4" strokeWidth={1.8} />
+              </button>
+            </form>
+            {newsletterStatus === "error" && (
+              <p className="text-[11px] text-ivory-text/90" role="alert">
+                Please enter a valid email address.
+              </p>
+            )}
+            {newsletterStatus === "sent" && (
+              <p className="text-[11px] text-taupe-light leading-relaxed">
+                Thank you. For immediate seasonal tariff enquiries, contact{" "}
+                <a
+                  href={HOTEL_INFO.emailHref}
+                  className="underline underline-offset-2 text-ivory-text"
+                >
+                  {HOTEL_INFO.email}
+                </a>
+                .
+              </p>
+            )}
           </div>
         </div>
 
@@ -125,17 +189,17 @@ export function Footer() {
             <button
               type="button"
               onClick={() => setPolicyModal("privacy")}
-              className="hover:text-ivory transition-colors cursor-pointer"
+              className="hover:text-ivory-text transition-colors cursor-pointer"
             >
               Privacy Policy
             </button>
-            <span aria-hidden="true" className="text-ivory/25">
+            <span aria-hidden="true" className="text-ivory-text/30">
               |
             </span>
             <button
               type="button"
               onClick={() => setPolicyModal("terms")}
-              className="hover:text-ivory transition-colors cursor-pointer"
+              className="hover:text-ivory-text transition-colors cursor-pointer"
             >
               Terms &amp; Conditions
             </button>
@@ -152,7 +216,7 @@ export function Footer() {
       >
         <DialogContent>
           <DialogHeader className="mb-4 pr-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-terracotta">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-bronze">
               {HOTEL_INFO.name}
             </p>
             <DialogTitle>
@@ -178,14 +242,14 @@ export function Footer() {
                 direct assistance, contact our 24-hour front desk at{" "}
                 <a
                   href={HOTEL_INFO.phones[0].href}
-                  className="text-terracotta underline underline-offset-4"
+                  className="text-walnut-btn underline underline-offset-4"
                 >
                   {HOTEL_INFO.phones[0].display}
                 </a>{" "}
                 or{" "}
                 <a
                   href={HOTEL_INFO.emailHref}
-                  className="text-terracotta underline underline-offset-4"
+                  className="text-walnut-btn underline underline-offset-4"
                 >
                   {HOTEL_INFO.email}
                 </a>

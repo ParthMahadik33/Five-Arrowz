@@ -37,7 +37,7 @@ export function BookingModal({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader className="mb-5 pr-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-terracotta">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-bronze">
             Direct Reservation Desk
           </p>
           <DialogTitle>Check availability &amp; enquire</DialogTitle>
@@ -48,19 +48,19 @@ export function BookingModal({
         </DialogHeader>
 
         {hasStayDates && (
-          <div className="mb-6 bg-ivory border border-espresso/12 px-4 py-3.5 rounded-[5px] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="mb-6 bg-cream border border-ink/12 px-4 py-3.5 rounded-[5px] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="text-xs sm:text-[13px] text-ink leading-relaxed">
               <p className="font-semibold">
                 {formatDisplayDate(initialDraft!.checkIn!)} &rarr;{" "}
                 {formatDisplayDate(initialDraft!.checkOut!)}
                 {nights > 0 && (
-                  <span className="text-taupe font-normal">
+                  <span className="text-ink-muted font-normal">
                     {" "}
                     &middot; {nights} {nights === 1 ? "night" : "nights"}
                   </span>
                 )}
               </p>
-              <p className="text-taupe mt-0.5">
+              <p className="text-ink-muted mt-0.5">
                 {formatGuestSummary(
                   initialDraft?.adults ?? 2,
                   initialDraft?.children ?? 0
@@ -75,7 +75,7 @@ export function BookingModal({
               href={buildQuickWhatsAppUrl(initialDraft ?? {})}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 shrink-0 bg-terracotta text-ivory px-4 py-2.5 rounded-[5px] text-xs font-medium transition-colors duration-300 hover:bg-terracotta-dark"
+              className="inline-flex items-center justify-center gap-2 shrink-0 bg-walnut-btn text-cream px-4 py-2.5 rounded-[5px] text-xs font-medium transition-colors duration-250 hover:bg-walnut-btn-hover"
             >
               <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
               WhatsApp Desk

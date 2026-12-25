@@ -124,7 +124,7 @@ export function BookingForm({
     return (
       <div className="space-y-6">
         <div className="border-t border-b border-ink/14 py-5 space-y-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-terracotta">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-bronze">
             {prepared.mode === "api"
               ? "Enquiry Submitted"
               : "Enquiry Summary Ready — Direct Desk Confirmation"}
@@ -137,24 +137,24 @@ export function BookingForm({
 
           <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 pt-2 text-sm">
             <div>
-              <dt className="text-xs font-medium text-taupe">Guest</dt>
+              <dt className="text-xs font-medium text-muted">Guest</dt>
               <dd className="text-ink mt-0.5">
                 {prepared.referenceSummary.fullName}
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-medium text-taupe">Contact</dt>
+              <dt className="text-xs font-medium text-muted">Contact</dt>
               <dd className="text-ink mt-0.5">
                 {prepared.referenceSummary.phone}
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-medium text-taupe">Stay Dates</dt>
+              <dt className="text-xs font-medium text-muted">Stay Dates</dt>
               <dd className="text-ink mt-0.5">
                 {formatDisplayDate(prepared.referenceSummary.checkIn)} &rarr;{" "}
                 {formatDisplayDate(prepared.referenceSummary.checkOut)}
                 {prepared.nights > 0 && (
-                  <span className="text-taupe">
+                  <span className="text-muted">
                     {" "}
                     ({prepared.nights} {prepared.nights === 1 ? "night" : "nights"})
                   </span>
@@ -162,7 +162,7 @@ export function BookingForm({
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-medium text-taupe">
+              <dt className="text-xs font-medium text-muted">
                 Guests &amp; Room
               </dt>
               <dd className="text-ink mt-0.5">
@@ -181,7 +181,7 @@ export function BookingForm({
             href={prepared.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 bg-terracotta text-ivory px-6 py-3 rounded-[5px] text-sm font-medium transition-colors duration-300 hover:bg-terracotta-dark"
+            className="inline-flex items-center gap-2.5 bg-walnut-btn text-cream px-6 py-3 rounded-[5px] text-sm font-medium transition-colors duration-250 hover:bg-walnut-btn-hover"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
             Enquire via WhatsApp
@@ -189,7 +189,7 @@ export function BookingForm({
 
           <a
             href={prepared.mailtoUrl}
-            className="inline-flex items-center gap-2.5 border border-ink/25 px-5 py-3 rounded-[5px] text-sm font-medium text-ink transition-colors duration-300 hover:border-espresso hover:bg-espresso hover:text-ivory"
+            className="inline-flex items-center gap-2.5 border border-ink/25 px-5 py-3 rounded-[5px] text-sm font-medium text-ink transition-colors duration-250 hover:bg-walnut-btn hover:text-cream hover:border-walnut-btn"
           >
             <Mail className="h-4 w-4" aria-hidden="true" />
             Send via Email
@@ -198,11 +198,11 @@ export function BookingForm({
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-2 border border-ink/18 px-4 py-3 rounded-[5px] text-sm font-medium text-taupe transition-colors duration-300 hover:border-ink/40 hover:text-ink cursor-pointer"
+            className="inline-flex items-center gap-2 border border-ink/18 px-4 py-3 rounded-[5px] text-sm font-medium text-ink-muted transition-colors duration-250 hover:border-ink/40 hover:text-ink cursor-pointer"
           >
             {copied ? (
               <>
-                <Check className="h-4 w-4 text-terracotta" aria-hidden="true" />
+                <Check className="h-4 w-4 text-bronze" aria-hidden="true" />
                 Copied
               </>
             ) : (
@@ -214,21 +214,21 @@ export function BookingForm({
           </button>
         </div>
 
-        <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-taupe">
+        <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-muted">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <span className="font-medium text-taupe">Call Front Desk:</span>
+            <span className="font-medium text-muted">Call Front Desk:</span>
             <a
               href={prepared.primaryPhoneHref}
-              className="inline-flex items-center gap-1.5 text-ink hover:text-terracotta transition-colors"
+              className="inline-flex items-center gap-1.5 text-ink hover:text-bronze transition-colors"
             >
-              <Phone className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+              <Phone className="h-3.5 w-3.5 text-bronze" aria-hidden="true" />
               {prepared.primaryPhoneDisplay}
             </a>
             <a
               href={prepared.secondaryPhoneHref}
-              className="inline-flex items-center gap-1.5 text-ink hover:text-terracotta transition-colors"
+              className="inline-flex items-center gap-1.5 text-ink hover:text-bronze transition-colors"
             >
-              <Phone className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+              <Phone className="h-3.5 w-3.5 text-bronze" aria-hidden="true" />
               {prepared.secondaryPhoneDisplay}
             </a>
           </div>
@@ -236,7 +236,7 @@ export function BookingForm({
           <button
             type="button"
             onClick={() => setPrepared(null)}
-            className="inline-flex items-center gap-1.5 text-terracotta hover:text-ink transition-colors self-start sm:self-auto cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-walnut-btn hover:text-ink transition-colors self-start sm:self-auto cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             Edit Enquiry
@@ -247,9 +247,9 @@ export function BookingForm({
   }
 
   const inputBase =
-    "w-full bg-transparent border-0 border-b border-ink/22 px-0 py-2.5 text-sm text-ink placeholder:text-taupe/70 transition-colors duration-300 focus:border-terracotta focus:outline-none";
-  const labelBase = "block text-xs font-medium text-taupe mb-1";
-  const errorClass = "mt-1.5 text-xs text-terracotta";
+    "w-full bg-transparent border-0 border-b border-ink/22 px-0 py-2.5 text-sm text-ink placeholder:text-muted/70 transition-colors duration-300 focus:border-walnut-btn focus:outline-none";
+  const labelBase = "block text-xs font-medium text-ink-muted mb-1";
+  const errorClass = "mt-1.5 text-xs text-[#8C3B2B]";
 
   return (
     <form
@@ -268,7 +268,7 @@ export function BookingForm({
             autoComplete="name"
             placeholder="Your full name"
             aria-invalid={Boolean(errors.fullName)}
-            className={cn(inputBase, errors.fullName && "border-terracotta")}
+            className={cn(inputBase, errors.fullName && "border-[#8C3B2B]")}
             {...register("fullName")}
           />
           {errors.fullName && (
@@ -288,7 +288,7 @@ export function BookingForm({
             autoComplete="tel"
             placeholder="+91 98XXX XXXXX"
             aria-invalid={Boolean(errors.phone)}
-            className={cn(inputBase, errors.phone && "border-terracotta")}
+            className={cn(inputBase, errors.phone && "border-[#8C3B2B]")}
             {...register("phone")}
           />
           {errors.phone && (
@@ -309,7 +309,7 @@ export function BookingForm({
             type="date"
             min={todayIso || undefined}
             aria-invalid={Boolean(errors.checkIn)}
-            className={cn(inputBase, errors.checkIn && "border-terracotta")}
+            className={cn(inputBase, errors.checkIn && "border-[#8C3B2B]")}
             {...register("checkIn")}
           />
           {errors.checkIn && (
@@ -330,7 +330,7 @@ export function BookingForm({
               checkInValue ? addDaysIso(checkInValue, 1) : todayIso || undefined
             }
             aria-invalid={Boolean(errors.checkOut)}
-            className={cn(inputBase, errors.checkOut && "border-terracotta")}
+            className={cn(inputBase, errors.checkOut && "border-[#8C3B2B]")}
             {...register("checkOut")}
           />
           {errors.checkOut && (
@@ -352,7 +352,7 @@ export function BookingForm({
             min={1}
             max={16}
             aria-invalid={Boolean(errors.adults)}
-            className={cn(inputBase, errors.adults && "border-terracotta")}
+            className={cn(inputBase, errors.adults && "border-[#8C3B2B]")}
             {...register("adults")}
           />
           {errors.adults && (
@@ -372,7 +372,7 @@ export function BookingForm({
             min={0}
             max={12}
             aria-invalid={Boolean(errors.children)}
-            className={cn(inputBase, errors.children && "border-terracotta")}
+            className={cn(inputBase, errors.children && "border-[#8C3B2B]")}
             {...register("children")}
           />
           {errors.children && (
@@ -392,7 +392,7 @@ export function BookingForm({
             className={cn(
               inputBase,
               "bg-paper cursor-pointer",
-              errors.roomPreference && "border-terracotta"
+              errors.roomPreference && "border-[#8C3B2B]"
             )}
             {...register("roomPreference")}
           >
@@ -438,7 +438,7 @@ export function BookingForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="group inline-flex items-center justify-center gap-3 min-w-[220px] h-[50px] px-7 rounded-[5px] bg-terracotta text-ivory font-sans text-sm font-medium transition-colors duration-300 hover:bg-terracotta-dark active:scale-[0.985] disabled:opacity-60 cursor-pointer"
+          className="group inline-flex items-center justify-center gap-3 min-w-[220px] h-[50px] px-7 rounded-[5px] bg-walnut-btn text-cream font-sans text-sm font-medium transition-colors duration-250 hover:bg-walnut-btn-hover active:scale-[0.985] disabled:opacity-60 cursor-pointer"
         >
           <span>
             {isSubmitting ? "Preparing Enquiry..." : "Review Stay Enquiry"}
@@ -450,7 +450,7 @@ export function BookingForm({
           />
         </button>
 
-        <p className="text-xs text-taupe leading-relaxed">
+        <p className="text-xs text-muted leading-relaxed">
           Check-in {HOTEL_INFO.checkIn} &middot; Check-out {HOTEL_INFO.checkOut}
         </p>
       </div>

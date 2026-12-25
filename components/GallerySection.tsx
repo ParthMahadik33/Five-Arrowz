@@ -8,7 +8,7 @@ import { GALLERY_ITEMS } from "@/lib/hotel-data";
 export function GallerySection() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
-  const featuredStrip = GALLERY_ITEMS.slice(0, 3);
+  const featuredStrip = GALLERY_ITEMS.slice(0, 4);
 
   const closeLightbox = useCallback(() => setActiveIndex(null), []);
   const showPrev = useCallback(() => {
@@ -43,18 +43,18 @@ export function GallerySection() {
     <section
       id="gallery"
       aria-labelledby="gallery-heading"
-      className="bg-espresso text-ivory py-14 sm:py-16 lg:py-20"
+      className="bg-sand text-ink py-14 sm:py-16 lg:py-18"
     >
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
-          {/* Left: Gallery Label, Heading & Circular Lightbox Trigger */}
-          <div className="lg:col-span-3 space-y-4">
-            <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-soft">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-6 items-center">
+          {/* Left: Heading & Bold Dark-Outlined Circular Arrow */}
+          <div className="lg:col-span-2 space-y-3.5">
+            <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-ink">
               Gallery
             </p>
             <h2
               id="gallery-heading"
-              className="font-editorial text-4xl sm:text-[42px] font-normal leading-[1.08] text-ivory"
+              className="font-editorial text-4xl sm:text-[40px] font-medium leading-[1.08] text-ink"
             >
               A Closer
               <br />
@@ -64,38 +64,32 @@ export function GallerySection() {
               type="button"
               onClick={() => setActiveIndex(0)}
               aria-label="Open full photo gallery"
-              className="group inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold-soft/65 text-gold-pale transition-colors duration-300 hover:bg-gold-soft hover:text-espresso cursor-pointer"
+              className="group inline-flex h-10 w-10 items-center justify-center rounded-full border-[1.5px] border-ink text-ink transition-colors duration-250 hover:bg-walnut-btn hover:text-cream hover:border-walnut-btn cursor-pointer"
             >
               <ArrowRight
                 className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
-                strokeWidth={1.6}
+                strokeWidth={2}
               />
             </button>
           </div>
 
-          {/* Right: 3-Image Horizontal Strip with Consistent 4:3 Heights */}
-          <div className="lg:col-span-9 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
+          {/* Right: Four Horizontally Arranged Photographs */}
+          <div className="lg:col-span-10 grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
             {featuredStrip.map((item, idx) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => setActiveIndex(idx)}
                 aria-label={`Inspect ${item.caption} in full screen`}
-                className="group relative aspect-[4/3] w-full overflow-hidden rounded-[5px] bg-chocolate cursor-pointer text-left"
+                className="group relative aspect-[4/3] w-full overflow-hidden rounded-[4px] bg-mist cursor-pointer text-left"
               >
                 <Image
                   src={item.src}
                   alt={item.alt}
                   fill
-                  sizes="(max-width: 640px) 100vw, 28vw"
+                  sizes="(max-width: 640px) 50vw, 22vw"
                   className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                 />
-                <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-espresso-deep/80 to-transparent px-3.5 pt-8 pb-2.5 flex items-end justify-between text-[11px] text-ivory/90 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                  <span>{item.caption}</span>
-                  <span className="text-gold-pale">
-                    {item.isConceptual ? "Conceptual" : "Hotel"}
-                  </span>
-                </span>
               </button>
             ))}
           </div>
@@ -108,11 +102,11 @@ export function GallerySection() {
           role="dialog"
           aria-modal="true"
           aria-label={GALLERY_ITEMS[activeIndex].caption}
-          className="fixed inset-0 z-50 bg-espresso-deep/96 backdrop-blur-sm flex flex-col justify-between p-5 sm:p-10 text-ivory"
+          className="fixed inset-0 z-50 bg-walnut-deep/95 backdrop-blur-sm flex flex-col justify-between p-5 sm:p-10 text-ivory-text"
           onClick={closeLightbox}
         >
           <div
-            className="flex items-center justify-between text-xs font-medium tracking-[0.14em] text-taupe-light"
+            className="flex items-center justify-between text-xs font-semibold tracking-[0.14em] text-taupe-light"
             onClick={(e) => e.stopPropagation()}
           >
             <span>
@@ -123,10 +117,10 @@ export function GallerySection() {
               type="button"
               onClick={closeLightbox}
               aria-label="Close gallery"
-              className="inline-flex items-center gap-2 text-ivory hover:text-gold-soft transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 text-ivory-text hover:text-cream transition-colors cursor-pointer"
             >
               <span className="hidden sm:inline">Close</span>
-              <X className="h-5 w-5" strokeWidth={1.5} />
+              <X className="h-5 w-5" strokeWidth={2} />
             </button>
           </div>
 
@@ -149,7 +143,7 @@ export function GallerySection() {
             onClick={(e) => e.stopPropagation()}
           >
             <div>
-              <p className="font-editorial text-xl sm:text-2xl text-ivory">
+              <p className="font-editorial text-xl sm:text-2xl text-ivory-text">
                 {GALLERY_ITEMS[activeIndex].caption}
               </p>
               <p className="text-xs text-taupe-light mt-0.5">
@@ -162,17 +156,17 @@ export function GallerySection() {
                 type="button"
                 onClick={showPrev}
                 aria-label="Previous photograph"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ivory/25 text-ivory transition-colors hover:border-gold-soft hover:text-gold-soft cursor-pointer"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ivory-text/40 text-ivory-text transition-colors hover:bg-paper hover:text-ink cursor-pointer"
               >
-                <ChevronLeft className="h-5 w-5" strokeWidth={1.5} />
+                <ChevronLeft className="h-5 w-5" strokeWidth={2} />
               </button>
               <button
                 type="button"
                 onClick={showNext}
                 aria-label="Next photograph"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ivory/25 text-ivory transition-colors hover:border-gold-soft hover:text-gold-soft cursor-pointer"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ivory-text/40 text-ivory-text transition-colors hover:bg-paper hover:text-ink cursor-pointer"
               >
-                <ChevronRight className="h-5 w-5" strokeWidth={1.5} />
+                <ChevronRight className="h-5 w-5" strokeWidth={2} />
               </button>
             </div>
           </div>

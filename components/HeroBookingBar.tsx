@@ -132,22 +132,22 @@ export function HeroBookingBar({ onCheckAvailability }: HeroBookingBarProps) {
         onSubmit={handleSubmit}
         noValidate
         aria-label="Check Room Availability"
-        className="relative bg-paper text-ink rounded-[6px] border border-espresso/12 p-3 sm:p-3.5 lg:p-2.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_0.95fr_1.05fr_auto] items-stretch gap-2 lg:gap-0 shadow-[0_18px_48px_rgba(41,22,14,0.22)]"
+        className="relative bg-paper text-ink rounded-[6px] border border-ink/14 p-3 sm:p-3.5 lg:p-2.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_0.92fr_1.05fr_auto] items-stretch gap-2 lg:gap-0 shadow-[0_14px_40px_rgba(43,27,18,0.16)]"
       >
         {/* FIELD 1 — CHECK-IN */}
         <div
           onClick={() => openNativePicker(checkInRef)}
-          className="relative flex items-center gap-3 px-4 py-3 lg:py-3.5 lg:border-r lg:border-ink/12 rounded-[4px] lg:rounded-none transition-colors duration-200 hover:bg-cream/60 cursor-pointer"
+          className="relative flex items-center gap-3 px-4 py-3 lg:py-3.5 lg:border-r lg:border-ink/15 rounded-[4px] lg:rounded-none transition-colors duration-200 hover:bg-cream cursor-pointer"
         >
           <Calendar
-            className="h-[18px] w-[18px] shrink-0 text-taupe"
-            strokeWidth={1.5}
+            className="h-5 w-5 shrink-0 text-ink"
+            strokeWidth={1.85}
             aria-hidden="true"
           />
           <div className="min-w-0 flex-1">
             <label
               htmlFor="hero-checkin"
-              className="block font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-taupe mb-0.5 cursor-pointer"
+              className="block font-sans text-[11px] font-medium text-ink-muted mb-0.5 cursor-pointer"
             >
               Check-in
             </label>
@@ -156,8 +156,8 @@ export function HeroBookingBar({ onCheckAvailability }: HeroBookingBarProps) {
                 {checkIn ? formatDisplayDate(checkIn) : "Select date"}
               </span>
               <ChevronDown
-                className="h-3.5 w-3.5 text-taupe shrink-0"
-                strokeWidth={1.7}
+                className="h-4 w-4 text-ink shrink-0"
+                strokeWidth={2}
                 aria-hidden="true"
               />
             </div>
@@ -177,23 +177,23 @@ export function HeroBookingBar({ onCheckAvailability }: HeroBookingBarProps) {
         {/* FIELD 2 — CHECK-OUT */}
         <div
           onClick={() => openNativePicker(checkOutRef)}
-          className="relative flex items-center gap-3 px-4 py-3 lg:py-3.5 lg:border-r lg:border-ink/12 rounded-[4px] lg:rounded-none transition-colors duration-200 hover:bg-cream/60 cursor-pointer"
+          className="relative flex items-center gap-3 px-4 py-3 lg:py-3.5 lg:border-r lg:border-ink/15 rounded-[4px] lg:rounded-none transition-colors duration-200 hover:bg-cream cursor-pointer"
         >
           <Calendar
-            className="h-[18px] w-[18px] shrink-0 text-taupe"
-            strokeWidth={1.5}
+            className="h-5 w-5 shrink-0 text-ink"
+            strokeWidth={1.85}
             aria-hidden="true"
           />
           <div className="min-w-0 flex-1">
             <div className="flex items-center justify-between gap-2 mb-0.5">
               <label
                 htmlFor="hero-checkout"
-                className="block font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-taupe cursor-pointer"
+                className="block font-sans text-[11px] font-medium text-ink-muted cursor-pointer"
               >
                 Check-out
               </label>
               {nights > 0 && (
-                <span className="text-[10.5px] font-medium text-terracotta">
+                <span className="text-[11px] font-semibold text-ink">
                   {nights} {nights === 1 ? "night" : "nights"}
                 </span>
               )}
@@ -203,8 +203,8 @@ export function HeroBookingBar({ onCheckAvailability }: HeroBookingBarProps) {
                 {checkOut ? formatDisplayDate(checkOut) : "Select date"}
               </span>
               <ChevronDown
-                className="h-3.5 w-3.5 text-taupe shrink-0"
-                strokeWidth={1.7}
+                className="h-4 w-4 text-ink shrink-0"
+                strokeWidth={2}
                 aria-hidden="true"
               />
             </div>
@@ -224,22 +224,22 @@ export function HeroBookingBar({ onCheckAvailability }: HeroBookingBarProps) {
         {/* FIELD 3 — GUESTS */}
         <div
           ref={guestsMenuRef}
-          className="relative lg:border-r lg:border-ink/12"
+          className="relative lg:border-r lg:border-ink/15"
         >
           <button
             type="button"
             onClick={() => setGuestsOpen((prev) => !prev)}
             aria-expanded={guestsOpen}
             aria-haspopup="dialog"
-            className="w-full h-full flex items-center gap-3 text-left px-4 py-3 lg:py-3.5 rounded-[4px] lg:rounded-none transition-colors duration-200 hover:bg-cream/60 cursor-pointer"
+            className="w-full h-full flex items-center gap-3 text-left px-4 py-3 lg:py-3.5 rounded-[4px] lg:rounded-none transition-colors duration-200 hover:bg-cream cursor-pointer"
           >
             <User
-              className="h-[18px] w-[18px] shrink-0 text-taupe"
-              strokeWidth={1.5}
+              className="h-5 w-5 shrink-0 text-ink"
+              strokeWidth={1.85}
               aria-hidden="true"
             />
             <div className="min-w-0 flex-1">
-              <span className="block font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-taupe mb-0.5">
+              <span className="block font-sans text-[11px] font-medium text-ink-muted mb-0.5">
                 Guests
               </span>
               <div className="flex items-center justify-between gap-2">
@@ -248,10 +248,10 @@ export function HeroBookingBar({ onCheckAvailability }: HeroBookingBarProps) {
                 </span>
                 <ChevronDown
                   className={cn(
-                    "h-3.5 w-3.5 text-taupe shrink-0 transition-transform duration-200",
+                    "h-4 w-4 text-ink shrink-0 transition-transform duration-200",
                     guestsOpen && "rotate-180"
                   )}
-                  strokeWidth={1.7}
+                  strokeWidth={2}
                   aria-hidden="true"
                 />
               </div>
@@ -262,12 +262,12 @@ export function HeroBookingBar({ onCheckAvailability }: HeroBookingBarProps) {
             <div
               role="dialog"
               aria-label="Select number of guests"
-              className="absolute left-0 right-0 lg:right-auto lg:w-[276px] bottom-[calc(100%+12px)] z-30 bg-paper border border-espresso/15 rounded-[5px] p-5 shadow-[0_18px_48px_rgba(41,22,14,0.28)] space-y-4"
+              className="absolute left-0 right-0 lg:right-auto lg:w-[276px] bottom-[calc(100%+12px)] z-30 bg-paper border border-ink/20 rounded-[5px] p-5 shadow-[0_18px_48px_rgba(43,27,18,0.24)] space-y-4"
             >
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <p className="text-sm font-medium text-ink">Adults</p>
-                  <p className="text-xs text-taupe">Ages 12+</p>
+                  <p className="text-sm font-semibold text-ink">Adults</p>
+                  <p className="text-xs text-muted">Ages 12+</p>
                 </div>
                 <div className="flex items-center gap-3">
                   <button
@@ -275,11 +275,11 @@ export function HeroBookingBar({ onCheckAvailability }: HeroBookingBarProps) {
                     onClick={() => setAdults((a) => Math.max(1, a - 1))}
                     disabled={adults <= 1}
                     aria-label="Decrease adults"
-                    className="inline-flex h-8 w-8 items-center justify-center border border-ink/20 text-ink transition-colors hover:border-terracotta disabled:opacity-35 cursor-pointer"
+                    className="inline-flex h-8 w-8 items-center justify-center border border-ink/30 text-ink transition-colors hover:border-walnut-btn disabled:opacity-35 cursor-pointer"
                   >
-                    <Minus className="h-3.5 w-3.5" />
+                    <Minus className="h-3.5 w-3.5" strokeWidth={2} />
                   </button>
-                  <span className="w-5 text-center text-sm font-medium text-ink tabular-nums">
+                  <span className="w-5 text-center text-sm font-semibold text-ink tabular-nums">
                     {adults}
                   </span>
                   <button
@@ -287,19 +287,19 @@ export function HeroBookingBar({ onCheckAvailability }: HeroBookingBarProps) {
                     onClick={() => setAdults((a) => Math.min(16, a + 1))}
                     disabled={adults >= 16}
                     aria-label="Increase adults"
-                    className="inline-flex h-8 w-8 items-center justify-center border border-ink/20 text-ink transition-colors hover:border-terracotta disabled:opacity-35 cursor-pointer"
+                    className="inline-flex h-8 w-8 items-center justify-center border border-ink/30 text-ink transition-colors hover:border-walnut-btn disabled:opacity-35 cursor-pointer"
                   >
-                    <Plus className="h-3.5 w-3.5" />
+                    <Plus className="h-3.5 w-3.5" strokeWidth={2} />
                   </button>
                 </div>
               </div>
 
-              <div className="h-px bg-ink/10" aria-hidden="true" />
+              <div className="h-px bg-ink/12" aria-hidden="true" />
 
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <p className="text-sm font-medium text-ink">Children</p>
-                  <p className="text-xs text-taupe">Under 12</p>
+                  <p className="text-sm font-semibold text-ink">Children</p>
+                  <p className="text-xs text-muted">Under 12</p>
                 </div>
                 <div className="flex items-center gap-3">
                   <button
@@ -307,11 +307,11 @@ export function HeroBookingBar({ onCheckAvailability }: HeroBookingBarProps) {
                     onClick={() => setChildren((c) => Math.max(0, c - 1))}
                     disabled={children <= 0}
                     aria-label="Decrease children"
-                    className="inline-flex h-8 w-8 items-center justify-center border border-ink/20 text-ink transition-colors hover:border-terracotta disabled:opacity-35 cursor-pointer"
+                    className="inline-flex h-8 w-8 items-center justify-center border border-ink/30 text-ink transition-colors hover:border-walnut-btn disabled:opacity-35 cursor-pointer"
                   >
-                    <Minus className="h-3.5 w-3.5" />
+                    <Minus className="h-3.5 w-3.5" strokeWidth={2} />
                   </button>
-                  <span className="w-5 text-center text-sm font-medium text-ink tabular-nums">
+                  <span className="w-5 text-center text-sm font-semibold text-ink tabular-nums">
                     {children}
                   </span>
                   <button
@@ -319,9 +319,9 @@ export function HeroBookingBar({ onCheckAvailability }: HeroBookingBarProps) {
                     onClick={() => setChildren((c) => Math.min(12, c + 1))}
                     disabled={children >= 12}
                     aria-label="Increase children"
-                    className="inline-flex h-8 w-8 items-center justify-center border border-ink/20 text-ink transition-colors hover:border-terracotta disabled:opacity-35 cursor-pointer"
+                    className="inline-flex h-8 w-8 items-center justify-center border border-ink/30 text-ink transition-colors hover:border-walnut-btn disabled:opacity-35 cursor-pointer"
                   >
-                    <Plus className="h-3.5 w-3.5" />
+                    <Plus className="h-3.5 w-3.5" strokeWidth={2} />
                   </button>
                 </div>
               </div>
@@ -330,7 +330,7 @@ export function HeroBookingBar({ onCheckAvailability }: HeroBookingBarProps) {
                 <button
                   type="button"
                   onClick={() => setGuestsOpen(false)}
-                  className="text-xs font-semibold uppercase tracking-[0.12em] text-terracotta hover:text-ink transition-colors cursor-pointer"
+                  className="text-xs font-semibold uppercase tracking-[0.12em] text-walnut-btn hover:text-ink transition-colors cursor-pointer"
                 >
                   Done
                 </button>
@@ -340,16 +340,16 @@ export function HeroBookingBar({ onCheckAvailability }: HeroBookingBarProps) {
         </div>
 
         {/* FIELD 4 — ROOM TYPE */}
-        <div className="relative flex items-center gap-3 px-4 py-3 lg:py-3.5 rounded-[4px] lg:rounded-none transition-colors duration-200 hover:bg-cream/60">
+        <div className="relative flex items-center gap-3 px-4 py-3 lg:py-3.5 rounded-[4px] lg:rounded-none transition-colors duration-200 hover:bg-cream">
           <BedDouble
-            className="h-[18px] w-[18px] shrink-0 text-taupe"
-            strokeWidth={1.5}
+            className="h-5 w-5 shrink-0 text-ink"
+            strokeWidth={1.85}
             aria-hidden="true"
           />
           <div className="min-w-0 flex-1">
             <label
               htmlFor="hero-room-type"
-              className="block font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-taupe mb-0.5"
+              className="block font-sans text-[11px] font-medium text-ink-muted mb-0.5"
             >
               Room Type
             </label>
@@ -358,8 +358,8 @@ export function HeroBookingBar({ onCheckAvailability }: HeroBookingBarProps) {
                 {shortRoomLabel}
               </span>
               <ChevronDown
-                className="h-3.5 w-3.5 text-taupe shrink-0"
-                strokeWidth={1.7}
+                className="h-4 w-4 text-ink shrink-0"
+                strokeWidth={2}
                 aria-hidden="true"
               />
             </div>
@@ -379,16 +379,16 @@ export function HeroBookingBar({ onCheckAvailability }: HeroBookingBarProps) {
           </select>
         </div>
 
-        {/* PRIMARY CTA — TERRACOTTA CHECK AVAILABILITY */}
+        {/* PRIMARY CTA — DEEP CHOCOLATE CHECK AVAILABILITY */}
         <div className="sm:col-span-2 lg:col-span-1 lg:pl-3 flex items-center">
           <button
             type="submit"
-            className="group w-full lg:w-auto inline-flex items-center justify-center gap-3 bg-terracotta text-ivory px-6 xl:px-7 h-[50px] lg:h-[52px] rounded-[5px] font-sans text-[14px] font-medium transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-terracotta-dark active:scale-[0.985] cursor-pointer whitespace-nowrap"
+            className="group w-full lg:w-auto inline-flex items-center justify-center gap-3 bg-walnut-btn text-cream px-6 xl:px-7 h-[50px] lg:h-[52px] rounded-[5px] font-sans text-[14px] font-medium transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-walnut-btn-hover active:scale-[0.985] cursor-pointer whitespace-nowrap"
           >
             <span>Check Availability</span>
             <ArrowRight
               className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-              strokeWidth={1.8}
+              strokeWidth={2}
               aria-hidden="true"
             />
           </button>
@@ -398,7 +398,7 @@ export function HeroBookingBar({ onCheckAvailability }: HeroBookingBarProps) {
       {error && (
         <p
           role="alert"
-          className="mt-2.5 text-xs font-medium text-ivory bg-espresso border border-terracotta px-4 py-2 inline-block rounded-[4px]"
+          className="mt-2.5 text-xs font-medium text-cream bg-walnut-btn px-4 py-2 inline-block rounded-[4px]"
         >
           {error}
         </p>

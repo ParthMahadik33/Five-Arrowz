@@ -1,48 +1,52 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Approved Five Arrowz Hospitality Palette */
-  --color-espresso: #29160e;
-  --color-espresso-deep: #1d0f09;
-  --color-chocolate: #3a2115;
-  --color-ivory: #f4e8d8;
-  --color-cream: #ede0ce;
-  --color-paper: #faf4ec;
-  --color-terracotta: #a8492b;
-  --color-terracotta-dark: #8e3b21;
-  --color-gold: #b58a4d;
-  --color-gold-soft: #d4aa70;
-  --color-gold-pale: #e5c293;
-  --color-ink: #291b14;
-  --color-taupe: #6e5b4d;
-  --color-taupe-light: #c8b6a4;
+  /* Exact Sampled High-Contrast Five Arrowz Material Palette */
+  --color-cream: #faf0e6;
+  --color-paper: #f7eee6;
+  --color-mist: #f0e0d1;
+  --color-sand: #f0e2d4;
+  --color-taupe-band: #755b4a;
+  --color-taupe-active: #efdfce;
+  --color-rooms-cta: #f3e2cd;
+  --color-walnut-footer: #433125;
+  --color-walnut-deep: #342318;
+  --color-walnut-btn: #53321b;
+  --color-walnut-btn-hover: #3f2412;
+  --color-header-btn: #473129;
+  --color-ink: #2b1b12;
+  --color-ink-muted: #4b3629;
+  --color-muted: #6c5749;
+  --color-bronze: #997448;
+  --color-ivory-text: #faf2e8;
+  --color-taupe-light: #e9dccd;
 
   /* Editorial Typography Tokens */
+  --font-hero: var(--font-playfair), Georgia, "Times New Roman", serif;
   --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
 }
 
 :root {
   color-scheme: light;
-  --surface-espresso: #29160e;
-  --surface-chocolate: #3a2115;
-  --surface-ivory: #f4e8d8;
-  --surface-cream: #ede0ce;
-  --accent-terracotta: #a8492b;
-  --accent-gold: #b58a4d;
-  --ink-primary: #291b14;
-  --ink-muted: #6e5b4d;
+  --surface-cream: #faf0e6;
+  --surface-sand: #f0e2d4;
+  --surface-taupe: #755b4a;
+  --surface-footer: #433125;
+  --ink-primary: #2b1b12;
+  --ink-secondary: #4b3629;
+  --accent-bronze: #997448;
 }
 
 html {
-  background-color: var(--surface-espresso);
+  background-color: var(--surface-cream);
   color: var(--ink-primary);
   scroll-behavior: auto;
   overflow-x: clip;
 }
 
 body {
-  background-color: var(--surface-ivory);
+  background-color: var(--surface-cream);
   color: var(--ink-primary);
   font-family: var(--font-dm-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -51,13 +55,17 @@ body {
 }
 
 ::selection {
-  background-color: rgba(168, 73, 43, 0.2);
-  color: #291b14;
+  background-color: rgba(83, 50, 27, 0.2);
+  color: #2b1b12;
 }
 
 :focus-visible {
-  outline: 2px solid #b58a4d;
+  outline: 2px solid #53321b;
   outline-offset: 3px;
+}
+
+.font-hero-display {
+  font-family: var(--font-playfair), Georgia, serif;
 }
 
 .font-editorial {
@@ -82,7 +90,7 @@ body {
 
 input[type="date"]::-webkit-calendar-picker-indicator {
   cursor: pointer;
-  opacity: 0.65;
+  opacity: 0.75;
 }
 
 input[type="date"]::-webkit-calendar-picker-indicator:hover {
