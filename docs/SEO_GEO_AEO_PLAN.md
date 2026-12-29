@@ -18,7 +18,7 @@ This document summarises the Search Engine Optimization (**SEO**), Generative En
 
 Designed so ChatGPT, Perplexity, Gemini, and Claude retrieve and cite accurate, hallucination-free hotel facts:
 
-- **`public/llms.txt`:** Machine-readable Markdown summary containing verified address, phone numbers, email, check-in/out times, all 5 room categories & INR tariffs, verified amenities (without complimentary breakfast), nearby landmarks (`Mumbai International Airport`, `BKC`, `Juhu Beach`), and metro connectivity (`Marol Metro`, `Airport Metro`, `Sakinaka Metro Line`).
+- **`public/llms.txt`:** Machine-readable Markdown summary containing verified address, phone numbers, email, check-in/out times, all 5 room categories & INR tariffs, verified amenities (without complimentary breakfast), nearby landmarks (`Mumbai International Airport`, `BKC`, `Juhu Beach`), and metro connectivity (`Marol Metro`, `Aqua Line (Airport Metro)`, `Sakinaka Metro Line`).
 - **Explicit AI Search Bot Access (`app/robots.ts`):** Welcomes `GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot`, `ClaudeBot`, and `Google-Extended` on public pages while keeping `/admin` and `/api` disallowed.
 - **Interconnected Entity Knowledge Graph (`lib/seo-schema.ts`):** Uses `@id` linking (`#hotel` ↔ `#website` ↔ `HotelRoom` `ItemList` ↔ `BreadcrumbList` ↔ `FAQPage`) with strictly verified facts and zero fabricated star ratings or reviews.
 

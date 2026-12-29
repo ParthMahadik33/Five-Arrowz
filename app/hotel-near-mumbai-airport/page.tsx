@@ -129,8 +129,8 @@ export default function HotelNearMumbaiAirportPage() {
               Metro Connectivity
             </h2>
             <p className="text-xs text-ink-muted leading-relaxed">
-              Convenient access to Marol Metro, Airport Metro, and Sakinaka
-              Metro Line alongside Andheri-Kurla Road.
+              Convenient access to Marol Metro, Aqua Line (Airport Metro), and
+              Sakinaka Metro Line alongside Andheri-Kurla Road.
             </p>
           </div>
           <div className="rounded-[6px] border border-ink/14 bg-paper p-5 space-y-2">

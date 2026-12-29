@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     "Hotel near BKC Mumbai",
     "Hotel near Juhu Beach Mumbai",
     "Hotel near Andheri Kurla Road",
-    "Hotel near Marol Metro Airport Metro Sakinaka Line",
+    "Hotel near Marol Metro Aqua Line (Airport Metro) Sakinaka Line",
   ],
   alternates: {
     canonical: "/",

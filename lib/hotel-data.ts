@@ -62,7 +62,7 @@ export const NEARBY_CONNECTIVITY = {
     "Near BKC",
     "Near Juhu Beach",
   ],
-  metro: ["Marol Metro", "Airport Metro", "Sakinaka Metro Line"],
+  metro: ["Marol Metro", "Aqua Line (Airport Metro)", "Sakinaka Metro Line"],
 } as const;
 
 export const HERO_AMENITIES = [

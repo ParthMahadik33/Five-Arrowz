@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   title:
     "Location, Airport & Metro Guide | Five Arrowz Hotel Mumbai",
   description:
-    "Directions, full address, and connectivity guide for Five Arrowz Hotel on Andheri-Kurla Road, Close to International Airport, Mumbai — near BKC, Juhu Beach, Marol Metro, Airport Metro & Sakinaka Metro Line.",
+    "Directions, full address, and connectivity guide for Five Arrowz Hotel on Andheri-Kurla Road, Close to International Airport, Mumbai — near BKC, Juhu Beach, Marol Metro, Aqua Line (Airport Metro) & Sakinaka Metro Line.",
   alternates: { canonical: "/location" },
   openGraph: {
     title: "Location & Metro Connectivity — Five Arrowz Hotel, Mumbai",

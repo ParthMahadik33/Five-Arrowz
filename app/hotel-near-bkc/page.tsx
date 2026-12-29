@@ -122,8 +122,8 @@ export default function HotelNearBkcPage() {
               Three Metro Links
             </h2>
             <p className="text-xs text-ink-muted leading-relaxed">
-              Connected to Marol Metro, Airport Metro, and Sakinaka Metro Line
-              for dependable commuting across Mumbai.
+              Connected to Marol Metro, Aqua Line (Airport Metro), and Sakinaka
+              Metro Line for dependable commuting across Mumbai.
             </p>
           </div>
           <div className="rounded-[6px] border border-ink/14 bg-paper p-5 space-y-2">
