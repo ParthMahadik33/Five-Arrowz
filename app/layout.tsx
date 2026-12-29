@@ -1,9 +1,12 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Newsreader, Playfair_Display, DM_Sans } from "next/font/google";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { HOTEL_INFO, SITE_URL } from "@/lib/hotel-data";
 import { buildSiteKnowledgeGraphJsonLd } from "@/lib/seo-schema";
+
+const GTM_ID = "GTM-WSVQ3M9G";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -101,11 +104,30 @@ export default function RootLayout({
       className={`${playfair.variable} ${newsreader.variable} ${dmSans.variable} bg-cream`}
     >
       <body className="font-sans bg-cream text-ink antialiased">
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
+        <Script id="gtm-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+        </Script>
+        <Script
+          id="gtm-script"
+          src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
