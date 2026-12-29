@@ -20,38 +20,33 @@ import { buildQuickWhatsAppUrl } from "@/lib/booking";
 import { buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo-schema";
 
 export const metadata: Metadata = {
-  title:
-    "Hotel Near BKC Consulates & Juhu Beach, Mumbai | Five Arrowz Hotel",
+  title: "Hotel Near BKC & Juhu Beach, Mumbai | Five Arrowz Hotel",
   description:
-    "Stay at Five Arrowz Hotel on Andheri-Kurla Road, Close to International Airport, Mumbai — convenient access to BKC Consulates, Juhu Beach, and Marol, Airport & Sakinaka Metro lines. Air-conditioned rooms from ₹3,999/-.",
-  alternates: { canonical: "/hotel-near-bkc-consulates" },
+    "Stay at Five Arrowz Hotel on Andheri-Kurla Road, Close to International Airport, Mumbai — convenient access to BKC, Juhu Beach, and Marol, Airport & Sakinaka Metro lines. Air-conditioned rooms from ₹3,999/-.",
+  alternates: { canonical: "/hotel-near-bkc" },
   openGraph: {
-    title:
-      "Hotel Near BKC Consulates & Juhu Beach — Five Arrowz Hotel, Mumbai",
+    title: "Hotel Near BKC & Juhu Beach — Five Arrowz Hotel, Mumbai",
     description:
-      "Well-connected stay on Andheri-Kurla Road for BKC Consulate appointments, corporate visits, Juhu Beach access, and Mumbai International Airport flights.",
-    url: "/hotel-near-bkc-consulates",
+      "Well-connected stay on Andheri-Kurla Road for BKC corporate visits, Juhu Beach access, and Mumbai International Airport flights.",
+    url: "/hotel-near-bkc",
   },
 };
 
-export default function HotelNearBkcConsulatesPage() {
+export default function HotelNearBkcPage() {
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     { name: "Home", path: "/" },
-    { label: "Location & Metro", name: "Location & Metro", path: "/location" },
-    {
-      name: "Hotel Near BKC Consulates & Juhu Beach",
-      path: "/hotel-near-bkc-consulates",
-    },
-  ].map(({ name, path }) => ({ name, path })));
+    { name: "Location & Metro", path: "/location" },
+    { name: "Hotel Near BKC & Juhu Beach", path: "/hotel-near-bkc" },
+  ]);
   const faqJsonLd = buildFaqJsonLd(BKC_LANDING_FAQS);
 
   return (
     <SubpageLayout
-      activePath="/hotel-near-bkc-consulates"
+      activePath="/hotel-near-bkc"
       breadcrumbs={[
         { label: "Home", href: "/" },
         { label: "Location & Metro", href: "/location" },
-        { label: "Hotel Near BKC Consulates & Juhu Beach" },
+        { label: "Hotel Near BKC & Juhu Beach" },
       ]}
     >
       <script
@@ -66,10 +61,10 @@ export default function HotelNearBkcConsulatesPage() {
       <div className="space-y-12">
         <header className="max-w-3xl space-y-4">
           <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-bronze">
-            Business, Consulate &amp; Leisure Access · Mumbai
+            Business &amp; Leisure Access · Mumbai
           </p>
           <h1 className="font-editorial text-4xl sm:text-5xl font-medium leading-[1.08] text-ink heading-balance">
-            Hotel Near BKC Consulates &amp; Juhu Beach, Mumbai
+            Hotel Near BKC &amp; Juhu Beach, Mumbai
           </h1>
           <p className="text-sm sm:text-base text-ink-muted leading-relaxed body-pretty">
             Located on Andheri-Kurla Road at{" "}
@@ -78,8 +73,10 @@ export default function HotelNearBkcConsulatesPage() {
             </strong>
             , Five Arrowz Hotel offers a calm, well-connected base for guests
             visiting{" "}
-            <strong className="font-semibold text-ink">BKC Consulates</strong>,
-            corporate offices,{" "}
+            <strong className="font-semibold text-ink">
+              BKC (Bandra Kurla Complex)
+            </strong>
+            , corporate offices,{" "}
             <strong className="font-semibold text-ink">Juhu Beach</strong>, and{" "}
             <strong className="font-semibold text-ink">
               Mumbai International Airport
@@ -115,8 +112,8 @@ export default function HotelNearBkcConsulatesPage() {
               BKC &amp; Juhu Access
             </h2>
             <p className="text-xs text-ink-muted leading-relaxed">
-              Practical access to BKC Consulate appointments, business
-              districts, and leisure evenings near Juhu Beach.
+              Practical access to BKC business districts, meetings, and leisure
+              evenings near Juhu Beach.
             </p>
           </div>
           <div className="rounded-[6px] border border-ink/14 bg-paper p-5 space-y-2">

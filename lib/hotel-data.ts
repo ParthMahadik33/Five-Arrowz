@@ -59,7 +59,7 @@ export const NAV_LINKS = [
 export const NEARBY_CONNECTIVITY = {
   landmarks: [
     "Close to International Airport",
-    "Near BKC Consulates",
+    "Near BKC",
     "Near Juhu Beach",
   ],
   metro: ["Marol Metro", "Airport Metro", "Sakinaka Metro Line"],

@@ -38,11 +38,11 @@ export const metadata: Metadata = {
   title:
     "Five Arrowz Hotel Mumbai | Hotel Close to Mumbai International Airport",
   description:
-    "Five Arrowz Hotel on Andheri-Kurla Road, Mumbai offers comfortable air-conditioned rooms close to Mumbai International Airport, BKC Consulates, Juhu Beach, and Marol, Airport & Sakinaka Metro connectivity.",
+    "Five Arrowz Hotel on Andheri-Kurla Road, Mumbai offers comfortable air-conditioned rooms close to Mumbai International Airport, BKC, Juhu Beach, and Marol, Airport & Sakinaka Metro connectivity.",
   keywords: [
     "Five Arrowz Hotel Mumbai",
     "Hotel near Mumbai International Airport",
-    "Hotel near BKC Consulates Mumbai",
+    "Hotel near BKC Mumbai",
     "Hotel near Juhu Beach Mumbai",
     "Hotel near Andheri Kurla Road",
     "Hotel near Marol Metro Airport Metro Sakinaka Line",
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     siteName: HOTEL_INFO.name,
     title: "Five Arrowz Hotel, Mumbai — Close to International Airport",
     description:
-      "A comfortable and convenient stay on Andheri-Kurla Road, Mumbai, close to the International Airport, BKC Consulates, Juhu Beach, and Metro lines. Air-conditioned rooms, 24-hours front desk, airport transfer, and free Wi-Fi.",
+      "A comfortable and convenient stay on Andheri-Kurla Road, Mumbai, close to the International Airport, BKC, Juhu Beach, and Metro lines. Air-conditioned rooms, 24-hours front desk, airport transfer, and free Wi-Fi.",
     images: [
       {
         url: "/assets/rooms/arrowz-royal-suite.webp",
@@ -71,7 +71,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Five Arrowz Hotel, Mumbai — Close to International Airport",
     description:
-      "Comfortable air-conditioned accommodation on Andheri-Kurla Road, Mumbai, close to the International Airport, BKC Consulates, Juhu Beach, and Metro connectivity.",
+      "Comfortable air-conditioned accommodation on Andheri-Kurla Road, Mumbai, close to the International Airport, BKC, Juhu Beach, and Metro connectivity.",
     images: ["/assets/rooms/arrowz-royal-suite.webp"],
   },
   category: "hospitality",

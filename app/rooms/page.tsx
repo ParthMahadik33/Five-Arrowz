@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Rooms & Tariffs — Five Arrowz Hotel, Mumbai",
     description:
-      "Five air-conditioned room categories close to Mumbai International Airport, BKC Consulates, Juhu Beach, and Mumbai Metro lines.",
+      "Five air-conditioned room categories close to Mumbai International Airport, BKC, Juhu Beach, and Mumbai Metro lines.",
     url: "/rooms",
   },
 };

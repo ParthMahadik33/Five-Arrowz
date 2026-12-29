@@ -74,11 +74,11 @@ export function SubpageLayout({
 
           <div className="flex items-center gap-3 sm:gap-4">
             <a
-              href={HOTEL_INFO.phones[0].href}
+              href={HOTEL_INFO.phones[1].href}
               className="hidden sm:inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-ink hover:text-walnut-btn transition-colors whitespace-nowrap"
             >
               <Phone className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-              <span>{HOTEL_INFO.phones[0].display}</span>
+              <span>{HOTEL_INFO.phones[1].display}</span>
             </a>
 
             <a

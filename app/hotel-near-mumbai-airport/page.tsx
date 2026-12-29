@@ -201,10 +201,10 @@ export default function HotelNearMumbaiAirportPage() {
 
         <div className="flex flex-wrap gap-6 text-sm">
           <Link
-            href="/hotel-near-bkc-consulates"
+            href="/hotel-near-bkc"
             className="font-semibold text-walnut-btn hover:underline"
           >
-            Staying for BKC Consulates or Juhu Beach? →
+            Staying near BKC or Juhu Beach? →
           </Link>
           <Link
             href="/faq"

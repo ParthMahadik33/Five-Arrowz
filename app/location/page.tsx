@@ -18,12 +18,12 @@ export const metadata: Metadata = {
   title:
     "Location, Airport & Metro Guide | Five Arrowz Hotel Mumbai",
   description:
-    "Directions, full address, and connectivity guide for Five Arrowz Hotel on Andheri-Kurla Road, Close to International Airport, Mumbai — near BKC Consulates, Juhu Beach, Marol Metro, Airport Metro & Sakinaka Metro Line.",
+    "Directions, full address, and connectivity guide for Five Arrowz Hotel on Andheri-Kurla Road, Close to International Airport, Mumbai — near BKC, Juhu Beach, Marol Metro, Airport Metro & Sakinaka Metro Line.",
   alternates: { canonical: "/location" },
   openGraph: {
     title: "Location & Metro Connectivity — Five Arrowz Hotel, Mumbai",
     description:
-      "Located on Andheri-Kurla Road, Close to International Airport, Mumbai-72, with convenient access to BKC Consulates, Juhu Beach, and Mumbai Metro lines.",
+      "Located on Andheri-Kurla Road, Close to International Airport, Mumbai-72, with convenient access to BKC, Juhu Beach, and Mumbai Metro lines.",
     url: "/location",
   },
 };
@@ -62,7 +62,7 @@ export default function LocationGuidePage() {
             </strong>
             . Positioned on Andheri-Kurla Road, it connects flight passengers,
             business visitors, and city travellers directly to Mumbai
-            International Airport, BKC Consulates, Juhu Beach, and three key
+            International Airport, BKC, Juhu Beach, and three key
             Mumbai Metro corridors.
           </p>
         </header>
@@ -200,18 +200,18 @@ export default function LocationGuidePage() {
           </Link>
 
           <Link
-            href="/hotel-near-bkc-consulates"
+            href="/hotel-near-bkc"
             className="group rounded-[6px] border border-ink/14 bg-paper p-6 hover:border-walnut-btn transition-colors space-y-2"
           >
             <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-bronze">
-              Business, Visa &amp; Leisure Access
+              Business &amp; Leisure Access
             </p>
             <h3 className="font-editorial text-2xl font-medium text-ink group-hover:text-walnut-btn">
-              Hotel Near BKC Consulates &amp; Juhu Beach →
+              Hotel Near BKC &amp; Juhu Beach →
             </h3>
             <p className="text-xs sm:text-sm text-ink-muted">
-              Convenient stay for BKC Consulate appointments, corporate visits,
-              Juhu Beach outings, and Metro commuting.
+              Convenient stay for BKC corporate visits, Juhu Beach outings, and
+              Metro commuting.
             </p>
           </Link>
         </section>

@@ -36,7 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
     },
     {
-      url: `${SITE_URL}/hotel-near-bkc-consulates`,
+      url: `${SITE_URL}/hotel-near-bkc`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.8,

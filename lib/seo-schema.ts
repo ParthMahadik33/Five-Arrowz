@@ -40,7 +40,7 @@ export function buildSiteKnowledgeGraphJsonLd() {
         "@id": HOTEL_ENTITY_ID,
         name: HOTEL_INFO.name,
         description:
-          "Five Arrowz Hotel on Andheri-Kurla Road, Mumbai offers comfortable air-conditioned rooms close to Mumbai International Airport, BKC Consulates, Juhu Beach, and Marol, Airport & Sakinaka Metro connectivity.",
+          "Five Arrowz Hotel on Andheri-Kurla Road, Mumbai offers comfortable air-conditioned rooms close to Mumbai International Airport, BKC, Juhu Beach, and Marol, Airport & Sakinaka Metro connectivity.",
         url: SITE_URL,
         image: `${SITE_URL}/assets/posters/room-poster.jpg`,
         logo: `${SITE_URL}/assets/images/logo.png`,
@@ -61,7 +61,7 @@ export function buildSiteKnowledgeGraphJsonLd() {
         areaServed: [
           { "@type": "City", name: "Mumbai" },
           { "@type": "Place", name: "Mumbai International Airport" },
-          { "@type": "Place", name: "BKC Consulates" },
+          { "@type": "Place", name: "BKC (Bandra Kurla Complex)" },
           { "@type": "Place", name: "Juhu Beach" },
           { "@type": "Place", name: "Andheri-Kurla Road" },
         ],

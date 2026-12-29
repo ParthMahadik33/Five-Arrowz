@@ -146,22 +146,22 @@ export function Navbar({
           {/* Right: Crisp Phone Contact + Deep Espresso "Book Your Stay" CTA */}
           <div className="flex items-center justify-self-end gap-2 sm:gap-4 xl:gap-6">
             <a
-              href={HOTEL_INFO.phones[0].href}
+              href={HOTEL_INFO.phones[1].href}
               className="group hidden md:inline-flex items-center gap-2 text-[14px] font-semibold text-ink transition-colors duration-300 hover:text-walnut-btn whitespace-nowrap"
-              aria-label={`Call Five Arrowz Hotel at ${HOTEL_INFO.phones[0].display}`}
+              aria-label={`Call Five Arrowz Hotel at ${HOTEL_INFO.phones[1].display}`}
             >
               <Phone
                 className="h-4 w-4 text-ink"
                 strokeWidth={2}
                 aria-hidden="true"
               />
-              <span>{HOTEL_INFO.phones[0].display}</span>
+              <span>{HOTEL_INFO.phones[1].display}</span>
             </a>
 
             {/* Compact one-tap call icon for mobile phones */}
             <a
-              href={HOTEL_INFO.phones[0].href}
-              aria-label={`Call Five Arrowz Hotel at ${HOTEL_INFO.phones[0].display}`}
+              href={HOTEL_INFO.phones[1].href}
+              aria-label={`Call Five Arrowz Hotel at ${HOTEL_INFO.phones[1].display}`}
               className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-[5px] border border-ink/20 bg-paper/75 text-ink transition-colors duration-200 hover:border-walnut-btn hover:text-walnut-btn"
             >
               <Phone className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />

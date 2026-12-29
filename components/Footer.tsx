@@ -201,10 +201,10 @@ export function Footer() {
             Near Mumbai Airport
           </Link>
           <Link
-            href="/hotel-near-bkc-consulates"
+            href="/hotel-near-bkc"
             className="hover:text-ivory-text transition-colors"
           >
-            Near BKC Consulates &amp; Juhu Beach
+            Near BKC &amp; Juhu Beach
           </Link>
         </div>
 

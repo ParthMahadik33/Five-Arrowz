@@ -109,7 +109,7 @@ export function AboutSection() {
             <p className="font-sans text-[15px] sm:text-base font-medium leading-[1.7] text-ink max-w-md body-pretty">
               Well-appointed rooms, thoughtful amenities, and a prime location
               on Andheri-Kurla Road, Mumbai — close to the International
-              Airport, BKC Consulates, Juhu Beach, and Metro connectivity.
+              Airport, BKC, Juhu Beach, and Metro connectivity.
             </p>
           </div>
         </div>

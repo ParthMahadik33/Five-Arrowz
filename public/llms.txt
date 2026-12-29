@@ -13,7 +13,7 @@
 - **Check-out Time:** 11 am
 
 ## Location & Connectivity
-- **Nearby Landmarks:** Close to Mumbai International Airport, Near BKC Consulates, Near Juhu Beach
+- **Nearby Landmarks:** Close to Mumbai International Airport, Near BKC, Near Juhu Beach
 - **Metro Connectivity:** Marol Metro, Airport Metro, Sakinaka Metro Line
 - **Note:** Exact travel times vary with Mumbai traffic and are intentionally not overstated.
 
@@ -37,4 +37,4 @@ Taxes are applicable as per prevailing norms. Extra person tariff: ₹999/-. Ava
 - Location, Airport & Metro Guide: /location
 - Frequently Asked Questions: /faq
 - Hotel Near Mumbai International Airport: /hotel-near-mumbai-airport
-- Hotel Near BKC Consulates & Juhu Beach: /hotel-near-bkc-consulates
+- Hotel Near BKC & Juhu Beach: /hotel-near-bkc

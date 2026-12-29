@@ -17,7 +17,7 @@ export const HOTEL_FAQS: ReadonlyArray<FaqEntry> = [
     id: "location-address",
     category: "location",
     question: "Where is Five Arrowz Hotel located in Mumbai?",
-    answer: `Five Arrowz Hotel is located at ${HOTEL_INFO.address}. It sits on Andheri-Kurla Road with convenient access to Mumbai International Airport, BKC Consulates, Juhu Beach, and key Mumbai Metro lines.`,
+    answer: `Five Arrowz Hotel is located at ${HOTEL_INFO.address}. It sits on Andheri-Kurla Road with convenient access to Mumbai International Airport, BKC, Juhu Beach, and key Mumbai Metro lines.`,
   },
   {
     id: "airport-proximity",
@@ -36,9 +36,9 @@ export const HOTEL_FAQS: ReadonlyArray<FaqEntry> = [
     id: "bkc-juhu-access",
     category: "location",
     question:
-      "Is Five Arrowz Hotel suitable for visiting BKC Consulates or Juhu Beach?",
+      "Is Five Arrowz Hotel suitable for visiting BKC or Juhu Beach?",
     answer:
-      "Yes. From Andheri-Kurla Road, guests can conveniently access the BKC Consulates business and visa district as well as Juhu Beach, alongside Mumbai International Airport and nearby Metro links.",
+      "Yes. From Andheri-Kurla Road, guests can conveniently access BKC (Bandra Kurla Complex) as well as Juhu Beach, alongside Mumbai International Airport and nearby Metro links.",
   },
   {
     id: "room-categories-tariffs",

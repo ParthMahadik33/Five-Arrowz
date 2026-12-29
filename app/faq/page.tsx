@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title:
     "Frequently Asked Questions (FAQ) | Five Arrowz Hotel Mumbai",
   description:
-    "Verified answers about Five Arrowz Hotel Mumbai: address close to Mumbai International Airport, room tariffs (₹3,999/- to ₹7,499/-), check-in/out times, BKC Consulates, Juhu Beach, Marol/Airport/Sakinaka Metro connectivity, and airport transfers.",
+    "Verified answers about Five Arrowz Hotel Mumbai: address close to Mumbai International Airport, room tariffs (₹3,999/- to ₹7,499/-), check-in/out times, BKC, Juhu Beach, Marol/Airport/Sakinaka Metro connectivity, and airport transfers.",
   alternates: { canonical: "/faq" },
   openGraph: {
     title: "Guest FAQs — Five Arrowz Hotel, Mumbai",
