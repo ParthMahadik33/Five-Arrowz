@@ -107,47 +107,78 @@ export function CinematicIntro({
         : INTRO_VIDEO_CONFIG.src;
       video.load();
 
-      // Auto-begin immediately with sound on. If browser policy blocks unmuted autoplay on a
-      // fresh cold visit, immediately start playback without showing a start button, and
-      // automatically unmute on the very first interaction.
+      // Auto-begin immediately with sound ON by default.
+      // Only fall back to muted playback if the browser throws NotAllowedError
+      // (browser autoplay-with-sound policy on a fresh cold visit without gesture).
       video.muted = false;
       video.defaultMuted = false;
       video.volume = 1;
 
-      const playPromise = video.play();
-      if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch(() => {
-          video.muted = true;
-          const mutedPromise = video.play();
+      const startUnmuted = () => {
+        video.muted = false;
+        video.defaultMuted = false;
+        video.volume = 1;
 
-          const unlockAudio = (e: Event) => {
-            if (e instanceof KeyboardEvent && e.key === "Escape") return;
-            const target = e.target as HTMLElement | null;
-            if (target?.closest("[data-intro-skip]")) return;
-            video.muted = false;
-            video.defaultMuted = false;
-            video.volume = 1;
-            window.removeEventListener("pointerdown", unlockAudio);
-            window.removeEventListener("keydown", unlockAudio);
-          };
+        const playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch((err: unknown) => {
+            const errName =
+              err instanceof DOMException
+                ? err.name
+                : (err as { name?: string } | null)?.name;
 
-          window.addEventListener("pointerdown", unlockAudio);
-          window.addEventListener("keydown", unlockAudio);
-          unlockCleanup = () => {
-            window.removeEventListener("pointerdown", unlockAudio);
-            window.removeEventListener("keydown", unlockAudio);
-          };
+            // If interrupted during media load, retry unmuted once media is ready
+            if (errName === "AbortError") {
+              const onCanPlay = () => {
+                video.removeEventListener("canplay", onCanPlay);
+                startUnmuted();
+              };
+              video.addEventListener("canplay", onCanPlay, { once: true });
+              return;
+            }
 
-          if (mutedPromise && typeof mutedPromise.catch === "function") {
-            mutedPromise.catch(() => {
-              notifyPreloadNext();
-              fallbackTimer = window.setTimeout(() => {
-                triggerReveal();
-              }, 2600);
-            });
-          }
-        });
-      }
+            // Browser strictly blocked unmuted autoplay (NotAllowedError):
+            // Auto-begin immediately without a start button and restore full
+            // sound automatically on the very first user gesture.
+            video.muted = true;
+            const mutedPromise = video.play();
+
+            const unlockAudio = (e: Event) => {
+              if (e instanceof KeyboardEvent && e.key === "Escape") return;
+              const target = e.target as HTMLElement | null;
+              if (target?.closest("[data-intro-skip]")) return;
+              video.muted = false;
+              video.defaultMuted = false;
+              video.volume = 1;
+              cleanupUnlockListeners();
+            };
+
+            const cleanupUnlockListeners = () => {
+              window.removeEventListener("pointerdown", unlockAudio, true);
+              window.removeEventListener("touchstart", unlockAudio, true);
+              window.removeEventListener("click", unlockAudio, true);
+              window.removeEventListener("keydown", unlockAudio, true);
+            };
+
+            window.addEventListener("pointerdown", unlockAudio, true);
+            window.addEventListener("touchstart", unlockAudio, true);
+            window.addEventListener("click", unlockAudio, true);
+            window.addEventListener("keydown", unlockAudio, true);
+            unlockCleanup = cleanupUnlockListeners;
+
+            if (mutedPromise && typeof mutedPromise.catch === "function") {
+              mutedPromise.catch(() => {
+                notifyPreloadNext();
+                fallbackTimer = window.setTimeout(() => {
+                  triggerReveal();
+                }, 2600);
+              });
+            }
+          });
+        }
+      };
+
+      startUnmuted();
     }
 
     return () => {
@@ -185,7 +216,6 @@ export function CinematicIntro({
     >
       <video
         ref={videoRef}
-        autoPlay
         playsInline
         preload="auto"
         disablePictureInPicture

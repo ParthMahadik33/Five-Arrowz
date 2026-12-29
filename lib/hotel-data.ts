@@ -1,6 +1,6 @@
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-  "https://fivearrowzhotel.com";
+  "https://www.hotelfivearrowz.com";
 
 export const HOTEL_INFO = {
   name: "Five Arrowz Hotel",
