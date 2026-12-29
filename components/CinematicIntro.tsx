@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Volume2, VolumeX } from "lucide-react";
+import { Play } from "lucide-react";
 import { INTRO_VIDEO_CONFIG } from "@/lib/hero-video-manifest";
 
 interface CinematicIntroProps {
@@ -22,13 +22,11 @@ export function CinematicIntro({
 
   const [mounted, setMounted] = useState(true);
   const [fadingOut, setFadingOut] = useState(false);
-  const [isMuted, setIsMuted] = useState(false);
-  const [soundBlockedByBrowser, setSoundBlockedByBrowser] = useState(false);
-  const [autoplayBlocked, setAutoplayBlocked] = useState(false);
+  const [needsGesture, setNeedsGesture] = useState(false);
 
   const fadeOutAudio = useCallback(() => {
     const video = videoRef.current;
-    if (!video || video.muted || video.volume === 0) return;
+    if (!video || video.volume === 0) return;
 
     const startVolume = video.volume;
     const duration = Math.min(500, INTRO_VIDEO_CONFIG.fadeOutMs);
@@ -69,34 +67,26 @@ export function CinematicIntro({
     onPreloadNext?.();
   }, [onPreloadNext]);
 
-  const enableSound = useCallback(() => {
+  const playWithSound = useCallback(() => {
     const video = videoRef.current;
     if (!video) return;
+
     video.muted = false;
     video.defaultMuted = false;
     video.volume = 1;
-    setIsMuted(false);
-    setSoundBlockedByBrowser(false);
-    if (video.paused) {
-      video.play().catch(() => {});
-    }
-  }, []);
 
-  const toggleMute = useCallback(
-    (e: React.MouseEvent) => {
-      e.stopPropagation();
-      const video = videoRef.current;
-      if (!video) return;
-      if (video.muted) {
-        enableSound();
-      } else {
-        video.muted = true;
-        setIsMuted(true);
-        setSoundBlockedByBrowser(false);
-      }
-    },
-    [enableSound]
-  );
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.then === "function") {
+      playPromise
+        .then(() => {
+          setNeedsGesture(false);
+        })
+        .catch(() => {
+          setNeedsGesture(true);
+          notifyPreloadNext();
+        });
+    }
+  }, [notifyPreloadNext]);
 
   // Respect prefers-reduced-motion: skip Stage 1 immediately on mount
   useEffect(() => {
@@ -122,73 +112,55 @@ export function CinematicIntro({
     };
     window.addEventListener("keydown", onKeyDown);
 
-    // Attempt unmuted autoplay first; if browser policy blocks unmuted autoplay on
-    // a cold load without user gesture, fall back to muted playback and unmute on first interaction.
+    // Pick the 9:16 mobile asset on portrait/mobile viewports and 16:9 on desktop/landscape
+    // so each device downloads only its own aspect-ratio video.
     const video = videoRef.current;
-    let fallbackTimer: number | undefined;
-
     if (video) {
-      video.muted = false;
-      video.defaultMuted = false;
-      video.volume = 1;
-
-      const playPromise = video.play();
-      if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch(() => {
-          // Browser blocked autoplay with audio — keep intro playing smoothly
-          // while offering one-tap sound unlock.
-          video.muted = true;
-          setIsMuted(true);
-          setSoundBlockedByBrowser(true);
-
-          const mutedPromise = video.play();
-          if (mutedPromise && typeof mutedPromise.catch === "function") {
-            mutedPromise.catch(() => {
-              setAutoplayBlocked(true);
-              notifyPreloadNext();
-              // Ensure visitor is never trapped if autoplay is completely disabled
-              fallbackTimer = window.setTimeout(() => {
-                triggerReveal();
-              }, 2600);
-            });
-          }
-        });
-      }
+      const useMobileVideo = window.matchMedia(
+        INTRO_VIDEO_CONFIG.mobileMediaQuery
+      ).matches;
+      video.poster = useMobileVideo
+        ? INTRO_VIDEO_CONFIG.mobilePoster
+        : INTRO_VIDEO_CONFIG.poster;
+      video.src = useMobileVideo
+        ? INTRO_VIDEO_CONFIG.mobileSrc
+        : INTRO_VIDEO_CONFIG.src;
+      video.load();
     }
+
+    // Always play with sound on — never fall back to muted playback.
+    // If the browser blocks unmuted autoplay on a fresh cold load, wait on the
+    // opening frame and start immediately with full sound on the first gesture.
+    playWithSound();
 
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKeyDown);
-      if (fallbackTimer !== undefined) {
-        window.clearTimeout(fallbackTimer);
-      }
       if (volumeFadeRafRef.current !== null) {
         window.cancelAnimationFrame(volumeFadeRafRef.current);
       }
     };
-  }, [onRevealStart, triggerReveal, notifyPreloadNext]);
+  }, [onRevealStart, triggerReveal, playWithSound]);
 
-  // If browser blocked unmuted autoplay, unlock sound on the first user interaction
+  // When browser autoplay policy requires a user gesture for audio, start on any tap/key
   useEffect(() => {
-    if (!soundBlockedByBrowser || fadingOut) return;
+    if (!needsGesture || fadingOut) return;
 
-    const unlock = (e: Event) => {
+    const startOnGesture = (e: Event) => {
       if (e instanceof KeyboardEvent && e.key === "Escape") return;
       const target = e.target as HTMLElement | null;
-      if (target?.closest("[data-intro-control]")) {
-        return;
-      }
-      enableSound();
+      if (target?.closest("[data-intro-skip]")) return;
+      playWithSound();
     };
 
-    window.addEventListener("pointerdown", unlock);
-    window.addEventListener("keydown", unlock);
+    window.addEventListener("pointerdown", startOnGesture);
+    window.addEventListener("keydown", startOnGesture);
 
     return () => {
-      window.removeEventListener("pointerdown", unlock);
-      window.removeEventListener("keydown", unlock);
+      window.removeEventListener("pointerdown", startOnGesture);
+      window.removeEventListener("keydown", startOnGesture);
     };
-  }, [soundBlockedByBrowser, fadingOut, enableSound]);
+  }, [needsGesture, fadingOut, playWithSound]);
 
   // Release body scroll immediately when fade-out starts
   useEffect(() => {
@@ -208,13 +180,10 @@ export function CinematicIntro({
       }}
       className={`fixed inset-0 z-50 h-[100svh] w-full overflow-hidden bg-[#1B130E] transition-opacity ease-[cubic-bezier(0.22,1,0.36,1)] ${
         fadingOut ? "opacity-0 pointer-events-none" : "opacity-100"
-      }`}
+      } ${needsGesture ? "cursor-pointer" : ""}`}
     >
       <video
         ref={videoRef}
-        src={INTRO_VIDEO_CONFIG.src}
-        poster={INTRO_VIDEO_CONFIG.poster}
-        autoPlay
         playsInline
         preload="auto"
         disablePictureInPicture
@@ -235,7 +204,26 @@ export function CinematicIntro({
         className="h-full w-full object-cover object-center"
       />
 
-      {/* Subtle bottom vignette so controls stay legible over bright clouds or dark map */}
+      {/* Shown only if browser policy blocks unmuted autoplay on a fresh cold load */}
+      {needsGesture && !fadingOut && (
+        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#1B130E]/28 px-6 text-center">
+          <button
+            type="button"
+            onClick={playWithSound}
+            aria-label="Play Five Arrowz Hotel opening film with sound"
+            className="group inline-flex flex-col items-center gap-3.5 focus-visible:outline-2 focus-visible:outline-[#FAF2E8] cursor-pointer"
+          >
+            <span className="inline-flex h-16 w-16 items-center justify-center rounded-full border border-[#FAF2E8]/60 bg-[#2B1B12]/70 backdrop-blur-sm text-[#FAF2E8] transition-all duration-300 group-hover:scale-105 group-hover:bg-[#2B1B12]/90 group-hover:border-[#FAF2E8]">
+              <Play className="h-6 w-6 translate-x-0.5 fill-current" aria-hidden="true" />
+            </span>
+            <span className="font-sans text-xs font-medium tracking-[0.22em] uppercase text-[#FAF2E8] drop-shadow-sm">
+              Tap Anywhere to Begin
+            </span>
+          </button>
+        </div>
+      )}
+
+      {/* Subtle bottom vignette so Skip Intro stays legible over bright clouds or dark map */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-32"
@@ -245,33 +233,18 @@ export function CinematicIntro({
         }}
       />
 
-      {/* Subtle, refined audio toggle & Skip Intro actions */}
-      <div className="absolute right-5 bottom-6 sm:right-8 sm:bottom-8 z-10 flex items-center gap-2.5 pb-[env(safe-area-inset-bottom)]">
+      {/* Subtle, refined Skip Intro action */}
+      <div className="absolute right-5 bottom-6 sm:right-8 sm:bottom-8 z-10 flex items-center pb-[env(safe-area-inset-bottom)]">
         <button
           type="button"
-          data-intro-control="mute"
-          onClick={toggleMute}
-          aria-label={isMuted ? "Unmute intro video" : "Mute intro video"}
-          className="inline-flex items-center gap-2 rounded-[5px] border border-[#FAF2E8]/35 bg-[#2B1B12]/65 backdrop-blur-sm px-3 py-2 font-sans text-xs font-medium tracking-[0.12em] uppercase text-[#FAF2E8] transition-colors duration-250 hover:bg-[#2B1B12]/90 hover:border-[#FAF2E8]/65 focus-visible:outline-2 focus-visible:outline-[#FAF2E8] cursor-pointer"
-        >
-          {isMuted ? (
-            <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
-          ) : (
-            <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
-          )}
-          {soundBlockedByBrowser && <span>Tap for Sound</span>}
-        </button>
-
-        <button
-          type="button"
-          data-intro-control="skip"
+          data-intro-skip="true"
           onClick={(e) => {
             e.stopPropagation();
             triggerReveal();
           }}
           className="inline-flex items-center gap-2 rounded-[5px] border border-[#FAF2E8]/35 bg-[#2B1B12]/65 backdrop-blur-sm px-4 py-2 font-sans text-xs font-medium tracking-[0.12em] uppercase text-[#FAF2E8] transition-colors duration-250 hover:bg-[#2B1B12]/90 hover:border-[#FAF2E8]/65 focus-visible:outline-2 focus-visible:outline-[#FAF2E8] cursor-pointer"
         >
-          <span>{autoplayBlocked ? "Enter Hotel" : "Skip Intro"}</span>
+          <span>Skip Intro</span>
         </button>
       </div>
     </div>

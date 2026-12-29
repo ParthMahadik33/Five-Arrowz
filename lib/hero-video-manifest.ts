@@ -10,6 +10,12 @@ export interface IntroVideoConfig {
   src: string;
   poster: string;
   originalSource: string;
+  /** 9:16 vertical version used on mobile / portrait viewports */
+  mobileSrc: string;
+  mobilePoster: string;
+  mobileOriginalSource: string;
+  /** Media query selecting the 9:16 vertical intro video */
+  mobileMediaQuery: string;
   /** Seconds before video end to begin crossfading into the homepage */
   revealLeadSec: number;
   /** Overlay fade-out duration in milliseconds */
@@ -32,11 +38,16 @@ export interface HeroSequenceClip {
 }
 
 export const INTRO_VIDEO_CONFIG: IntroVideoConfig = {
-  src: "/assets/videos/intro-journey.mp4",
-  poster: "/assets/posters/intro-poster.jpg",
+  src: "/assets/videos/intro-journey.mp4?v=2",
+  poster: "/assets/posters/intro-poster.jpg?v=2",
   originalSource:
-    "assets/videos/watermark-removed-Hotel_promotional_video_journey_8ec14fa5_1080p.mp4",
-  revealLeadSec: 0.55,
+    "assets/videos/watermark-removed-Hotel_promotional_video_journey_e4322215_1080p.mp4",
+  mobileSrc: "/assets/videos/intro-journey-mobile.mp4",
+  mobilePoster: "/assets/posters/intro-poster-mobile.jpg",
+  mobileOriginalSource:
+    "assets/videos/watermark-removed-Edit_location_map_video_sequence_60166696_1080p.mp4",
+  mobileMediaQuery: "(max-width: 1024px) and (orientation: portrait)",
+  revealLeadSec: 0.35,
   fadeOutMs: 850,
 };
 
