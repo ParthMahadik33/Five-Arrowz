@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -10,27 +10,15 @@ import { GALLERY_ITEMS, type RoomCategory } from "@/lib/hotel-data";
 gsap.registerPlugin(ScrollTrigger);
 
 interface GallerySectionProps {
-  selectedRoom: RoomCategory;
+  selectedRoom?: RoomCategory;
 }
 
-export function GallerySection({ selectedRoom }: GallerySectionProps) {
+export function GallerySection({ selectedRoom: _selectedRoom }: GallerySectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const lightboxTouchStartX = useRef<number | null>(null);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
-  // Shared-element link: Lead gallery photograph reflects the visitor's selected room
-  const items = useMemo(() => {
-    const sharedLead = {
-      id: `shared-${selectedRoom.id}`,
-      src: selectedRoom.image,
-      alt: selectedRoom.imageAlt,
-      caption: `${selectedRoom.name} Interior`,
-      detail: "Selected Room Preview",
-      isConceptual: true,
-    };
-    return [sharedLead, ...GALLERY_ITEMS.slice(1)];
-  }, [selectedRoom]);
-
+  const items = GALLERY_ITEMS;
   const featuredStrip = items.slice(0, 4);
 
   const closeLightbox = useCallback(() => setActiveIndex(null), []);

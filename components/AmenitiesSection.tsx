@@ -1,14 +1,10 @@
-"use client";
-
-import { useState } from "react";
 import {
   Bell,
   Car,
   Clock,
-  MinusCircle,
   Plane,
-  PlusCircle,
   Wifi,
+  Wind,
 } from "lucide-react";
 import { AMENITY_GROUPS } from "@/lib/hotel-data";
 
@@ -18,11 +14,10 @@ const PRIMARY_AMENITIES = [
   { label: "Free Parking", icon: Car },
   { label: "Room Service", icon: Bell },
   { label: "Airport Transfer", icon: Plane },
+  { label: "Air-Conditioned", icon: Wind },
 ] as const;
 
 export function AmenitiesSection() {
-  const [showAll, setShowAll] = useState(false);
-
   return (
     <section
       id="amenities"
@@ -73,57 +68,31 @@ export function AmenitiesSection() {
                   </div>
                 );
               })}
-
-              <button
-                type="button"
-                onClick={() => setShowAll((prev) => !prev)}
-                aria-expanded={showAll}
-                className="flex flex-col items-center justify-center text-center gap-2.5 px-3 py-4.5 sm:py-4 lg:py-2 border-l border-t sm:border-t lg:border-t-0 border-ink/15 text-ink transition-colors duration-200 hover:text-walnut-btn cursor-pointer"
-              >
-                {showAll ? (
-                  <MinusCircle
-                    className="h-[24px] w-[24px] sm:h-[26px] sm:w-[26px] text-walnut-btn"
-                    strokeWidth={1.85}
-                    aria-hidden="true"
-                  />
-                ) : (
-                  <PlusCircle
-                    className="h-[24px] w-[24px] sm:h-[26px] sm:w-[26px] text-ink"
-                    strokeWidth={1.85}
-                    aria-hidden="true"
-                  />
-                )}
-                <span className="font-sans text-xs font-semibold leading-snug">
-                  {showAll ? "Less" : "& More"}
-                </span>
-              </button>
             </div>
           </div>
         </div>
 
-        {/* Expandable Complete Verified Amenities Directory */}
-        {showAll && (
-          <div className="mt-10 pt-8 border-t border-ink/15 grid grid-cols-1 md:grid-cols-3 gap-8">
-            {AMENITY_GROUPS.map((group) => (
-              <div key={group.id} className="space-y-3">
-                <h3 className="font-editorial text-2xl font-medium text-ink">
-                  {group.title}
-                </h3>
-                <ul className="space-y-2 text-sm text-ink-muted">
-                  {group.items.map((item) => (
-                    <li key={item.label} className="flex items-baseline gap-2.5">
-                      <span
-                        aria-hidden="true"
-                        className="h-1.5 w-1.5 rounded-full bg-walnut-btn shrink-0 translate-y-[-2px]"
-                      />
-                      <span>{item.label}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        )}
+        {/* Complete Verified Amenities Directory (Always Visible) */}
+        <div className="mt-10 pt-8 border-t border-ink/15 grid grid-cols-1 md:grid-cols-3 gap-8">
+          {AMENITY_GROUPS.map((group) => (
+            <div key={group.id} className="space-y-3">
+              <h3 className="font-editorial text-2xl font-medium text-ink">
+                {group.title}
+              </h3>
+              <ul className="space-y-2 text-sm text-ink-muted">
+                {group.items.map((item) => (
+                  <li key={item.label} className="flex items-baseline gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 rounded-full bg-walnut-btn shrink-0 translate-y-[-2px]"
+                    />
+                    <span>{item.label}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
