@@ -10,11 +10,11 @@ export const HOTEL_INFO = {
   heroSupportingLine1: "A Comfortable & Convenient Stay",
   heroSupportingLine2: "Close to International Airport",
   category: "Hotel & Accommodation",
-  locality: "Sakinaka, Mumbai",
+  locality: "Close to International Airport, Mumbai",
   address:
-    "Ahuja Center, Opp. Dattani Plaza, Safed Pool, Near MTNL, Andheri-Kurla Road, Sakinaka, Mumbai-72",
+    "Ahuja Center, Opp. Dattani Plaza, Safed Pool, Near MTNL, Andheri-Kurla Road, Close to International Airport, Mumbai-72",
   streetAddress:
-    "Ahuja Center, Opp. Dattani Plaza, Safed Pool, Near MTNL, Andheri-Kurla Road, Sakinaka",
+    "Ahuja Center, Opp. Dattani Plaza, Safed Pool, Near MTNL, Andheri-Kurla Road, Close to International Airport",
   city: "Mumbai",
   region: "Maharashtra",
   country: "IN",
@@ -56,12 +56,21 @@ export const NAV_LINKS = [
   { label: "Contact", href: "#contact" },
 ] as const;
 
+export const NEARBY_CONNECTIVITY = {
+  landmarks: [
+    "Close to International Airport",
+    "Near BKC Consulates",
+    "Near Juhu Beach",
+  ],
+  metro: ["Marol Metro", "Airport Metro", "Sakinaka Metro Line"],
+} as const;
+
 export const HERO_AMENITIES = [
   { id: "airport", label: "Airport Transfer", icon: "Plane" },
   { id: "wifi", label: "Free Wi-Fi", icon: "Wifi" },
-  { id: "breakfast", label: "Complimentary Breakfast", icon: "Utensils" },
+  { id: "room-service", label: "24-Hours Room Service", icon: "Bell" },
   { id: "parking", label: "Free Parking", icon: "Car" },
-  { id: "desk", label: "24-Hour Front Desk", icon: "Clock" },
+  { id: "desk", label: "24-Hours Front Desk", icon: "Clock" },
 ] as const;
 
 export interface RoomCategory {
@@ -84,7 +93,7 @@ export const ROOM_CATEGORIES: RoomCategory[] = [
     tierLabel: "Essential Comfort",
     tariff: "₹3,999/-",
     summary:
-      "Well-appointed air-conditioned accommodation with warm wood panelling, crisp bedding, and essential comforts for a restful stay in Sakinaka.",
+      "Well-appointed air-conditioned accommodation with warm wood panelling, crisp bedding, and essential comforts for a restful stay close to the International Airport.",
     highlights: [
       "Air-conditioned room",
       "Free Wi-Fi & television",
@@ -143,7 +152,7 @@ export const ROOM_CATEGORIES: RoomCategory[] = [
       "Air-conditioned room",
       "Cable TV & direct dialling",
       "Complimentary toiletries",
-      "24-hour front desk support",
+      "24-hours front desk support",
     ],
     image: "/assets/rooms/arrowz-premium.webp",
     imageAlt:
@@ -201,7 +210,7 @@ export const AMENITY_GROUPS: AmenityGroup[] = [
     title: "Guest Services",
     subtitle: "Attentive care around the clock, from arrival to departure.",
     items: [
-      { label: "24-hour front desk", icon: "Clock" },
+      { label: "24-hours front desk", icon: "Clock" },
       { label: "Round-the-clock room service", icon: "Bell" },
       { label: "Airport pickup & drop / transfer", icon: "Plane" },
       { label: "Daily housekeeping", icon: "CheckCircle2" },
@@ -217,7 +226,6 @@ export const AMENITY_GROUPS: AmenityGroup[] = [
     title: "Facilities & Convenience",
     subtitle: "Practical hotel infrastructure on Andheri-Kurla Road.",
     items: [
-      { label: "Complimentary breakfast", icon: "Utensils" },
       { label: "Conference and banquet facilities", icon: "Users" },
       { label: "Spacious car parking / free parking", icon: "Car" },
       { label: "Elevator access", icon: "ArrowUpDown" },
@@ -248,8 +256,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: "gallery-dining",
     src: "/assets/images/gallery-dining.webp",
-    alt: "Warm walnut dining and breakfast lounge inspired by Five Arrowz Hotel interior palette",
-    caption: "Dining & Breakfast Space",
+    alt: "Warm walnut dining lounge inspired by Five Arrowz Hotel interior palette",
+    caption: "Dining Lounge",
     detail: "Conceptual Interior Preview",
     isConceptual: true,
   },

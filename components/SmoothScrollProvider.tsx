@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -12,7 +13,19 @@ export function SmoothScrollProvider({
 }: {
   children: React.ReactNode;
 }) {
+  const pathname = usePathname();
+  const isAdminRoute =
+    pathname === "/admin" || pathname?.startsWith("/admin/");
+
   useEffect(() => {
+    // Disable Lenis on admin routes so native dashboard/table/sidebar scrolling works cleanly
+    if (isAdminRoute) {
+      return;
+    }
+
+    // Prevent mobile browser URL bar show/hide from causing ScrollTrigger jumps
+    ScrollTrigger.config({ ignoreMobileResize: true });
+
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
@@ -38,7 +51,7 @@ export function SmoothScrollProvider({
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
-    // Handle same-page hash link clicks cleanly through Lenis
+    // Handle same-page hash link clicks cleanly through Lenis with fixed-header offset
     const handleAnchorClick = (event: MouseEvent) => {
       const target = event.target as HTMLElement | null;
       const anchor = target?.closest('a[href^="#"]') as HTMLAnchorElement | null;
@@ -48,7 +61,7 @@ export function SmoothScrollProvider({
       const el = document.querySelector(href);
       if (el) {
         event.preventDefault();
-        lenis.scrollTo(el as HTMLElement, { offset: -20 });
+        lenis.scrollTo(el as HTMLElement, { offset: href === "#home" ? 0 : -72 });
       }
     };
 
@@ -59,7 +72,7 @@ export function SmoothScrollProvider({
       gsap.ticker.remove(tick);
       lenis.destroy();
     };
-  }, []);
+  }, [isAdminRoute]);
 
   return <>{children}</>;
 }

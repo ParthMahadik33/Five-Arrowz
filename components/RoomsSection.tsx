@@ -1,21 +1,122 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ROOM_CATEGORIES } from "@/lib/hotel-data";
 import { RoomSelector } from "@/components/RoomSelector";
 
+gsap.registerPlugin(ScrollTrigger);
+
 interface RoomsSectionProps {
+  selectedIndex: number;
+  onSelectIndex: (index: number) => void;
   onEnquireRoom: (roomName: string) => void;
 }
 
-export function RoomsSection({ onEnquireRoom }: RoomsSectionProps) {
+export function RoomsSection({
+  selectedIndex,
+  onSelectIndex,
+  onEnquireRoom,
+}: RoomsSectionProps) {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const mm = gsap.matchMedia();
+
+    const ctx = gsap.context(() => {
+      // 2. EXPERIENCE TO ROOMS — EXPANDING TAUPE PANEL (Scrubbed, zero layout shift)
+      mm.add("(min-width: 768px)", () => {
+        gsap.fromTo(
+          ".rooms-expanding-panel",
+          {
+            clipPath: "inset(0% 4.5% 0% 4.5% round 14px)",
+          },
+          {
+            clipPath: "inset(0% 0% 0% 0% round 0px)",
+            ease: "none",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top 92%",
+              end: "top 22%",
+              scrub: 0.65,
+            },
+          }
+        );
+
+        gsap.fromTo(
+          ".rooms-content-stage",
+          { y: 24, opacity: 0.84 },
+          {
+            y: 0,
+            opacity: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top 88%",
+              end: "top 32%",
+              scrub: 0.65,
+            },
+          }
+        );
+      });
+
+      mm.add("(max-width: 767px)", () => {
+        gsap.fromTo(
+          ".rooms-expanding-panel",
+          {
+            clipPath: "inset(0% 2.5% 0% 2.5% round 10px)",
+          },
+          {
+            clipPath: "inset(0% 0% 0% 0% round 0px)",
+            ease: "none",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top 94%",
+              end: "top 35%",
+              scrub: 0.55,
+            },
+          }
+        );
+      });
+
+      // 3a. ROOMS TO GALLERY — SHARED ELEMENT HANDOFF (Exit glide on selected room photo)
+      gsap.to(".rooms-shared-photo", {
+        y: 22,
+        scale: 0.97,
+        ease: "none",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "bottom 92%",
+          end: "bottom 25%",
+          scrub: 0.7,
+        },
+      });
+    }, sectionRef);
+
+    return () => {
+      ctx.revert();
+      mm.revert();
+    };
+  }, []);
+
   return (
     <section
       id="rooms"
+      ref={sectionRef}
       aria-labelledby="rooms-heading"
-      className="bg-taupe-band text-ivory-text py-16 sm:py-20 lg:py-22"
+      className="relative bg-cream text-ivory-text py-16 sm:py-20 lg:py-22 overflow-x-clip"
     >
-      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-10 sm:mb-12">
+      {/* Expanding Architectural Taupe Background Panel */}
+      <div
+        aria-hidden="true"
+        className="rooms-expanding-panel pointer-events-none absolute inset-0 bg-taupe-band will-change-[clip-path]"
+      />
+
+      <div className="rooms-content-stage relative z-10 mx-auto max-w-[1380px] px-4 sm:px-8 lg:px-12 will-change-transform">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-5 mb-8 sm:mb-12">
           <div className="space-y-1.5">
             <p className="font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-taupe-light/85">
               Our Rooms
@@ -34,7 +135,12 @@ export function RoomsSection({ onEnquireRoom }: RoomsSectionProps) {
           </p>
         </div>
 
-        <RoomSelector rooms={ROOM_CATEGORIES} onEnquireRoom={onEnquireRoom} />
+        <RoomSelector
+          rooms={ROOM_CATEGORIES}
+          selectedIndex={selectedIndex}
+          onSelectIndex={onSelectIndex}
+          onEnquireRoom={onEnquireRoom}
+        />
       </div>
     </section>
   );

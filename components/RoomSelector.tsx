@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useRef } from "react";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { HOTEL_INFO, type RoomCategory } from "@/lib/hotel-data";
@@ -8,21 +8,41 @@ import { cn } from "@/lib/utils";
 
 interface RoomSelectorProps {
   rooms: RoomCategory[];
+  selectedIndex: number;
+  onSelectIndex: (index: number) => void;
   onEnquireRoom: (roomName: string) => void;
 }
 
-export function RoomSelector({ rooms, onEnquireRoom }: RoomSelectorProps) {
-  const [selectedIndex, setSelectedIndex] = useState(rooms.length > 1 ? 1 : 0);
-
+export function RoomSelector({
+  rooms,
+  selectedIndex,
+  onSelectIndex,
+  onEnquireRoom,
+}: RoomSelectorProps) {
   const selectedRoom = rooms[selectedIndex] ?? rooms[0];
+  const touchStartX = useRef<number | null>(null);
 
   const selectPrev = useCallback(() => {
-    setSelectedIndex((idx) => (idx - 1 + rooms.length) % rooms.length);
-  }, [rooms.length]);
+    onSelectIndex((selectedIndex - 1 + rooms.length) % rooms.length);
+  }, [selectedIndex, rooms.length, onSelectIndex]);
 
   const selectNext = useCallback(() => {
-    setSelectedIndex((idx) => (idx + 1) % rooms.length);
-  }, [rooms.length]);
+    onSelectIndex((selectedIndex + 1) % rooms.length);
+  }, [selectedIndex, rooms.length, onSelectIndex]);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+    const deltaX = endX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(deltaX) < 40) return;
+    if (deltaX < 0) selectNext();
+    else selectPrev();
+  };
 
   const handleKeyNavigation = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowDown" || e.key === "ArrowRight") {
@@ -39,10 +59,14 @@ export function RoomSelector({ rooms, onEnquireRoom }: RoomSelectorProps) {
   const formatShortPrice = (tariff: string) => tariff.replace(/\/-$/, "");
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-10 items-start">
-      {/* LEFT: Large 4:3 Room Photograph + White Circular Prev/Next + Counter */}
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 xl:gap-10 items-start">
+      {/* LEFT: Large 4:3 Shared-Element Room Photograph (Swipeable on mobile) */}
       <div className="lg:col-span-5">
-        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[6px] bg-walnut-deep">
+        <div
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          className="rooms-shared-photo relative aspect-[4/3] w-full overflow-hidden rounded-[6px] bg-walnut-deep will-change-transform touch-pan-y"
+        >
           {rooms.map((room, index) => {
             const isSelected = index === selectedIndex;
             return (
@@ -63,12 +87,12 @@ export function RoomSelector({ rooms, onEnquireRoom }: RoomSelectorProps) {
             );
           })}
 
-          <div className="absolute left-4 bottom-4 z-10 flex items-center gap-2.5">
+          <div className="absolute left-3.5 bottom-3.5 sm:left-4 sm:bottom-4 z-10 flex items-center gap-2 sm:gap-2.5">
             <button
               type="button"
               onClick={selectPrev}
               aria-label="Previous room category"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-paper text-ink shadow-md transition-colors duration-200 hover:bg-cream cursor-pointer"
+              className="inline-flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-paper text-ink shadow-md transition-colors duration-200 hover:bg-cream cursor-pointer"
             >
               <ArrowLeft className="h-4 w-4" strokeWidth={2} />
             </button>
@@ -76,7 +100,7 @@ export function RoomSelector({ rooms, onEnquireRoom }: RoomSelectorProps) {
               type="button"
               onClick={selectNext}
               aria-label="Next room category"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-paper text-ink shadow-md transition-colors duration-200 hover:bg-cream cursor-pointer"
+              className="inline-flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-paper text-ink shadow-md transition-colors duration-200 hover:bg-cream cursor-pointer"
             >
               <ArrowRight className="h-4 w-4" strokeWidth={2} />
             </button>
@@ -91,7 +115,7 @@ export function RoomSelector({ rooms, onEnquireRoom }: RoomSelectorProps) {
         </p>
       </div>
 
-      {/* MIDDLE: Five Selectable Room Categories (Warm Cream Active Row) */}
+      {/* MIDDLE: Five Selectable Room Categories */}
       <div
         role="tablist"
         aria-label="Choose a room category"
@@ -108,15 +132,15 @@ export function RoomSelector({ rooms, onEnquireRoom }: RoomSelectorProps) {
               role="tab"
               aria-selected={isSelected}
               aria-controls="selected-room-panel"
-              onClick={() => setSelectedIndex(index)}
+              onClick={() => onSelectIndex(index)}
               className={cn(
-                "w-full flex items-center justify-between gap-4 px-4 py-3.5 rounded-[5px] text-left transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer",
+                "w-full flex items-center justify-between gap-2.5 sm:gap-4 px-3.5 sm:px-4 py-3 sm:py-3.5 rounded-[5px] text-left transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer",
                 isSelected
                   ? "bg-taupe-active text-ink shadow-[0_6px_18px_rgba(30,20,14,0.2)]"
                   : "bg-transparent text-ivory-text/90 hover:bg-walnut-deep/35 hover:text-ivory-text"
               )}
             >
-              <div className="flex items-baseline gap-3.5 min-w-0">
+              <div className="flex items-baseline gap-2.5 sm:gap-3.5 min-w-0">
                 <span
                   className={cn(
                     "font-sans text-xs font-semibold tracking-[0.06em] shrink-0",
@@ -127,7 +151,7 @@ export function RoomSelector({ rooms, onEnquireRoom }: RoomSelectorProps) {
                 </span>
                 <span
                   className={cn(
-                    "font-sans text-[15px] truncate",
+                    "font-sans text-[14px] sm:text-[15px] truncate",
                     isSelected ? "font-semibold text-ink" : "font-medium"
                   )}
                 >
@@ -137,7 +161,7 @@ export function RoomSelector({ rooms, onEnquireRoom }: RoomSelectorProps) {
 
               <span
                 className={cn(
-                  "font-sans text-sm shrink-0 whitespace-nowrap",
+                  "font-sans text-[13.5px] sm:text-sm shrink-0 whitespace-nowrap",
                   isSelected
                     ? "text-ink font-bold"
                     : "text-ivory-text font-medium"
@@ -146,7 +170,7 @@ export function RoomSelector({ rooms, onEnquireRoom }: RoomSelectorProps) {
                 {formatShortPrice(room.tariff)}
                 <span
                   className={cn(
-                    "text-xs ml-1",
+                    "text-[11px] sm:text-xs ml-1",
                     isSelected
                       ? "text-ink-muted font-medium"
                       : "text-taupe-light/85 font-normal"
@@ -160,12 +184,12 @@ export function RoomSelector({ rooms, onEnquireRoom }: RoomSelectorProps) {
         })}
       </div>
 
-      {/* RIGHT: Selected Room Name, Description, Price & Warm Cream CTA */}
+      {/* RIGHT: Selected Room Details & Warm Cream CTA */}
       <div
         id="selected-room-panel"
         role="tabpanel"
         aria-live="polite"
-        className="lg:col-span-3 lg:border-l lg:border-ivory-text/20 lg:pl-7 space-y-5"
+        className="lg:col-span-3 border-t border-ivory-text/18 pt-6 lg:border-t-0 lg:pt-0 lg:border-l lg:border-ivory-text/20 lg:pl-7 space-y-5"
       >
         <div className="space-y-2.5">
           <h3 className="font-editorial text-3xl sm:text-[34px] font-medium text-ivory-text leading-tight">

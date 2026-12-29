@@ -42,7 +42,7 @@ export function BookingModal({
           </p>
           <DialogTitle>Check availability &amp; enquire</DialogTitle>
           <DialogDescription>
-            Live availability is confirmed directly by our 24-hour front desk.
+            Live availability is confirmed directly by our 24-hours front desk.
             Review your stay summary or send an instant WhatsApp enquiry.
           </DialogDescription>
         </DialogHeader>

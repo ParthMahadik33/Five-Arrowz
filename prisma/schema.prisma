@@ -1,0 +1,291 @@
+// Five Arrowz Hotel — Phase 1 PostgreSQL + Prisma Relational Schema
+// Monetary amounts are stored strictly as non-negative integer paise (INR * 100).
+// Calendar stay dates use PostgreSQL DATE (@db.Date) to avoid timezone drift.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ============================================================================
+// ENUMS
+// ============================================================================
+
+enum HousekeepingStatus {
+  CLEAN
+  DIRTY
+  CLEANING
+  INSPECTING
+  OUT_OF_ORDER
+}
+
+enum ReservationSource {
+  ONLINE
+  WALK_IN
+  PHONE
+  WHATSAPP
+}
+
+enum ReservationStatus {
+  PENDING_PAYMENT
+  CONFIRMED
+  CHECKED_IN
+  CHECKED_OUT
+  CANCELLED
+  NO_SHOW
+  EXPIRED
+}
+
+enum PaymentProvider {
+  RAZORPAY
+  CASH
+  CARD_POS
+  UPI_DESK
+}
+
+enum PaymentStatus {
+  CREATED
+  AUTHORIZED
+  CAPTURED
+  FAILED
+  REFUNDED
+  PARTIALLY_REFUNDED
+}
+
+enum StaffRole {
+  SUPER_ADMIN
+  MANAGER
+  RECEPTIONIST
+  HOUSEKEEPING
+}
+
+// ============================================================================
+// ROOM INVENTORY & CATEGORIES
+// ============================================================================
+
+model RoomCategory {
+  id                     String   @id @default(cuid())
+  name                   String   @unique
+  slug                   String   @unique
+  description            String
+  /// Base room tariff in integer paise (e.g., ₹3,999 = 399900). Server source of truth.
+  baseTariffPaise        Int
+  /// Extra person tariff in integer paise (e.g., ₹999 = 99900).
+  extraPersonTariffPaise Int      @default(99900)
+  /// Configurable occupancy limit (demo default until confirmed by hotel management).
+  maxOccupancy           Int      @default(3)
+  isActive               Boolean  @default(true)
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  rooms        Room[]
+  reservations Reservation[]
+
+  @@index([isActive, baseTariffPaise])
+}
+
+model Room {
+  id                 String             @id @default(cuid())
+  roomNumber         String             @unique
+  floor              String?
+  categoryId         String
+  housekeepingStatus HousekeepingStatus @default(CLEAN)
+  isActive           Boolean            @default(true)
+  /// Distinguishes seeded sample/demo rooms from confirmed hotel room numbers.
+  isDemoInventory    Boolean            @default(false)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  category     RoomCategory  @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  reservations Reservation[]
+
+  @@index([categoryId, isActive])
+  @@index([housekeepingStatus])
+  @@index([isDemoInventory])
+}
+
+// ============================================================================
+// GUESTS & RESERVATIONS
+// ============================================================================
+
+model Guest {
+  id           String   @id @default(cuid())
+  fullName     String
+  email        String?
+  phone        String
+  address      String?
+  /// Optional ID type label (e.g., "Passport", "Aadhaar", "Driving Licence").
+  idProofType  String?
+  /// Masked last 4 characters only — never store full government ID numbers.
+  idProofLast4 String?
+  notes        String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  reservations Reservation[]
+
+  @@index([phone])
+  @@index([email])
+  @@index([fullName])
+}
+
+model Reservation {
+  id              String            @id @default(cuid())
+  bookingCode     String            @unique
+  guestId         String
+  roomCategoryId  String
+  assignedRoomId  String?
+  /// Stay arrival date (DATE only; checkInDate must be strictly before checkOutDate).
+  checkInDate     DateTime          @db.Date
+  /// Stay departure date (DATE only; exclusive end of stay window).
+  checkOutDate    DateTime          @db.Date
+  adults          Int               @default(1)
+  children        Int               @default(0)
+  extraPersons    Int               @default(0)
+  /// All pricing fields are server-computed non-negative integers in paise.
+  subtotalPaise   Int
+  taxPaise        Int
+  totalPaise      Int
+  source          ReservationSource @default(ONLINE)
+  status          ReservationStatus @default(PENDING_PAYMENT)
+  /// Expiration timestamp for temporary inventory holds during online checkout.
+  holdExpiresAt   DateTime?
+  checkedInAt     DateTime?
+  checkedOutAt    DateTime?
+  specialRequests String?
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  guest        Guest        @relation(fields: [guestId], references: [id], onDelete: Restrict)
+  roomCategory RoomCategory @relation(fields: [roomCategoryId], references: [id], onDelete: Restrict)
+  assignedRoom Room?        @relation(fields: [assignedRoomId], references: [id], onDelete: SetNull)
+  payments     Payment[]
+
+  // Composite indexes designed for Phase 3 transactional availability & overlap queries
+  @@index([roomCategoryId, status, checkInDate, checkOutDate])
+  @@index([assignedRoomId, status, checkInDate, checkOutDate])
+  @@index([status, holdExpiresAt])
+  @@index([checkInDate])
+  @@index([checkOutDate])
+  @@index([guestId])
+}
+
+// ============================================================================
+// PAYMENTS
+// ============================================================================
+
+model Payment {
+  id                String          @id @default(cuid())
+  reservationId     String
+  provider          PaymentProvider
+  /// Non-negative payment amount in integer paise.
+  amountPaise       Int
+  currency          String          @default("INR")
+  status            PaymentStatus   @default(CREATED)
+  razorpayOrderId   String?         @unique
+  razorpayPaymentId String?         @unique
+  paidAt            DateTime?
+  recordedByUserId  String?
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+
+  reservation Reservation @relation(fields: [reservationId], references: [id], onDelete: Restrict)
+  recordedBy  StaffUser?  @relation("RecordedPayments", fields: [recordedByUserId], references: [id], onDelete: SetNull)
+
+  @@index([reservationId, status])
+  @@index([provider, status])
+  @@index([paidAt])
+}
+
+// ============================================================================
+// STAFF ACCESS & AUDIT TRAIL
+// ============================================================================
+
+model StaffUser {
+  id           String    @id @default(cuid())
+  name         String
+  email        String    @unique
+  /// Salted bcrypt password hash — never store plain-text passwords.
+  passwordHash String
+  role         StaffRole @default(RECEPTIONIST)
+  isActive     Boolean   @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  sessions         StaffSession[]
+  recordedPayments Payment[]      @relation("RecordedPayments")
+  auditLogs        AuditLog[]     @relation("AuditActor")
+
+  @@index([role, isActive])
+}
+
+model StaffSession {
+  id         String    @id @default(cuid())
+  userId     String
+  /// SHA-256 hex digest of the opaque HTTP-only session cookie token.
+  tokenHash  String    @unique
+  expiresAt  DateTime
+  revokedAt  DateTime?
+  ipAddress  String?
+  userAgent  String?
+  createdAt  DateTime  @default(now())
+  lastSeenAt DateTime  @default(now())
+
+  user StaffUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, revokedAt, expiresAt])
+  @@index([expiresAt])
+}
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  actorUserId String?
+  /// Logical entity name (e.g., "Reservation", "Payment", "Room", "HotelSetting").
+  entityType  String
+  entityId    String
+  /// Action verb (e.g., "CREATED", "STATUS_CHANGED", "CHECKED_IN", "PAYMENT_CAPTURED").
+  action      String
+  metadata    Json?
+  createdAt   DateTime @default(now())
+
+  actor StaffUser? @relation("AuditActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([entityType, entityId, createdAt])
+  @@index([actorUserId, createdAt])
+  @@index([createdAt])
+}
+
+// ============================================================================
+// HOTEL CONFIGURATION (SINGLETON)
+// ============================================================================
+
+model HotelSetting {
+  /// Singleton record key ("default").
+  id                       String   @id @default("default")
+  hotelName                String
+  checkInTime              String
+  checkOutTime             String
+  defaultCurrency          String   @default("INR")
+  extraPersonTariffPaise   Int      @default(99900)
+  /// UNVERIFIED DEMO SETTING — placeholder GST rate until confirmed by hotel management.
+  defaultTaxPercent        Decimal  @default(12.00) @db.Decimal(5, 2)
+  /// Marks whether defaultTaxPercent is still an unverified demo placeholder.
+  isTaxSettingDemo         Boolean  @default(true)
+  /// Minutes to hold room inventory while an online payment is in progress.
+  bookingHoldMinutes       Int      @default(15)
+  /// UNVERIFIED DEMO SETTING — placeholder policy text until approved by hotel management.
+  cancellationPolicyText   String
+  /// Marks whether cancellationPolicyText is still an unverified demo placeholder.
+  isCancellationPolicyDemo Boolean  @default(true)
+  primaryPhone             String
+  secondaryPhone           String?
+  contactEmail             String
+  address                  String
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @updatedAt
+}

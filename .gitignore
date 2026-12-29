@@ -28,8 +28,12 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
+# prisma generated client (regenerated via `npm run db:generate` / postinstall)
+/lib/generated/prisma/
+
 # env files
 .env*
+!.env.example
 
 # vercel / netlify
 .vercel
@@ -43,3 +47,4 @@ next-env.d.ts
 assets/videos/*.MOV
 assets/videos/*.mov
 
+.neon

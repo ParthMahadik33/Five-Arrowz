@@ -35,9 +35,9 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-walnut-footer text-ivory-text pb-16 lg:pb-0">
-      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 pt-14 sm:pt-16 pb-8">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-ivory-text/16">
+    <footer className="bg-walnut-footer text-ivory-text pb-28 lg:pb-0">
+      <div className="mx-auto max-w-[1380px] px-4 sm:px-8 lg:px-12 pt-12 sm:pt-16 pb-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 lg:gap-8 pb-10 sm:pb-12 border-b border-ivory-text/16">
           {/* Column 1: Five Arrowz Logo */}
           <div className="md:col-span-3 flex flex-col justify-start">
             <a href="#home" className="inline-block w-fit">
@@ -58,7 +58,7 @@ export function Footer() {
             </p>
             <nav
               aria-label="Footer Navigation"
-              className="flex flex-col space-y-2"
+              className="grid grid-cols-2 sm:flex sm:flex-col gap-y-2.5 gap-x-4 sm:gap-y-2"
             >
               {NAV_LINKS.map((link) => (
                 <a
@@ -149,12 +149,12 @@ export function Footer() {
                   if (newsletterStatus !== "idle") setNewsletterStatus("idle");
                 }}
                 placeholder="Enter your email"
-                className="min-w-0 flex-1 bg-walnut-deep/45 border border-ivory-text/28 border-r-0 rounded-l-[4px] px-3.5 py-2.5 text-xs text-ivory-text placeholder:text-taupe-light/65 focus:outline-none focus:border-paper"
+                className="min-w-0 flex-1 bg-walnut-deep/45 border border-ivory-text/28 border-r-0 rounded-l-[4px] px-3.5 py-2.5 text-base sm:text-xs text-ivory-text placeholder:text-taupe-light/65 focus:outline-none focus:border-paper"
               />
               <button
                 type="submit"
                 aria-label="Request stay updates"
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-r-[4px] bg-paper text-ink transition-colors duration-200 hover:bg-cream cursor-pointer"
+                className="inline-flex h-11 w-11 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-r-[4px] bg-paper text-ink transition-colors duration-200 hover:bg-cream cursor-pointer"
               >
                 <ArrowRight className="h-4 w-4" strokeWidth={1.8} />
               </button>
@@ -239,7 +239,7 @@ export function Footer() {
               </p>
               <p>
                 No payment card numbers are collected on this website. For
-                direct assistance, contact our 24-hour front desk at{" "}
+                direct assistance, contact our 24-hours front desk at{" "}
                 <a
                   href={HOTEL_INFO.phones[0].href}
                   className="text-walnut-btn underline underline-offset-4"

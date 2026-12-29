@@ -132,7 +132,7 @@ export function BookingForm({
           <p className="text-sm text-ink/85 leading-relaxed body-pretty">
             {prepared.mode === "api"
               ? "Your stay enquiry has been forwarded to Five Arrowz Hotel. Our reception desk will confirm current room availability and applicable tariff details."
-              : "Room inventory is confirmed directly by our 24-hour front desk — no rooms are automatically reserved until confirmed by the hotel. Send this enquiry directly via WhatsApp or Email below."}
+              : "Room inventory is confirmed directly by our 24-hours front desk — no rooms are automatically reserved until confirmed by the hotel. Send this enquiry directly via WhatsApp or Email below."}
           </p>
 
           <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 pt-2 text-sm">
@@ -176,42 +176,44 @@ export function BookingForm({
           </dl>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
           <a
             href={prepared.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 bg-walnut-btn text-cream px-6 py-3 rounded-[5px] text-sm font-medium transition-colors duration-250 hover:bg-walnut-btn-hover"
+            className="inline-flex items-center justify-center gap-2.5 bg-walnut-btn text-cream px-6 py-3 rounded-[5px] text-sm font-medium transition-colors duration-250 hover:bg-walnut-btn-hover"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
             Enquire via WhatsApp
           </a>
 
-          <a
-            href={prepared.mailtoUrl}
-            className="inline-flex items-center gap-2.5 border border-ink/25 px-5 py-3 rounded-[5px] text-sm font-medium text-ink transition-colors duration-250 hover:bg-walnut-btn hover:text-cream hover:border-walnut-btn"
-          >
-            <Mail className="h-4 w-4" aria-hidden="true" />
-            Send via Email
-          </a>
+          <div className="grid grid-cols-2 sm:contents gap-2.5">
+            <a
+              href={prepared.mailtoUrl}
+              className="inline-flex items-center justify-center gap-2 border border-ink/25 px-4 sm:px-5 py-3 rounded-[5px] text-sm font-medium text-ink transition-colors duration-250 hover:bg-walnut-btn hover:text-cream hover:border-walnut-btn"
+            >
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              Email
+            </a>
 
-          <button
-            type="button"
-            onClick={handleCopy}
-            className="inline-flex items-center gap-2 border border-ink/18 px-4 py-3 rounded-[5px] text-sm font-medium text-ink-muted transition-colors duration-250 hover:border-ink/40 hover:text-ink cursor-pointer"
-          >
-            {copied ? (
-              <>
-                <Check className="h-4 w-4 text-bronze" aria-hidden="true" />
-                Copied
-              </>
-            ) : (
-              <>
-                <Copy className="h-4 w-4" aria-hidden="true" />
-                Copy
-              </>
-            )}
-          </button>
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="inline-flex items-center justify-center gap-2 border border-ink/18 px-4 py-3 rounded-[5px] text-sm font-medium text-ink-muted transition-colors duration-250 hover:border-ink/40 hover:text-ink cursor-pointer"
+            >
+              {copied ? (
+                <>
+                  <Check className="h-4 w-4 text-bronze" aria-hidden="true" />
+                  Copied
+                </>
+              ) : (
+                <>
+                  <Copy className="h-4 w-4" aria-hidden="true" />
+                  Copy
+                </>
+              )}
+            </button>
+          </div>
         </div>
 
         <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-muted">
@@ -247,7 +249,7 @@ export function BookingForm({
   }
 
   const inputBase =
-    "w-full bg-transparent border-0 border-b border-ink/22 px-0 py-2.5 text-sm text-ink placeholder:text-muted/70 transition-colors duration-300 focus:border-walnut-btn focus:outline-none";
+    "w-full bg-transparent border-0 border-b border-ink/22 px-0 py-2.5 text-base sm:text-sm text-ink placeholder:text-muted/70 transition-colors duration-300 focus:border-walnut-btn focus:outline-none";
   const labelBase = "block text-xs font-medium text-ink-muted mb-1";
   const errorClass = "mt-1.5 text-xs text-[#8C3B2B]";
 
@@ -434,11 +436,11 @@ export function BookingForm({
         </p>
       )}
 
-      <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4">
         <button
           type="submit"
           disabled={isSubmitting}
-          className="group inline-flex items-center justify-center gap-3 min-w-[220px] h-[50px] px-7 rounded-[5px] bg-walnut-btn text-cream font-sans text-sm font-medium transition-colors duration-250 hover:bg-walnut-btn-hover active:scale-[0.985] disabled:opacity-60 cursor-pointer"
+          className="group w-full sm:w-auto inline-flex items-center justify-center gap-3 sm:min-w-[220px] h-[50px] px-7 rounded-[5px] bg-walnut-btn text-cream font-sans text-sm font-medium transition-colors duration-250 hover:bg-walnut-btn-hover active:scale-[0.985] disabled:opacity-60 cursor-pointer"
         >
           <span>
             {isSubmitting ? "Preparing Enquiry..." : "Review Stay Enquiry"}

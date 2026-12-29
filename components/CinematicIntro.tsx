@@ -1,0 +1,163 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { INTRO_VIDEO_CONFIG } from "@/lib/hero-video-manifest";
+
+interface CinematicIntroProps {
+  /** Fired right as the intro begins fading out so Stage 2 (homepage + hero video) starts smoothly */
+  onRevealStart: () => void;
+  /** Fired once the intro has begun playing so the first hero background clip can begin preloading */
+  onPreloadNext?: () => void;
+}
+
+export function CinematicIntro({
+  onRevealStart,
+  onPreloadNext,
+}: CinematicIntroProps) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const completedRef = useRef(false);
+  const preloadedNextRef = useRef(false);
+
+  const [mounted, setMounted] = useState(true);
+  const [fadingOut, setFadingOut] = useState(false);
+  const [autoplayBlocked, setAutoplayBlocked] = useState(false);
+
+  const triggerReveal = useCallback(() => {
+    if (completedRef.current) return;
+    completedRef.current = true;
+    setFadingOut(true);
+    onRevealStart();
+
+    window.setTimeout(() => {
+      setMounted(false);
+    }, INTRO_VIDEO_CONFIG.fadeOutMs);
+  }, [onRevealStart]);
+
+  const notifyPreloadNext = useCallback(() => {
+    if (preloadedNextRef.current) return;
+    preloadedNextRef.current = true;
+    onPreloadNext?.();
+  }, [onPreloadNext]);
+
+  // Respect prefers-reduced-motion: skip Stage 1 immediately on mount
+  useEffect(() => {
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (prefersReduced) {
+      completedRef.current = true;
+      setMounted(false);
+      onRevealStart();
+      return;
+    }
+
+    // Lock body scroll only while the full-screen intro is actively covering the viewport
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        triggerReveal();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+
+    // Attempt programmatic muted autoplay and handle browser autoplay restrictions cleanly
+    const video = videoRef.current;
+    let fallbackTimer: number | undefined;
+
+    if (video) {
+      video.muted = true;
+      video.defaultMuted = true;
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {
+          setAutoplayBlocked(true);
+          notifyPreloadNext();
+          // Ensure visitor is never trapped if autoplay is disabled
+          fallbackTimer = window.setTimeout(() => {
+            triggerReveal();
+          }, 2600);
+        });
+      }
+    }
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+      if (fallbackTimer !== undefined) {
+        window.clearTimeout(fallbackTimer);
+      }
+    };
+  }, [onRevealStart, triggerReveal, notifyPreloadNext]);
+
+  // Release body scroll immediately when fade-out starts
+  useEffect(() => {
+    if (fadingOut) {
+      document.body.style.overflow = "";
+    }
+  }, [fadingOut]);
+
+  if (!mounted) return null;
+
+  return (
+    <div
+      role="region"
+      aria-label="Five Arrowz Hotel Arrival Introduction"
+      style={{
+        transitionDuration: `${INTRO_VIDEO_CONFIG.fadeOutMs}ms`,
+      }}
+      className={`fixed inset-0 z-50 h-[100svh] w-full overflow-hidden bg-[#1B130E] transition-opacity ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        fadingOut ? "opacity-0 pointer-events-none" : "opacity-100"
+      }`}
+    >
+      <video
+        ref={videoRef}
+        src={INTRO_VIDEO_CONFIG.src}
+        poster={INTRO_VIDEO_CONFIG.poster}
+        autoPlay
+        muted
+        playsInline
+        preload="auto"
+        disablePictureInPicture
+        controlsList="nodownload nofullscreen noremoteplayback"
+        onPlaying={notifyPreloadNext}
+        onTimeUpdate={(e) => {
+          const el = e.currentTarget;
+          if (
+            Number.isFinite(el.duration) &&
+            el.duration > 0 &&
+            el.duration - el.currentTime <= INTRO_VIDEO_CONFIG.revealLeadSec
+          ) {
+            triggerReveal();
+          }
+        }}
+        onEnded={triggerReveal}
+        onError={triggerReveal}
+        className="h-full w-full object-cover object-center"
+      />
+
+      {/* Subtle bottom vignette so Skip Intro stays legible over bright clouds or dark map */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-32"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(27, 19, 14, 0) 0%, rgba(27, 19, 14, 0.52) 100%)",
+        }}
+      />
+
+      {/* Subtle, refined Skip Intro action */}
+      <div className="absolute right-5 bottom-6 sm:right-8 sm:bottom-8 z-10 flex items-center gap-3 pb-[env(safe-area-inset-bottom)]">
+        <button
+          type="button"
+          onClick={triggerReveal}
+          className="inline-flex items-center gap-2 rounded-[5px] border border-[#FAF2E8]/35 bg-[#2B1B12]/65 backdrop-blur-sm px-4 py-2 font-sans text-xs font-medium tracking-[0.12em] uppercase text-[#FAF2E8] transition-colors duration-250 hover:bg-[#2B1B12]/90 hover:border-[#FAF2E8]/65 focus-visible:outline-2 focus-visible:outline-[#FAF2E8] cursor-pointer"
+        >
+          <span>{autoplayBlocked ? "Enter Hotel" : "Skip Intro"}</span>
+        </button>
+      </div>
+    </div>
+  );
+}

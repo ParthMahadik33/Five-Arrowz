@@ -9,9 +9,14 @@ import { cn } from "@/lib/utils";
 interface NavbarProps {
   onOpenBooking: () => void;
   onMobileMenuChange?: (open: boolean) => void;
+  revealed?: boolean;
 }
 
-export function Navbar({ onOpenBooking, onMobileMenuChange }: NavbarProps) {
+export function Navbar({
+  onOpenBooking,
+  onMobileMenuChange,
+  revealed = true,
+}: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("#home");
@@ -62,8 +67,13 @@ export function Navbar({ onOpenBooking, onMobileMenuChange }: NavbarProps) {
   useEffect(() => {
     onMobileMenuChange?.(mobileOpen);
     document.body.style.overflow = mobileOpen ? "hidden" : "";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && mobileOpen) setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
     };
   }, [mobileOpen, onMobileMenuChange]);
 
@@ -71,13 +81,16 @@ export function Navbar({ onOpenBooking, onMobileMenuChange }: NavbarProps) {
     <>
       <header
         className={cn(
-          "fixed top-0 inset-x-0 z-40 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+          "fixed top-0 inset-x-0 z-40 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
           scrolled
-            ? "bg-cream/96 backdrop-blur-md border-b border-ink/12 py-3"
-            : "bg-transparent py-4 sm:py-5 lg:py-5"
+            ? "bg-cream/96 backdrop-blur-md border-b border-ink/12 py-2.5 sm:py-3"
+            : "bg-transparent py-3.5 sm:py-5 lg:py-5",
+          revealed
+            ? "opacity-100 translate-y-0"
+            : "opacity-0 -translate-y-2 pointer-events-none"
         )}
       >
-        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-4">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-8 lg:px-12 flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-3 sm:gap-4">
           {/* Left: Original Five Arrowz Logo (dark ink for light header) */}
           <a
             href="#home"
@@ -93,8 +106,8 @@ export function Navbar({ onOpenBooking, onMobileMenuChange }: NavbarProps) {
               className={cn(
                 "w-auto object-contain transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
                 scrolled
-                  ? "h-12 sm:h-13 lg:h-14"
-                  : "h-14 sm:h-16 lg:h-[74px]"
+                  ? "h-11 sm:h-13 lg:h-14"
+                  : "h-12 sm:h-16 lg:h-[74px]"
               )}
             />
           </a>
@@ -131,7 +144,7 @@ export function Navbar({ onOpenBooking, onMobileMenuChange }: NavbarProps) {
           </nav>
 
           {/* Right: Crisp Phone Contact + Deep Espresso "Book Your Stay" CTA */}
-          <div className="flex items-center justify-self-end gap-4 xl:gap-6">
+          <div className="flex items-center justify-self-end gap-2 sm:gap-4 xl:gap-6">
             <a
               href={HOTEL_INFO.phones[0].href}
               className="group hidden md:inline-flex items-center gap-2 text-[14px] font-semibold text-ink transition-colors duration-300 hover:text-walnut-btn whitespace-nowrap"
@@ -143,6 +156,15 @@ export function Navbar({ onOpenBooking, onMobileMenuChange }: NavbarProps) {
                 aria-hidden="true"
               />
               <span>{HOTEL_INFO.phones[0].display}</span>
+            </a>
+
+            {/* Compact one-tap call icon for mobile phones */}
+            <a
+              href={HOTEL_INFO.phones[0].href}
+              aria-label={`Call Five Arrowz Hotel at ${HOTEL_INFO.phones[0].display}`}
+              className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-[5px] border border-ink/20 bg-paper/75 text-ink transition-colors duration-200 hover:border-walnut-btn hover:text-walnut-btn"
+            >
+              <Phone className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
             </a>
 
             <button
@@ -164,7 +186,7 @@ export function Navbar({ onOpenBooking, onMobileMenuChange }: NavbarProps) {
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-drawer"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              className="relative z-50 lg:hidden inline-flex h-10 w-10 items-center justify-center text-ink transition-colors duration-300 hover:text-walnut-btn cursor-pointer"
+              className="relative z-50 lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-[5px] text-ink transition-colors duration-300 hover:text-walnut-btn cursor-pointer"
             >
               {mobileOpen ? (
                 <X className="h-6 w-6" strokeWidth={2} />
@@ -179,25 +201,26 @@ export function Navbar({ onOpenBooking, onMobileMenuChange }: NavbarProps) {
       {/* Mobile Navigation Drawer */}
       <div
         id="mobile-nav-drawer"
+        data-lenis-prevent
         aria-hidden={!mobileOpen}
         className={cn(
-          "fixed inset-0 z-30 lg:hidden bg-cream/98 backdrop-blur-md transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col justify-between px-8 pt-28 pb-10",
+          "fixed inset-0 z-30 lg:hidden bg-cream/98 backdrop-blur-md transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col justify-between overflow-y-auto px-6 sm:px-8 pt-24 sm:pt-28 pb-[max(2rem,env(safe-area-inset-bottom))]",
           mobileOpen
             ? "opacity-100 pointer-events-auto translate-y-0"
             : "opacity-0 pointer-events-none -translate-y-4"
         )}
       >
-        <nav aria-label="Mobile Navigation" className="flex flex-col space-y-5">
+        <nav aria-label="Mobile Navigation" className="flex flex-col space-y-4 sm:space-y-5">
           {NAV_LINKS.map((item, idx) => (
             <a
               key={item.href}
               href={item.href}
               onClick={() => setMobileOpen(false)}
               style={{
-                transitionDelay: mobileOpen ? `${idx * 50}ms` : "0ms",
+                transitionDelay: mobileOpen ? `${idx * 45}ms` : "0ms",
               }}
               className={cn(
-                "font-editorial text-4xl font-medium transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                "font-editorial text-3xl sm:text-4xl font-medium py-0.5 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
                 activeSection === item.href
                   ? "text-walnut-btn"
                   : "text-ink hover:text-walnut-btn",
@@ -211,17 +234,17 @@ export function Navbar({ onOpenBooking, onMobileMenuChange }: NavbarProps) {
           ))}
         </nav>
 
-        <div className="border-t border-ink/14 pt-7 space-y-5">
+        <div className="border-t border-ink/14 mt-8 pt-6 space-y-5">
           <div className="space-y-2 text-sm text-ink-muted">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink">
-              24-Hour Front Desk
+              24-Hours Front Desk
             </p>
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-2">
               {HOTEL_INFO.phones.map((phone) => (
                 <a
                   key={phone.raw}
                   href={phone.href}
-                  className="inline-flex items-center gap-2.5 font-medium text-ink hover:text-walnut-btn transition-colors"
+                  className="inline-flex items-center gap-2.5 py-0.5 font-medium text-ink hover:text-walnut-btn transition-colors"
                 >
                   <Phone
                     className="h-4 w-4 text-ink"

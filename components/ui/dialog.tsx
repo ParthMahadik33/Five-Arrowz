@@ -35,7 +35,7 @@ const DialogContent = React.forwardRef<
       ref={ref}
       data-lenis-prevent
       className={cn(
-        "fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-xl max-h-[90svh] -translate-x-1/2 -translate-y-1/2 overflow-y-auto bg-paper border border-ink/15 p-6 sm:p-10 text-ink shadow-[0_24px_64px_rgba(59,43,32,0.26)] rounded-[6px] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none",
+        "fixed left-1/2 top-1/2 z-50 w-[calc(100%-1.25rem)] sm:w-[calc(100%-2rem)] max-w-xl max-h-[88dvh] -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain bg-paper border border-ink/15 p-5 sm:p-10 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-ink shadow-[0_24px_64px_rgba(59,43,32,0.26)] rounded-[8px] sm:rounded-[6px] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none",
         className
       )}
       {...props}
@@ -43,9 +43,9 @@ const DialogContent = React.forwardRef<
       {children}
       <DialogPrimitive.Close
         aria-label="Close modal"
-        className="absolute right-5 top-5 inline-flex h-9 w-9 items-center justify-center text-muted transition-colors duration-300 hover:text-ink focus-visible:outline-2 focus-visible:outline-bronze cursor-pointer"
+        className="absolute right-3.5 top-3.5 sm:right-5 sm:top-5 inline-flex h-10 w-10 items-center justify-center rounded-full text-muted transition-colors duration-300 hover:text-ink hover:bg-cream focus-visible:outline-2 focus-visible:outline-bronze cursor-pointer"
       >
-        <X className="h-5 w-5" strokeWidth={1.5} />
+        <X className="h-5 w-5" strokeWidth={1.8} />
       </DialogPrimitive.Close>
     </DialogPrimitive.Content>
   </DialogPortal>

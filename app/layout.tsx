@@ -40,16 +40,16 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title:
-    "Five Arrowz Hotel Mumbai | Hotel Near Mumbai International Airport, Sakinaka",
+    "Five Arrowz Hotel Mumbai | Hotel Close to Mumbai International Airport",
   description:
-    "Five Arrowz Hotel in Sakinaka on Andheri-Kurla Road, Mumbai offers comfortable air-conditioned rooms close to Mumbai International Airport with 24-hour front desk, free Wi-Fi, airport transfer, and round-the-clock room service.",
+    "Five Arrowz Hotel on Andheri-Kurla Road, Mumbai offers comfortable air-conditioned rooms close to Mumbai International Airport, BKC Consulates, Juhu Beach, and Marol, Airport & Sakinaka Metro connectivity.",
   keywords: [
     "Five Arrowz Hotel Mumbai",
     "Hotel near Mumbai International Airport",
-    "Hotel in Sakinaka Mumbai",
+    "Hotel near BKC Consulates Mumbai",
+    "Hotel near Juhu Beach Mumbai",
     "Hotel near Andheri Kurla Road",
-    "Accommodation in Sakinaka",
-    "Safed Pool Sakinaka hotel",
+    "Hotel near Marol Metro Airport Metro Sakinaka Line",
   ],
   alternates: {
     canonical: "/",
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     siteName: HOTEL_INFO.name,
     title: "Five Arrowz Hotel, Mumbai — Close to International Airport",
     description:
-      "A comfortable and convenient stay in Sakinaka, Andheri-Kurla Road, Mumbai. Air-conditioned rooms, 24-hour front desk, airport transfer, free Wi-Fi, and complimentary breakfast.",
+      "A comfortable and convenient stay on Andheri-Kurla Road, Mumbai, close to the International Airport, BKC Consulates, Juhu Beach, and Metro lines. Air-conditioned rooms, 24-hours front desk, airport transfer, and free Wi-Fi.",
     images: [
       {
         url: "/assets/rooms/arrowz-royal-suite.webp",
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Five Arrowz Hotel, Mumbai — Close to International Airport",
     description:
-      "Comfortable air-conditioned accommodation in Sakinaka, Andheri-Kurla Road, close to Mumbai International Airport.",
+      "Comfortable air-conditioned accommodation on Andheri-Kurla Road, Mumbai, close to the International Airport, BKC Consulates, Juhu Beach, and Metro connectivity.",
     images: ["/assets/rooms/arrowz-royal-suite.webp"],
   },
   robots: {
@@ -106,7 +106,7 @@ function buildHotelJsonLd() {
     "@type": ["Hotel", "LocalBusiness"],
     name: HOTEL_INFO.name,
     description:
-      "Five Arrowz Hotel is located in Sakinaka on Andheri-Kurla Road, Mumbai, offering well-appointed air-conditioned rooms close to Mumbai International Airport.",
+      "Five Arrowz Hotel is located on Andheri-Kurla Road, Mumbai, offering well-appointed air-conditioned rooms close to Mumbai International Airport, BKC Consulates, Juhu Beach, and Metro lines.",
     url: SITE_URL,
     image: `${SITE_URL}/assets/rooms/arrowz-royal-suite.webp`,
     logo: `${SITE_URL}/assets/images/logo.png`,

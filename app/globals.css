@@ -51,7 +51,12 @@ body {
   font-family: var(--font-dm-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: rgba(83, 50, 27, 0.12);
   overflow-x: clip;
+}
+
+section[id] {
+  scroll-margin-top: 76px;
 }
 
 ::selection {
