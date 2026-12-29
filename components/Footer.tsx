@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { HOTEL_INFO, NAV_LINKS } from "@/lib/hotel-data";
 import {
@@ -177,6 +178,34 @@ export function Footer() {
               </p>
             )}
           </div>
+        </div>
+
+        {/* Internal Discovery Guides (SEO / GEO / AEO Crawl Architecture) */}
+        <div className="py-4 border-b border-ivory-text/14 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-taupe-light/85">
+          <span className="font-semibold uppercase tracking-[0.14em] text-[10.5px] text-ivory-text/75">
+            Guides:
+          </span>
+          <Link href="/rooms" className="hover:text-ivory-text transition-colors">
+            Rooms &amp; Tariffs
+          </Link>
+          <Link href="/location" className="hover:text-ivory-text transition-colors">
+            Location &amp; Metro
+          </Link>
+          <Link href="/faq" className="hover:text-ivory-text transition-colors">
+            FAQ
+          </Link>
+          <Link
+            href="/hotel-near-mumbai-airport"
+            className="hover:text-ivory-text transition-colors"
+          >
+            Near Mumbai Airport
+          </Link>
+          <Link
+            href="/hotel-near-bkc-consulates"
+            className="hover:text-ivory-text transition-colors"
+          >
+            Near BKC Consulates &amp; Juhu Beach
+          </Link>
         </div>
 
         {/* Bottom Copyright & Legal Links */}

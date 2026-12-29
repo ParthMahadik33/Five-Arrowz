@@ -2,12 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Newsreader, Playfair_Display, DM_Sans } from "next/font/google";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
-import {
-  AMENITY_GROUPS,
-  HOTEL_INFO,
-  ROOM_CATEGORIES,
-  SITE_URL,
-} from "@/lib/hotel-data";
+import { HOTEL_INFO, SITE_URL } from "@/lib/hotel-data";
+import { buildSiteKnowledgeGraphJsonLd } from "@/lib/seo-schema";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -78,60 +74,26 @@ export const metadata: Metadata = {
       "Comfortable air-conditioned accommodation on Andheri-Kurla Road, Mumbai, close to the International Airport, BKC Consulates, Juhu Beach, and Metro connectivity.",
     images: ["/assets/rooms/arrowz-royal-suite.webp"],
   },
+  category: "hospitality",
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
   },
 };
-
-function buildHotelJsonLd() {
-  const verifiedAmenities = AMENITY_GROUPS.flatMap((group) =>
-    group.items.map((item) => ({
-      "@type": "LocationFeatureSpecification",
-      name: item.label,
-      value: true,
-    }))
-  );
-
-  const verifiedOffers = ROOM_CATEGORIES.map((room) => ({
-    "@type": "Offer",
-    name: room.name,
-    price: room.tariff.replace(/[^\d]/g, ""),
-    priceCurrency: "INR",
-    description: `${room.name} at ${HOTEL_INFO.name} (${HOTEL_INFO.taxNote})`,
-  }));
-
-  return {
-    "@context": "https://schema.org",
-    "@type": ["Hotel", "LocalBusiness"],
-    name: HOTEL_INFO.name,
-    description:
-      "Five Arrowz Hotel is located on Andheri-Kurla Road, Mumbai, offering well-appointed air-conditioned rooms close to Mumbai International Airport, BKC Consulates, Juhu Beach, and Metro lines.",
-    url: SITE_URL,
-    image: `${SITE_URL}/assets/rooms/arrowz-royal-suite.webp`,
-    logo: `${SITE_URL}/assets/images/logo.png`,
-    telephone: HOTEL_INFO.phones.map((p) => p.display),
-    email: HOTEL_INFO.email,
-    checkinTime: "12:00",
-    checkoutTime: "11:00",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: HOTEL_INFO.streetAddress,
-      addressLocality: HOTEL_INFO.city,
-      addressRegion: HOTEL_INFO.region,
-      addressCountry: HOTEL_INFO.country,
-    },
-    amenityFeature: verifiedAmenities,
-    makesOffer: verifiedOffers,
-  };
-}
 
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const jsonLd = buildHotelJsonLd();
+  const jsonLd = buildSiteKnowledgeGraphJsonLd();
 
   return (
     <html
