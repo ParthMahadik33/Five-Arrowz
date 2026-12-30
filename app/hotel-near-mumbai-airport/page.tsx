@@ -14,37 +14,42 @@ import { AIRPORT_LANDING_FAQS } from "@/lib/faq-data";
 import {
   HOTEL_INFO,
   NEARBY_CONNECTIVITY,
+  OG_IMAGE_URL,
   ROOM_CATEGORIES,
+  SITE_URL,
 } from "@/lib/hotel-data";
 import { buildQuickWhatsAppUrl } from "@/lib/booking";
 import { buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo-schema";
 
+const AIRPORT_TITLE = "Hotel Near Mumbai Airport | Five Arrowz Hotel";
+const AIRPORT_DESCRIPTION =
+  "Stay close to Mumbai International Airport at Five Arrowz Hotel on Andheri-Kurla Road. Air-conditioned rooms, 24-hours front desk, and airport transfer.";
+
 export const metadata: Metadata = {
-  title:
-    "Hotel Near Mumbai International Airport | Five Arrowz Hotel, Sakinaka",
-  description:
-    "Stay close to Mumbai International Airport at Five Arrowz Hotel on Andheri-Kurla Road, Sakinaka, Mumbai. Air-conditioned rooms from ₹3,999/-, airport pickup & drop assistance, 24-hours front desk, free Wi-Fi, and Marol Metro, Aqua Line (Airport Metro) & Sakinaka Metro Line access.",
-  alternates: { canonical: "/hotel-near-mumbai-airport" },
+  title: AIRPORT_TITLE,
+  description: AIRPORT_DESCRIPTION,
+  alternates: { canonical: `${SITE_URL}/hotel-near-mumbai-airport` },
   openGraph: {
-    title: "Hotel Near Mumbai International Airport — Five Arrowz Hotel",
-    description:
-      "Comfortable air-conditioned accommodation close to Mumbai International Airport with 24-hours front desk, airport transfer, and verified tariffs.",
-    url: "/hotel-near-mumbai-airport",
+    type: "website",
+    locale: "en_IN",
+    url: `${SITE_URL}/hotel-near-mumbai-airport`,
+    siteName: HOTEL_INFO.name,
+    title: AIRPORT_TITLE,
+    description: AIRPORT_DESCRIPTION,
     images: [
       {
-        url: "/assets/images/gallery/img_3178.webp",
-        width: 1600,
-        height: 1200,
-        alt: "Air-conditioned double room at Five Arrowz Hotel near Mumbai International Airport",
+        url: OG_IMAGE_URL,
+        width: 1200,
+        height: 630,
+        alt: "Air-conditioned room at Five Arrowz Hotel near Mumbai International Airport",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hotel Near Mumbai International Airport — Five Arrowz Hotel",
-    description:
-      "Air-conditioned rooms from ₹3,999/- close to Mumbai International Airport with 24-hours front desk and airport transfer assistance.",
-    images: ["/assets/images/gallery/img_3178.webp"],
+    title: AIRPORT_TITLE,
+    description: AIRPORT_DESCRIPTION,
+    images: [OG_IMAGE_URL],
   },
 };
 

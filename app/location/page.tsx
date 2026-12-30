@@ -11,34 +11,43 @@ import {
   TrainFront,
 } from "lucide-react";
 import { SubpageLayout } from "@/components/SubpageLayout";
-import { HOTEL_INFO, NEARBY_CONNECTIVITY } from "@/lib/hotel-data";
+import {
+  HOTEL_INFO,
+  NEARBY_CONNECTIVITY,
+  OG_IMAGE_URL,
+  SITE_URL,
+} from "@/lib/hotel-data";
 import { buildBreadcrumbJsonLd } from "@/lib/seo-schema";
 
+const LOCATION_TITLE = "Location & Metro Guide | Five Arrowz Hotel";
+const LOCATION_DESCRIPTION =
+  "Find Five Arrowz Hotel on Andheri-Kurla Road, Sakinaka, Mumbai — close to Mumbai International Airport, BKC, Juhu Beach, and Metro lines.";
+
 export const metadata: Metadata = {
-  title: "Location, Airport & Metro Guide | Five Arrowz Hotel, Sakinaka Mumbai",
-  description:
-    "Directions, full address, and connectivity guide for Five Arrowz Hotel on Andheri-Kurla Road, Sakinaka, Close to International Airport, Mumbai — near BKC, Juhu Beach, Marol Metro, Aqua Line (Airport Metro) & Sakinaka Metro Line.",
-  alternates: { canonical: "/location" },
+  title: LOCATION_TITLE,
+  description: LOCATION_DESCRIPTION,
+  alternates: { canonical: `${SITE_URL}/location` },
   openGraph: {
-    title: "Location & Metro Connectivity — Five Arrowz Hotel, Mumbai",
-    description:
-      "Located on Andheri-Kurla Road, Close to International Airport, Mumbai-72, with convenient access to BKC, Juhu Beach, and Mumbai Metro lines.",
-    url: "/location",
+    type: "website",
+    locale: "en_IN",
+    url: `${SITE_URL}/location`,
+    siteName: HOTEL_INFO.name,
+    title: LOCATION_TITLE,
+    description: LOCATION_DESCRIPTION,
     images: [
       {
-        url: "/assets/images/location-airport.webp",
-        width: 1280,
-        height: 853,
-        alt: "Mumbai International Airport near Five Arrowz Hotel, Andheri-Kurla Road",
+        url: OG_IMAGE_URL,
+        width: 1200,
+        height: 630,
+        alt: "Five Arrowz Hotel in Sakinaka, Mumbai near Mumbai International Airport",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Location & Metro Connectivity — Five Arrowz Hotel, Mumbai",
-    description:
-      "Full address and directions for Five Arrowz Hotel on Andheri-Kurla Road, Sakinaka, close to Mumbai International Airport.",
-    images: ["/assets/images/location-airport.webp"],
+    title: LOCATION_TITLE,
+    description: LOCATION_DESCRIPTION,
+    images: [OG_IMAGE_URL],
   },
 };
 

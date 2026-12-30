@@ -3,6 +3,8 @@ import {
   GALLERY_ITEMS,
   HOTEL_GEO,
   HOTEL_INFO,
+  HOTEL_SAME_AS,
+  OG_IMAGE_URL,
   ROOM_CATEGORIES,
   SITE_URL,
 } from "@/lib/hotel-data";
@@ -10,11 +12,12 @@ import type { FaqEntry } from "@/lib/faq-data";
 
 export const HOTEL_ENTITY_ID = `${SITE_URL}/#hotel`;
 export const WEBSITE_ENTITY_ID = `${SITE_URL}/#website`;
+export const LOGO_ENTITY_ID = `${SITE_URL}/#logo`;
 
 /**
  * Core interconnected Schema.org JSON-LD @graph for Five Arrowz Hotel.
  * Uses only verified facts and actual hotel photographs — zero fabricated star
- * ratings, reviews, awards, distances, or unverified amenities.
+ * ratings, reviews, awards, distances, certifications, or unverified amenities.
  */
 export function buildSiteKnowledgeGraphJsonLd() {
   const verifiedAmenities = AMENITY_GROUPS.flatMap((group) =>
@@ -29,6 +32,19 @@ export function buildSiteKnowledgeGraphJsonLd() {
     (item) => !item.isConceptual
   ).map((item) => `${SITE_URL}${item.src}`);
 
+  const logoObject = {
+    "@type": "ImageObject",
+    "@id": LOGO_ENTITY_ID,
+    url: `${SITE_URL}/assets/images/logo.png`,
+    contentUrl: `${SITE_URL}/assets/images/logo.png`,
+    width: 851,
+    height: 671,
+    caption: `${HOTEL_INFO.name} logo`,
+  };
+
+  const hotelDescription =
+    "Five Arrowz Hotel in Sakinaka on Andheri-Kurla Road, Mumbai offers comfortable air-conditioned rooms with free Wi-Fi, 24-hours front desk, round-the-clock room service, airport transfer assistance, and convenient access to Mumbai International Airport, BKC, Juhu Beach, and Mumbai Metro lines.";
+
   const verifiedOffers = ROOM_CATEGORIES.map((room) => ({
     "@type": "Offer",
     name: room.name,
@@ -42,14 +58,13 @@ export function buildSiteKnowledgeGraphJsonLd() {
     "@type": "Hotel",
     "@id": HOTEL_ENTITY_ID,
     name: HOTEL_INFO.name,
-    description:
-      "Five Arrowz Hotel on Andheri-Kurla Road, Sakinaka, Mumbai offers comfortable air-conditioned rooms close to Mumbai International Airport, BKC, Juhu Beach, and Marol Metro, Aqua Line (Airport Metro), and Sakinaka Metro Line connectivity.",
+    description: hotelDescription,
     url: `${SITE_URL}/`,
     image:
       actualHotelImages.length > 0
-        ? actualHotelImages
-        : [`${SITE_URL}/assets/posters/room-poster.jpg`],
-    logo: `${SITE_URL}/assets/images/logo.png`,
+        ? [OG_IMAGE_URL, ...actualHotelImages]
+        : [OG_IMAGE_URL],
+    logo: logoObject,
     telephone: HOTEL_INFO.phones[0].display,
     email: HOTEL_INFO.email,
     priceRange: "₹3,999 - ₹7,499",
@@ -107,6 +122,11 @@ export function buildSiteKnowledgeGraphJsonLd() {
     };
   }
 
+  // Only emit sameAs when official verified profile URLs are configured
+  if (HOTEL_SAME_AS.length > 0) {
+    hotelNode.sameAs = HOTEL_SAME_AS;
+  }
+
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -116,6 +136,8 @@ export function buildSiteKnowledgeGraphJsonLd() {
         "@id": WEBSITE_ENTITY_ID,
         name: HOTEL_INFO.name,
         url: `${SITE_URL}/`,
+        description:
+          "Official website of Five Arrowz Hotel in Sakinaka, Mumbai — view room categories, tariffs, amenities, location details, and submit a stay enquiry.",
         publisher: { "@id": HOTEL_ENTITY_ID },
         inLanguage: "en-IN",
       },

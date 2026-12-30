@@ -3,35 +3,39 @@ import Link from "next/link";
 import { ArrowRight, MessageCircle, Phone } from "lucide-react";
 import { SubpageLayout } from "@/components/SubpageLayout";
 import { HOTEL_FAQS } from "@/lib/faq-data";
-import { HOTEL_INFO } from "@/lib/hotel-data";
+import { HOTEL_INFO, OG_IMAGE_URL, SITE_URL } from "@/lib/hotel-data";
 import { buildQuickWhatsAppUrl } from "@/lib/booking";
 import { buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo-schema";
 
+const FAQ_TITLE = "Guest FAQs & Stay Info | Five Arrowz Hotel";
+const FAQ_DESCRIPTION =
+  "Verified answers on room tariffs, check-in timings, airport transfers, parking, Wi-Fi, and Metro access at Five Arrowz Hotel, Sakinaka, Mumbai.";
+
 export const metadata: Metadata = {
-  title: "Frequently Asked Questions (FAQ) | Five Arrowz Hotel, Mumbai",
-  description:
-    "Verified answers about Five Arrowz Hotel in Sakinaka, Mumbai: address close to Mumbai International Airport, room tariffs (₹3,999/- to ₹7,499/-), check-in/out times, BKC, Juhu Beach, Marol Metro, Aqua Line (Airport Metro) & Sakinaka Metro Line, and airport transfers.",
-  alternates: { canonical: "/faq" },
+  title: FAQ_TITLE,
+  description: FAQ_DESCRIPTION,
+  alternates: { canonical: `${SITE_URL}/faq` },
   openGraph: {
-    title: "Guest FAQs — Five Arrowz Hotel, Mumbai",
-    description:
-      "Clear, factual answers about rooms, tariffs, airport transfers, Metro connectivity, and guest services at Five Arrowz Hotel Mumbai.",
-    url: "/faq",
+    type: "website",
+    locale: "en_IN",
+    url: `${SITE_URL}/faq`,
+    siteName: HOTEL_INFO.name,
+    title: FAQ_TITLE,
+    description: FAQ_DESCRIPTION,
     images: [
       {
-        url: "/assets/images/gallery/img_3178.webp",
-        width: 1600,
-        height: 1200,
-        alt: "Guest room at Five Arrowz Hotel, Mumbai",
+        url: OG_IMAGE_URL,
+        width: 1200,
+        height: 630,
+        alt: "Guest rooms and hospitality at Five Arrowz Hotel, Sakinaka, Mumbai",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Guest FAQs — Five Arrowz Hotel, Mumbai",
-    description:
-      "Verified answers about Five Arrowz Hotel rooms, tariffs, check-in timings, airport transfer, and Metro connectivity in Mumbai.",
-    images: ["/assets/images/gallery/img_3178.webp"],
+    title: FAQ_TITLE,
+    description: FAQ_DESCRIPTION,
+    images: [OG_IMAGE_URL],
   },
 };
 

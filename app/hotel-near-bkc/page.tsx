@@ -14,36 +14,42 @@ import { BKC_LANDING_FAQS } from "@/lib/faq-data";
 import {
   HOTEL_INFO,
   NEARBY_CONNECTIVITY,
+  OG_IMAGE_URL,
   ROOM_CATEGORIES,
+  SITE_URL,
 } from "@/lib/hotel-data";
 import { buildQuickWhatsAppUrl } from "@/lib/booking";
 import { buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo-schema";
 
+const BKC_TITLE = "Hotel Near BKC & Juhu | Five Arrowz Hotel";
+const BKC_DESCRIPTION =
+  "Convenient hotel stay on Andheri-Kurla Road, Mumbai with easy access to BKC, Juhu Beach, Mumbai International Airport, and Mumbai Metro lines.";
+
 export const metadata: Metadata = {
-  title: "Hotel Near BKC & Juhu Beach, Mumbai | Five Arrowz Hotel",
-  description:
-    "Stay at Five Arrowz Hotel on Andheri-Kurla Road, Sakinaka, Close to International Airport, Mumbai — convenient access to BKC, Juhu Beach, and Marol Metro, Aqua Line (Airport Metro) & Sakinaka Metro Line. Air-conditioned rooms from ₹3,999/-.",
-  alternates: { canonical: "/hotel-near-bkc" },
+  title: BKC_TITLE,
+  description: BKC_DESCRIPTION,
+  alternates: { canonical: `${SITE_URL}/hotel-near-bkc` },
   openGraph: {
-    title: "Hotel Near BKC & Juhu Beach — Five Arrowz Hotel, Mumbai",
-    description:
-      "Well-connected stay on Andheri-Kurla Road for BKC corporate visits, Juhu Beach access, and Mumbai International Airport flights.",
-    url: "/hotel-near-bkc",
+    type: "website",
+    locale: "en_IN",
+    url: `${SITE_URL}/hotel-near-bkc`,
+    siteName: HOTEL_INFO.name,
+    title: BKC_TITLE,
+    description: BKC_DESCRIPTION,
     images: [
       {
-        url: "/assets/images/gallery/img_3187.webp",
-        width: 1600,
-        height: 1200,
+        url: OG_IMAGE_URL,
+        width: 1200,
+        height: 630,
         alt: "Air-conditioned guest room at Five Arrowz Hotel near BKC and Juhu Beach, Mumbai",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hotel Near BKC & Juhu Beach — Five Arrowz Hotel, Mumbai",
-    description:
-      "Well-connected air-conditioned rooms on Andheri-Kurla Road for BKC, Juhu Beach, and Mumbai International Airport stays.",
-    images: ["/assets/images/gallery/img_3187.webp"],
+    title: BKC_TITLE,
+    description: BKC_DESCRIPTION,
+    images: [OG_IMAGE_URL],
   },
 };
 

@@ -7,7 +7,9 @@ import { RoomsPageTracker } from "@/components/RoomsPageTracker";
 import {
   AMENITY_GROUPS,
   HOTEL_INFO,
+  OG_IMAGE_URL,
   ROOM_CATEGORIES,
+  SITE_URL,
 } from "@/lib/hotel-data";
 import { buildQuickWhatsAppUrl } from "@/lib/booking";
 import {
@@ -15,32 +17,35 @@ import {
   buildRoomsItemListJsonLd,
 } from "@/lib/seo-schema";
 
+const ROOMS_TITLE = "Hotel Rooms in Mumbai | Five Arrowz Hotel";
+const ROOMS_DESCRIPTION =
+  "Explore five air-conditioned room categories at Five Arrowz Hotel in Sakinaka, Mumbai, from Arrowz Classic (₹3,999/-) to Royal Suite (₹7,499/-).";
+
 export const metadata: Metadata = {
-  title:
-    "Rooms & Tariffs | Five Arrowz Hotel Mumbai (Close to International Airport)",
-  description:
-    "Compare all five air-conditioned room categories and verified tariffs at Five Arrowz Hotel in Sakinaka on Andheri-Kurla Road, Mumbai — Arrowz Classic (₹3,999/-) to Arrowz Royal Suite (₹7,499/-). Extra person ₹999/-, taxes as applicable.",
-  alternates: { canonical: "/rooms" },
+  title: ROOMS_TITLE,
+  description: ROOMS_DESCRIPTION,
+  alternates: { canonical: `${SITE_URL}/rooms` },
   openGraph: {
-    title: "Rooms & Tariffs — Five Arrowz Hotel, Mumbai",
-    description:
-      "Five air-conditioned room categories close to Mumbai International Airport, BKC, Juhu Beach, and Mumbai Metro lines.",
-    url: "/rooms",
+    type: "website",
+    locale: "en_IN",
+    url: `${SITE_URL}/rooms`,
+    siteName: HOTEL_INFO.name,
+    title: ROOMS_TITLE,
+    description: ROOMS_DESCRIPTION,
     images: [
       {
-        url: "/assets/images/gallery/img_3181.webp",
-        width: 1600,
-        height: 1200,
-        alt: "Spacious air-conditioned guest room at Five Arrowz Hotel, Mumbai",
+        url: OG_IMAGE_URL,
+        width: 1200,
+        height: 630,
+        alt: "Air-conditioned guest rooms at Five Arrowz Hotel in Sakinaka, Mumbai",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rooms & Tariffs — Five Arrowz Hotel, Mumbai",
-    description:
-      "Five air-conditioned room categories from ₹3,999/- to ₹7,499/- close to Mumbai International Airport.",
-    images: ["/assets/images/gallery/img_3181.webp"],
+    title: ROOMS_TITLE,
+    description: ROOMS_DESCRIPTION,
+    images: [OG_IMAGE_URL],
   },
 };
 

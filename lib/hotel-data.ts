@@ -34,6 +34,29 @@ function resolveSiteUrl(): string {
 
 export const SITE_URL = resolveSiteUrl();
 
+export const OG_IMAGE_PATH = "/assets/images/og-five-arrowz.jpg";
+export const OG_IMAGE_URL = `${SITE_URL}${OG_IMAGE_PATH}`;
+
+/**
+ * Optional official verified hotel profile URLs (e.g. Google Business Profile,
+ * official Instagram/Facebook) configured via NEXT_PUBLIC_HOTEL_SAME_AS
+ * (comma-separated HTTPS URLs). Empty by default so unverified links are never invented.
+ */
+export const HOTEL_SAME_AS: string[] = (
+  process.env.NEXT_PUBLIC_HOTEL_SAME_AS ?? ""
+)
+  .split(",")
+  .map((entry) => entry.trim())
+  .filter((entry) => {
+    if (!entry) return false;
+    try {
+      const parsed = new URL(entry);
+      return parsed.protocol === "https:";
+    } catch {
+      return false;
+    }
+  });
+
 function parseVerifiedCoordinate(
   raw: string | undefined,
   min: number,

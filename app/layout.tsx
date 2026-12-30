@@ -3,7 +3,7 @@ import { Newsreader, Playfair_Display, DM_Sans } from "next/font/google";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
-import { HOTEL_INFO, SITE_URL } from "@/lib/hotel-data";
+import { HOTEL_INFO, OG_IMAGE_URL, SITE_URL } from "@/lib/hotel-data";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -35,10 +35,9 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title:
-    "Five Arrowz Hotel Mumbai | Hotel Close to Mumbai International Airport",
+  title: "Five Arrowz Hotel Mumbai | Sakinaka",
   description:
-    "Five Arrowz Hotel in Sakinaka on Andheri-Kurla Road, Mumbai offers comfortable air-conditioned rooms close to Mumbai International Airport, BKC, Juhu Beach, and Marol Metro, Aqua Line (Airport Metro) & Sakinaka Metro Line.",
+    "Stay at Five Arrowz Hotel in Sakinaka, Mumbai. Explore comfortable rooms, Wi-Fi and room service, and send an enquiry for your stay.",
   keywords: [
     "Five Arrowz Hotel Mumbai",
     "Hotel in Sakinaka Mumbai",
@@ -53,24 +52,24 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: `${SITE_URL}/`,
     siteName: HOTEL_INFO.name,
-    title: "Five Arrowz Hotel, Mumbai — Close to International Airport",
+    title: "Five Arrowz Hotel Mumbai | Sakinaka",
     description:
-      "A comfortable and convenient stay on Andheri-Kurla Road, Sakinaka, Mumbai, close to the International Airport, BKC, Juhu Beach, and Metro lines. Air-conditioned rooms, 24-hours front desk, airport transfer, and free Wi-Fi.",
+      "Stay at Five Arrowz Hotel in Sakinaka, Mumbai. Explore comfortable rooms, Wi-Fi and room service, and send an enquiry for your stay.",
     images: [
       {
-        url: "/assets/images/gallery/pic-1.webp",
-        width: 1152,
-        height: 864,
-        alt: "Signature air-conditioned double guest room at Five Arrowz Hotel, Mumbai",
+        url: OG_IMAGE_URL,
+        width: 1200,
+        height: 630,
+        alt: "Signature air-conditioned guest room at Five Arrowz Hotel, Sakinaka, Mumbai",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Five Arrowz Hotel, Mumbai — Close to International Airport",
+    title: "Five Arrowz Hotel Mumbai | Sakinaka",
     description:
-      "Comfortable air-conditioned accommodation on Andheri-Kurla Road, Sakinaka, Mumbai, close to the International Airport, BKC, Juhu Beach, and Metro connectivity.",
-    images: ["/assets/images/gallery/pic-1.webp"],
+      "Stay at Five Arrowz Hotel in Sakinaka, Mumbai. Explore comfortable rooms, Wi-Fi and room service, and send an enquiry for your stay.",
+    images: [OG_IMAGE_URL],
   },
   category: "hospitality",
   robots: {
