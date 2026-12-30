@@ -8,16 +8,30 @@ import { buildQuickWhatsAppUrl } from "@/lib/booking";
 import { buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo-schema";
 
 export const metadata: Metadata = {
-  title:
-    "Frequently Asked Questions (FAQ) | Five Arrowz Hotel Mumbai",
+  title: "Frequently Asked Questions (FAQ) | Five Arrowz Hotel, Mumbai",
   description:
-    "Verified answers about Five Arrowz Hotel Mumbai: address close to Mumbai International Airport, room tariffs (₹3,999/- to ₹7,499/-), check-in/out times, BKC, Juhu Beach, Marol/Airport/Sakinaka Metro connectivity, and airport transfers.",
+    "Verified answers about Five Arrowz Hotel in Sakinaka, Mumbai: address close to Mumbai International Airport, room tariffs (₹3,999/- to ₹7,499/-), check-in/out times, BKC, Juhu Beach, Marol Metro, Aqua Line (Airport Metro) & Sakinaka Metro Line, and airport transfers.",
   alternates: { canonical: "/faq" },
   openGraph: {
     title: "Guest FAQs — Five Arrowz Hotel, Mumbai",
     description:
       "Clear, factual answers about rooms, tariffs, airport transfers, Metro connectivity, and guest services at Five Arrowz Hotel Mumbai.",
     url: "/faq",
+    images: [
+      {
+        url: "/assets/images/gallery/img_3178.webp",
+        width: 1600,
+        height: 1200,
+        alt: "Guest room at Five Arrowz Hotel, Mumbai",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Guest FAQs — Five Arrowz Hotel, Mumbai",
+    description:
+      "Verified answers about Five Arrowz Hotel rooms, tariffs, check-in timings, airport transfer, and Metro connectivity in Mumbai.",
+    images: ["/assets/images/gallery/img_3178.webp"],
   },
 };
 

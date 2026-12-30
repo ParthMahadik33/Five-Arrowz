@@ -75,6 +75,11 @@ export function BookingModal({
               href={buildQuickWhatsAppUrl(initialDraft ?? {})}
               target="_blank"
               rel="noopener noreferrer"
+              data-analytics-placement="booking_modal"
+              data-analytics-room={initialDraft?.roomPreference?.replace(
+                /\s*\(.*\)$/,
+                ""
+              )}
               className="inline-flex items-center justify-center gap-2 shrink-0 bg-walnut-btn text-cream px-4 py-2.5 rounded-[5px] text-xs font-medium transition-colors duration-250 hover:bg-walnut-btn-hover"
             >
               <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />

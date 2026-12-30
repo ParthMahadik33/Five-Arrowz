@@ -20,6 +20,7 @@ import {
 } from "@/lib/validations";
 import {
   addDaysIso,
+  buildQuickWhatsAppUrl,
   formatDisplayDate,
   formatGuestSummary,
   getDefaultBookingDates,
@@ -27,6 +28,7 @@ import {
   submitBookingEnquiry,
   type PreparedEnquiryResult,
 } from "@/lib/booking";
+import { trackEnquirySubmit } from "@/lib/analytics";
 import { HOTEL_INFO } from "@/lib/hotel-data";
 import { cn } from "@/lib/utils";
 
@@ -45,6 +47,7 @@ export function BookingForm({
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [todayIso, setTodayIso] = useState("");
+  const [formLoadedAt, setFormLoadedAt] = useState<number>(0);
 
   const {
     register,
@@ -56,6 +59,7 @@ export function BookingForm({
     resolver: zodResolver(bookingEnquirySchema),
     defaultValues: {
       fullName: "",
+      email: "",
       phone: "",
       checkIn: initialDraft?.checkIn ?? "",
       checkOut: initialDraft?.checkOut ?? "",
@@ -63,10 +67,12 @@ export function BookingForm({
       children: initialDraft?.children ?? 0,
       roomPreference: resolveRoomOption(initialDraft?.roomPreference),
       message: "",
+      website: "",
     },
   });
 
   useEffect(() => {
+    setFormLoadedAt(Date.now());
     const defaults = getDefaultBookingDates();
     setTodayIso(defaults.checkIn);
     if (!initialDraft?.checkIn) {
@@ -80,6 +86,7 @@ export function BookingForm({
   useEffect(() => {
     if (!initialDraft) return;
     setPrepared(null);
+    setSubmitError(null);
     if (initialDraft.checkIn) setValue("checkIn", initialDraft.checkIn);
     if (initialDraft.checkOut) setValue("checkOut", initialDraft.checkOut);
     if (typeof initialDraft.adults === "number") {
@@ -98,13 +105,24 @@ export function BookingForm({
   const onSubmit = async (data: BookingEnquiryInput) => {
     setSubmitError(null);
     try {
-      const result = await submitBookingEnquiry(data);
+      const result = await submitBookingEnquiry({
+        ...data,
+        formLoadedAt: formLoadedAt || Date.now(),
+      });
       setPrepared(result);
+
+      // Fire privacy-safe GA4 `enquiry_submit` ONLY after server email delivery succeeds
+      trackEnquirySubmit({
+        roomCategory: data.roomPreference.replace(/\s*\(.*\)$/, ""),
+        nights: result.nights,
+        adults: data.adults,
+        children: data.children,
+      });
     } catch (err) {
       setSubmitError(
         err instanceof Error
           ? err.message
-          : "Something went wrong while preparing your enquiry. Please call our front desk directly."
+          : "We could not deliver your enquiry email right now. Please call or WhatsApp our 24-hours front desk directly."
       );
     }
   };
@@ -122,17 +140,18 @@ export function BookingForm({
 
   if (prepared) {
     return (
-      <div className="space-y-6">
+      <div className="space-y-6" role="status" aria-live="polite">
         <div className="border-t border-b border-ink/14 py-5 space-y-4">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-bronze">
-            {prepared.mode === "api"
-              ? "Enquiry Submitted"
-              : "Enquiry Summary Ready — Direct Desk Confirmation"}
+            Enquiry Submitted — Direct Desk Follow-Up
           </p>
-          <p className="text-sm text-ink/85 leading-relaxed body-pretty">
-            {prepared.mode === "api"
-              ? "Your stay enquiry has been forwarded to Five Arrowz Hotel. Our reception desk will confirm current room availability and applicable tariff details."
-              : "Room inventory is confirmed directly by our 24-hours front desk — no rooms are automatically reserved until confirmed by the hotel. Send this enquiry directly via WhatsApp or Email below."}
+          <p className="text-sm text-ink/90 leading-relaxed body-pretty font-medium">
+            {prepared.serverMessage}
+          </p>
+          <p className="text-xs text-muted leading-relaxed">
+            Please note that this is a stay enquiry only — no room is reserved
+            and no payment is collected online until confirmed directly by our
+            reservations team.
           </p>
 
           <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 pt-2 text-sm">
@@ -144,8 +163,9 @@ export function BookingForm({
             </div>
             <div>
               <dt className="text-xs font-medium text-muted">Contact</dt>
-              <dd className="text-ink mt-0.5">
-                {prepared.referenceSummary.phone}
+              <dd className="text-ink mt-0.5 break-all">
+                {prepared.referenceSummary.phone} &middot;{" "}
+                {prepared.referenceSummary.email}
               </dd>
             </div>
             <div>
@@ -181,10 +201,15 @@ export function BookingForm({
             href={prepared.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
+            data-analytics-placement="enquiry_success_modal"
+            data-analytics-room={prepared.referenceSummary.roomPreference.replace(
+              /\s*\(.*\)$/,
+              ""
+            )}
             className="inline-flex items-center justify-center gap-2.5 bg-walnut-btn text-cream px-6 py-3 rounded-[5px] text-sm font-medium transition-colors duration-250 hover:bg-walnut-btn-hover"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
-            Enquire via WhatsApp
+            Also Share on WhatsApp
           </a>
 
           <div className="grid grid-cols-2 sm:contents gap-2.5">
@@ -193,7 +218,7 @@ export function BookingForm({
               className="inline-flex items-center justify-center gap-2 border border-ink/25 px-4 sm:px-5 py-3 rounded-[5px] text-sm font-medium text-ink transition-colors duration-250 hover:bg-walnut-btn hover:text-cream hover:border-walnut-btn"
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
-              Email
+              Email Copy
             </a>
 
             <button
@@ -221,6 +246,7 @@ export function BookingForm({
             <span className="font-medium text-muted">Call Front Desk:</span>
             <a
               href={prepared.primaryPhoneHref}
+              data-analytics-placement="enquiry_success_modal"
               className="inline-flex items-center gap-1.5 text-ink hover:text-bronze transition-colors"
             >
               <Phone className="h-3.5 w-3.5 text-bronze" aria-hidden="true" />
@@ -228,6 +254,7 @@ export function BookingForm({
             </a>
             <a
               href={prepared.secondaryPhoneHref}
+              data-analytics-placement="enquiry_success_modal"
               className="inline-flex items-center gap-1.5 text-ink hover:text-bronze transition-colors"
             >
               <Phone className="h-3.5 w-3.5 text-bronze" aria-hidden="true" />
@@ -241,7 +268,7 @@ export function BookingForm({
             className="inline-flex items-center gap-1.5 text-walnut-btn hover:text-ink transition-colors self-start sm:self-auto cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-            Edit Enquiry
+            Send Another Enquiry
           </button>
         </div>
       </div>
@@ -259,6 +286,22 @@ export function BookingForm({
       noValidate
       className={cn("space-y-6", compact && "space-y-5")}
     >
+      {/* Hidden anti-spam honeypot field — never visible to real guests */}
+      <div
+        aria-hidden="true"
+        className="sr-only"
+        style={{ position: "absolute", left: "-9999px", opacity: 0, pointerEvents: "none" }}
+      >
+        <label htmlFor={`${idPrefix}-website`}>Website</label>
+        <input
+          id={`${idPrefix}-website`}
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          {...register("website")}
+        />
+      </div>
+
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div>
           <label htmlFor={`${idPrefix}-fullName`} className={labelBase}>
@@ -299,6 +342,26 @@ export function BookingForm({
             </p>
           )}
         </div>
+      </div>
+
+      <div>
+        <label htmlFor={`${idPrefix}-email`} className={labelBase}>
+          Email Address *
+        </label>
+        <input
+          id={`${idPrefix}-email`}
+          type="email"
+          autoComplete="email"
+          placeholder="you@example.com"
+          aria-invalid={Boolean(errors.email)}
+          className={cn(inputBase, errors.email && "border-[#8C3B2B]")}
+          {...register("email")}
+        />
+        {errors.email && (
+          <p className={errorClass} role="alert">
+            {errors.email.message}
+          </p>
+        )}
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -431,9 +494,40 @@ export function BookingForm({
       </div>
 
       {submitError && (
-        <p className={errorClass} role="alert">
-          {submitError}
-        </p>
+        <div
+          role="alert"
+          className="rounded-[5px] border border-[#8C3B2B]/30 bg-[#8C3B2B]/6 px-4 py-3 space-y-2"
+        >
+          <p className="text-xs font-medium text-[#8C3B2B] leading-relaxed">
+            {submitError}
+          </p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs">
+            <a
+              href={buildQuickWhatsAppUrl({
+                checkIn: watch("checkIn"),
+                checkOut: watch("checkOut"),
+                adults: Number(watch("adults")) || 2,
+                children: Number(watch("children")) || 0,
+                roomPreference: watch("roomPreference"),
+              })}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-analytics-placement="enquiry_error_fallback"
+              className="inline-flex items-center gap-1.5 font-semibold text-walnut-btn hover:underline"
+            >
+              <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+              WhatsApp Reservations Desk
+            </a>
+            <a
+              href={HOTEL_INFO.phones[0].href}
+              data-analytics-placement="enquiry_error_fallback"
+              className="inline-flex items-center gap-1.5 font-semibold text-ink hover:text-walnut-btn"
+            >
+              <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+              Call {HOTEL_INFO.phones[0].display}
+            </a>
+          </div>
+        </div>
       )}
 
       <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4">
@@ -443,7 +537,7 @@ export function BookingForm({
           className="group w-full sm:w-auto inline-flex items-center justify-center gap-3 sm:min-w-[220px] h-[50px] px-7 rounded-[5px] bg-walnut-btn text-cream font-sans text-sm font-medium transition-colors duration-250 hover:bg-walnut-btn-hover active:scale-[0.985] disabled:opacity-60 cursor-pointer"
         >
           <span>
-            {isSubmitting ? "Preparing Enquiry..." : "Review Stay Enquiry"}
+            {isSubmitting ? "Submitting Enquiry..." : "Submit Stay Enquiry"}
           </span>
           <ArrowRight
             className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"

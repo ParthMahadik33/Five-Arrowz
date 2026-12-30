@@ -86,6 +86,7 @@ export function LocationSection() {
                       {idx > 0 && <span className="mr-2 text-ink-muted">/</span>}
                       <a
                         href={phone.href}
+                        data-analytics-placement="location_section"
                         className="py-0.5 hover:text-walnut-btn transition-colors"
                       >
                         {phone.display}

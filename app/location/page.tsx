@@ -15,16 +15,30 @@ import { HOTEL_INFO, NEARBY_CONNECTIVITY } from "@/lib/hotel-data";
 import { buildBreadcrumbJsonLd } from "@/lib/seo-schema";
 
 export const metadata: Metadata = {
-  title:
-    "Location, Airport & Metro Guide | Five Arrowz Hotel Mumbai",
+  title: "Location, Airport & Metro Guide | Five Arrowz Hotel, Sakinaka Mumbai",
   description:
-    "Directions, full address, and connectivity guide for Five Arrowz Hotel on Andheri-Kurla Road, Close to International Airport, Mumbai — near BKC, Juhu Beach, Marol Metro, Aqua Line (Airport Metro) & Sakinaka Metro Line.",
+    "Directions, full address, and connectivity guide for Five Arrowz Hotel on Andheri-Kurla Road, Sakinaka, Close to International Airport, Mumbai — near BKC, Juhu Beach, Marol Metro, Aqua Line (Airport Metro) & Sakinaka Metro Line.",
   alternates: { canonical: "/location" },
   openGraph: {
     title: "Location & Metro Connectivity — Five Arrowz Hotel, Mumbai",
     description:
       "Located on Andheri-Kurla Road, Close to International Airport, Mumbai-72, with convenient access to BKC, Juhu Beach, and Mumbai Metro lines.",
     url: "/location",
+    images: [
+      {
+        url: "/assets/images/location-airport.webp",
+        width: 1280,
+        height: 853,
+        alt: "Mumbai International Airport near Five Arrowz Hotel, Andheri-Kurla Road",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Location & Metro Connectivity — Five Arrowz Hotel, Mumbai",
+    description:
+      "Full address and directions for Five Arrowz Hotel on Andheri-Kurla Road, Sakinaka, close to Mumbai International Airport.",
+    images: ["/assets/images/location-airport.webp"],
   },
 };
 
@@ -182,7 +196,13 @@ export default function LocationGuidePage() {
         </section>
 
         {/* Dedicated Corridor Landing Guides */}
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <section
+          aria-labelledby="corridor-guides-heading"
+          className="grid grid-cols-1 md:grid-cols-2 gap-5"
+        >
+          <h2 id="corridor-guides-heading" className="sr-only">
+            Nearby Area Stay Guides
+          </h2>
           <Link
             href="/hotel-near-mumbai-airport"
             className="group rounded-[6px] border border-ink/14 bg-paper p-6 hover:border-walnut-btn transition-colors space-y-2"

@@ -1,7 +1,8 @@
 import {
   AMENITY_GROUPS,
+  GALLERY_ITEMS,
+  HOTEL_GEO,
   HOTEL_INFO,
-  NEARBY_CONNECTIVITY,
   ROOM_CATEGORIES,
   SITE_URL,
 } from "@/lib/hotel-data";
@@ -12,7 +13,8 @@ export const WEBSITE_ENTITY_ID = `${SITE_URL}/#website`;
 
 /**
  * Core interconnected Schema.org JSON-LD @graph for Five Arrowz Hotel.
- * Uses only verified facts — zero fabricated star ratings, reviews, or awards.
+ * Uses only verified facts and actual hotel photographs — zero fabricated star
+ * ratings, reviews, awards, distances, or unverified amenities.
  */
 export function buildSiteKnowledgeGraphJsonLd() {
   const verifiedAmenities = AMENITY_GROUPS.flatMap((group) =>
@@ -23,6 +25,10 @@ export function buildSiteKnowledgeGraphJsonLd() {
     }))
   );
 
+  const actualHotelImages = GALLERY_ITEMS.filter(
+    (item) => !item.isConceptual
+  ).map((item) => `${SITE_URL}${item.src}`);
+
   const verifiedOffers = ROOM_CATEGORIES.map((room) => ({
     "@type": "Offer",
     name: room.name,
@@ -32,49 +38,79 @@ export function buildSiteKnowledgeGraphJsonLd() {
     description: `${room.name} at ${HOTEL_INFO.name} (${HOTEL_INFO.taxNote}; extra person ${HOTEL_INFO.extraPersonTariff})`,
   }));
 
+  const hotelNode: Record<string, unknown> = {
+    "@type": "Hotel",
+    "@id": HOTEL_ENTITY_ID,
+    name: HOTEL_INFO.name,
+    description:
+      "Five Arrowz Hotel on Andheri-Kurla Road, Sakinaka, Mumbai offers comfortable air-conditioned rooms close to Mumbai International Airport, BKC, Juhu Beach, and Marol Metro, Aqua Line (Airport Metro), and Sakinaka Metro Line connectivity.",
+    url: SITE_URL,
+    image:
+      actualHotelImages.length > 0
+        ? actualHotelImages
+        : [`${SITE_URL}/assets/posters/room-poster.jpg`],
+    logo: `${SITE_URL}/assets/images/logo.png`,
+    telephone: HOTEL_INFO.phones[0].display,
+    email: HOTEL_INFO.email,
+    priceRange: "₹3,999 - ₹7,499",
+    checkinTime: "12:00",
+    checkoutTime: "11:00",
+    currenciesAccepted: "INR",
+    paymentAccepted: "Major Credit Cards",
+    hasMap: HOTEL_INFO.mapsDirectionsUrl,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: HOTEL_INFO.streetAddress,
+      addressLocality: HOTEL_INFO.city,
+      addressRegion: HOTEL_INFO.region,
+      postalCode: HOTEL_INFO.postalCode,
+      addressCountry: HOTEL_INFO.country,
+    },
+    contactPoint: HOTEL_INFO.phones.map((phone) => ({
+      "@type": "ContactPoint",
+      telephone: phone.display,
+      email: HOTEL_INFO.email,
+      contactType: "reservations",
+      availableLanguage: ["en", "hi"],
+      hoursAvailable: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ],
+        opens: "00:00",
+        closes: "23:59",
+      },
+    })),
+    areaServed: [
+      { "@type": "City", name: "Mumbai" },
+      { "@type": "Place", name: "Sakinaka, Mumbai" },
+      { "@type": "Place", name: "Mumbai International Airport" },
+      { "@type": "Place", name: "BKC (Bandra Kurla Complex)" },
+      { "@type": "Place", name: "Juhu Beach" },
+      { "@type": "Place", name: "Andheri-Kurla Road" },
+    ],
+    amenityFeature: verifiedAmenities,
+    makesOffer: verifiedOffers,
+  };
+
+  if (HOTEL_GEO) {
+    hotelNode.geo = {
+      "@type": "GeoCoordinates",
+      latitude: HOTEL_GEO.latitude,
+      longitude: HOTEL_GEO.longitude,
+    };
+  }
+
   return {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": ["Hotel", "LocalBusiness"],
-        "@id": HOTEL_ENTITY_ID,
-        name: HOTEL_INFO.name,
-        description:
-          "Five Arrowz Hotel on Andheri-Kurla Road, Mumbai offers comfortable air-conditioned rooms close to Mumbai International Airport, BKC, Juhu Beach, and Marol, Airport & Sakinaka Metro connectivity.",
-        url: SITE_URL,
-        image: `${SITE_URL}/assets/posters/room-poster.jpg`,
-        logo: `${SITE_URL}/assets/images/logo.png`,
-        telephone: HOTEL_INFO.phones.map((p) => p.display),
-        email: HOTEL_INFO.email,
-        checkinTime: "12:00",
-        checkoutTime: "11:00",
-        currenciesAccepted: "INR",
-        paymentAccepted: "Major Credit Cards",
-        hasMap: HOTEL_INFO.mapsDirectionsUrl,
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: HOTEL_INFO.streetAddress,
-          addressLocality: HOTEL_INFO.city,
-          addressRegion: HOTEL_INFO.region,
-          addressCountry: HOTEL_INFO.country,
-        },
-        areaServed: [
-          { "@type": "City", name: "Mumbai" },
-          { "@type": "Place", name: "Mumbai International Airport" },
-          { "@type": "Place", name: "BKC (Bandra Kurla Complex)" },
-          { "@type": "Place", name: "Juhu Beach" },
-          { "@type": "Place", name: "Andheri-Kurla Road" },
-        ],
-        amenityFeature: [
-          ...verifiedAmenities,
-          ...NEARBY_CONNECTIVITY.metro.map((station) => ({
-            "@type": "LocationFeatureSpecification",
-            name: `Convenient access to ${station}`,
-            value: true,
-          })),
-        ],
-        makesOffer: verifiedOffers,
-      },
+      hotelNode,
       {
         "@type": "WebSite",
         "@id": WEBSITE_ENTITY_ID,

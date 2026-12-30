@@ -1,9 +1,13 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ChevronRight, Phone } from "lucide-react";
+import { ArrowRight, ChevronRight } from "lucide-react";
 import { Footer } from "@/components/Footer";
+import { WhatsAppNavIcon } from "@/components/WhatsAppNavIcon";
 import { HOTEL_INFO } from "@/lib/hotel-data";
-import { buildQuickWhatsAppUrl } from "@/lib/booking";
+import {
+  buildQuickWhatsAppUrl,
+  buildWhatsAppHrefForPhone,
+} from "@/lib/booking";
 
 interface BreadcrumbItem {
   label: string;
@@ -74,10 +78,15 @@ export function SubpageLayout({
 
           <div className="flex items-center gap-3 sm:gap-4">
             <a
-              href={HOTEL_INFO.phones[1].href}
-              className="hidden sm:inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-ink hover:text-walnut-btn transition-colors whitespace-nowrap"
+              href={buildWhatsAppHrefForPhone(HOTEL_INFO.phones[1].raw)}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-analytics-placement="subpage_header"
+              aria-label="Chat with Five Arrowz Hotel on WhatsApp"
+              title="Chat with Five Arrowz Hotel on WhatsApp"
+              className="group hidden sm:inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-ink hover:text-walnut-btn transition-colors whitespace-nowrap cursor-pointer"
             >
-              <Phone className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+              <WhatsAppNavIcon className="h-[20px] w-[20px] shrink-0 transition-transform duration-250 group-hover:scale-105" />
               <span>{HOTEL_INFO.phones[1].display}</span>
             </a>
 

@@ -47,6 +47,7 @@ export function MobileStickyBooking({
       <div className="flex items-center gap-3">
         <a
           href={HOTEL_INFO.phones[0].href}
+          data-analytics-placement="mobile_sticky_bar"
           aria-label={`Call ${HOTEL_INFO.name} at ${HOTEL_INFO.phones[0].display}`}
           className="inline-flex h-12 w-12 shrink-0 items-center justify-center border border-ink/25 rounded-[5px] text-ink transition-colors hover:border-walnut-btn"
         >

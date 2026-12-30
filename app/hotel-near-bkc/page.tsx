@@ -22,13 +22,28 @@ import { buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo-schema";
 export const metadata: Metadata = {
   title: "Hotel Near BKC & Juhu Beach, Mumbai | Five Arrowz Hotel",
   description:
-    "Stay at Five Arrowz Hotel on Andheri-Kurla Road, Close to International Airport, Mumbai — convenient access to BKC, Juhu Beach, and Marol, Airport & Sakinaka Metro lines. Air-conditioned rooms from ₹3,999/-.",
+    "Stay at Five Arrowz Hotel on Andheri-Kurla Road, Sakinaka, Close to International Airport, Mumbai — convenient access to BKC, Juhu Beach, and Marol Metro, Aqua Line (Airport Metro) & Sakinaka Metro Line. Air-conditioned rooms from ₹3,999/-.",
   alternates: { canonical: "/hotel-near-bkc" },
   openGraph: {
     title: "Hotel Near BKC & Juhu Beach — Five Arrowz Hotel, Mumbai",
     description:
       "Well-connected stay on Andheri-Kurla Road for BKC corporate visits, Juhu Beach access, and Mumbai International Airport flights.",
     url: "/hotel-near-bkc",
+    images: [
+      {
+        url: "/assets/images/gallery/img_3187.webp",
+        width: 1600,
+        height: 1200,
+        alt: "Air-conditioned guest room at Five Arrowz Hotel near BKC and Juhu Beach, Mumbai",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Hotel Near BKC & Juhu Beach — Five Arrowz Hotel, Mumbai",
+    description:
+      "Well-connected air-conditioned rooms on Andheri-Kurla Road for BKC, Juhu Beach, and Mumbai International Airport stays.",
+    images: ["/assets/images/gallery/img_3187.webp"],
   },
 };
 

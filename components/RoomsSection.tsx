@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ROOM_CATEGORIES } from "@/lib/hotel-data";
 import { RoomSelector } from "@/components/RoomSelector";
+import { parseTariffInr, trackViewRoom } from "@/lib/analytics";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -20,6 +21,45 @@ export function RoomsSection({
   onEnquireRoom,
 }: RoomsSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
+  const inViewRef = useRef(false);
+  const viewedRoomIdsRef = useRef<Set<string>>(new Set());
+
+  // Track `view_room` once per room category when the Rooms section is in view
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const emitCurrentRoomView = (source: "homepage_rooms" | "room_selector") => {
+      const room = ROOM_CATEGORIES[selectedIndex];
+      if (!room || viewedRoomIdsRef.current.has(room.id)) return;
+      viewedRoomIdsRef.current.add(room.id);
+      trackViewRoom({
+        roomId: room.id,
+        roomName: room.name,
+        tariffInr: parseTariffInr(room.tariff),
+        source,
+      });
+    };
+
+    if (inViewRef.current) {
+      emitCurrentRoomView("room_selector");
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          inViewRef.current = true;
+          emitCurrentRoomView("homepage_rooms");
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [selectedIndex]);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

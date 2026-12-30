@@ -1,6 +1,70 @@
-export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-  "https://www.hotelfivearrowz.com";
+export const CANONICAL_PRODUCTION_URL = "https://www.hotelfivearrowz.com";
+
+function resolveSiteUrl(): string {
+  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "");
+  if (!raw) return CANONICAL_PRODUCTION_URL;
+
+  try {
+    const parsed = new URL(raw);
+    const host = parsed.hostname.toLowerCase();
+
+    // Enforce canonical www host to match the production root-to-www redirect
+    if (host === "hotelfivearrowz.com" || host === "www.hotelfivearrowz.com") {
+      return CANONICAL_PRODUCTION_URL;
+    }
+
+    // Prevent accidental localhost or staging/preview hostnames from leaking into production builds
+    const isNonProductionHost =
+      host === "localhost" ||
+      host === "127.0.0.1" ||
+      host.endsWith(".local") ||
+      host.endsWith(".netlify.app") ||
+      host.endsWith(".vercel.app") ||
+      host.includes("staging") ||
+      host.includes("preview");
+    if (process.env.NODE_ENV === "production" && isNonProductionHost) {
+      return CANONICAL_PRODUCTION_URL;
+    }
+
+    return `${parsed.protocol}//${parsed.host}`;
+  } catch {
+    return CANONICAL_PRODUCTION_URL;
+  }
+}
+
+export const SITE_URL = resolveSiteUrl();
+
+function parseVerifiedCoordinate(
+  raw: string | undefined,
+  min: number,
+  max: number
+): number | null {
+  if (!raw) return null;
+  const parsed = Number.parseFloat(raw.trim());
+  if (!Number.isFinite(parsed) || parsed < min || parsed > max) return null;
+  return parsed;
+}
+
+/**
+ * Optional verified building-level coordinates configured via environment variables
+ * once confirmed against the hotel's Google Business Profile pin.
+ * Intentionally null unless explicitly verified so unverified coordinates are never emitted.
+ */
+export const HOTEL_GEO: { latitude: number; longitude: number } | null = (() => {
+  const latitude = parseVerifiedCoordinate(
+    process.env.NEXT_PUBLIC_HOTEL_GEO_LAT,
+    18.8,
+    19.4
+  );
+  const longitude = parseVerifiedCoordinate(
+    process.env.NEXT_PUBLIC_HOTEL_GEO_LNG,
+    72.7,
+    73.1
+  );
+  return latitude !== null && longitude !== null
+    ? { latitude, longitude }
+    : null;
+})();
 
 export const HOTEL_INFO = {
   name: "Five Arrowz Hotel",
@@ -14,7 +78,8 @@ export const HOTEL_INFO = {
   address:
     "Ahuja Center, Opp. Dattani Plaza, Safed Pool, Near MTNL, Andheri-Kurla Road, Close to International Airport, Mumbai-72",
   streetAddress:
-    "Ahuja Center, Opp. Dattani Plaza, Safed Pool, Near MTNL, Andheri-Kurla Road, Close to International Airport",
+    "Ahuja Center, Opp. Dattani Plaza, Safed Pool, Near MTNL, Andheri-Kurla Road, Sakinaka",
+  postalCode: "400072",
   city: "Mumbai",
   region: "Maharashtra",
   country: "IN",
@@ -246,42 +311,34 @@ export interface GalleryItem {
 
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
-    id: "gallery-spacious-room",
-    src: "/assets/images/gallery/img_3181.webp",
-    alt: "Spacious air-conditioned guest room at Five Arrowz Hotel with warm cove ceiling lighting, crisp white bedding, dark chocolate runners, and work desk",
-    caption: "Spacious Guest Room",
+    id: "gallery-signature-room",
+    src: "/assets/images/gallery/pic-1.webp",
+    alt: "Signature air-conditioned double room at Five Arrowz Hotel featuring warm wooden panelling, charcoal headboard, halo bedside sconces, work desk, and crisp white bedding",
+    caption: "Signature Guest Room",
     detail: "Five Arrowz Hotel, Mumbai",
     isConceptual: false,
   },
   {
-    id: "gallery-twin-room",
-    src: "/assets/images/gallery/img_3187.webp",
-    alt: "Twin-bed air-conditioned room at Five Arrowz Hotel featuring upholstered headboards, warm cove illumination, tea and coffee setup, and attached bath",
-    caption: "Twin Bed Guest Room",
+    id: "gallery-tea-coffee-station",
+    src: "/assets/images/gallery/pic-2.webp",
+    alt: "In-room tea and coffee station with electric kettle, cups, bottled water, and climate control remotes at Five Arrowz Hotel",
+    caption: "In-Room Tea & Coffee",
     detail: "Five Arrowz Hotel, Mumbai",
     isConceptual: false,
   },
   {
-    id: "gallery-signature-double",
-    src: "/assets/images/gallery/img_3178.webp",
-    alt: "Signature double room at Five Arrowz Hotel with warm oak wood panelling, charcoal headboard, halo bedside sconces, and wall-mounted TV",
-    caption: "Signature Double Room",
+    id: "gallery-lobby-lounge",
+    src: "/assets/images/gallery/pic-3.webp",
+    alt: "Spacious air-conditioned lobby and guest lounge at Five Arrowz Hotel with marble flooring, warm wood panelling, and textured stone feature wall",
+    caption: "Lobby & Guest Lounge",
     detail: "Five Arrowz Hotel, Mumbai",
     isConceptual: false,
   },
   {
-    id: "gallery-double-wood",
-    src: "/assets/images/gallery/img_3198.webp",
-    alt: "Double guest room at Five Arrowz Hotel showcasing warm wooden wall panelling, LED halo bedside lamps, kettle tray, and crisp hotel linens",
-    caption: "Warm Wood & Halo Lighting",
-    detail: "Five Arrowz Hotel, Mumbai",
-    isConceptual: false,
-  },
-  {
-    id: "gallery-family-room",
-    src: "/assets/images/gallery/img_3185.webp",
-    alt: "Air-conditioned family guest room at Five Arrowz Hotel with double and single bedding, wardrobe storage, window blinds, and television",
-    caption: "Air-Conditioned Family Room",
+    id: "gallery-reception-desk",
+    src: "/assets/images/gallery/pic-4.webp",
+    alt: "24-hours reception desk at Five Arrowz Hotel with marble front counter, world-time wall clocks, warm wooden panelling, and ground-level parking access",
+    caption: "24-Hours Reception Desk",
     detail: "Five Arrowz Hotel, Mumbai",
     isConceptual: false,
   },

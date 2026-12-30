@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/hotel-data";
 
 export default function robots(): MetadataRoute.Robots {
-  const blocked = ["/admin", "/api"];
+  const blocked = ["/admin", "/admin/", "/api", "/api/"];
 
   return {
     rules: [

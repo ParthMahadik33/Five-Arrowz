@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { ArrowRight, Menu, Phone, X } from "lucide-react";
+import { WhatsAppNavIcon } from "@/components/WhatsAppNavIcon";
+import { buildWhatsAppHrefForPhone } from "@/lib/booking";
 import { HOTEL_INFO, NAV_LINKS } from "@/lib/hotel-data";
 import { cn } from "@/lib/utils";
 
@@ -143,28 +145,32 @@ export function Navbar({
             })}
           </nav>
 
-          {/* Right: Crisp Phone Contact + Deep Espresso "Book Your Stay" CTA */}
+          {/* Right: WhatsApp Contact + Deep Espresso "Book Your Stay" CTA */}
           <div className="flex items-center justify-self-end gap-2 sm:gap-4 xl:gap-6">
             <a
-              href={HOTEL_INFO.phones[1].href}
-              className="group hidden md:inline-flex items-center gap-2 text-[14px] font-semibold text-ink transition-colors duration-300 hover:text-walnut-btn whitespace-nowrap"
-              aria-label={`Call Five Arrowz Hotel at ${HOTEL_INFO.phones[1].display}`}
+              href={buildWhatsAppHrefForPhone(HOTEL_INFO.phones[1].raw)}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-analytics-placement="header"
+              aria-label="Chat with Five Arrowz Hotel on WhatsApp"
+              title="Chat with Five Arrowz Hotel on WhatsApp"
+              className="group hidden md:inline-flex items-center gap-2 text-[14px] font-semibold text-ink transition-colors duration-300 hover:text-walnut-btn whitespace-nowrap cursor-pointer"
             >
-              <Phone
-                className="h-4 w-4 text-ink"
-                strokeWidth={2}
-                aria-hidden="true"
-              />
+              <WhatsAppNavIcon className="h-[21px] w-[21px] shrink-0 transition-transform duration-250 group-hover:scale-105" />
               <span>{HOTEL_INFO.phones[1].display}</span>
             </a>
 
-            {/* Compact one-tap call icon for mobile phones */}
+            {/* Compact one-tap transparent WhatsApp icon for mobile navbar */}
             <a
-              href={HOTEL_INFO.phones[1].href}
-              aria-label={`Call Five Arrowz Hotel at ${HOTEL_INFO.phones[1].display}`}
-              className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-[5px] border border-ink/20 bg-paper/75 text-ink transition-colors duration-200 hover:border-walnut-btn hover:text-walnut-btn"
+              href={buildWhatsAppHrefForPhone(HOTEL_INFO.phones[1].raw)}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-analytics-placement="header_mobile"
+              aria-label="Chat with Five Arrowz Hotel on WhatsApp"
+              title="Chat with Five Arrowz Hotel on WhatsApp"
+              className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer"
             >
-              <Phone className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
+              <WhatsAppNavIcon className="h-[24px] w-[24px]" />
             </a>
 
             <button
@@ -244,6 +250,7 @@ export function Navbar({
                 <a
                   key={phone.raw}
                   href={phone.href}
+                  data-analytics-placement="mobile_drawer"
                   className="inline-flex items-center gap-2.5 py-0.5 font-medium text-ink hover:text-walnut-btn transition-colors"
                 >
                   <Phone

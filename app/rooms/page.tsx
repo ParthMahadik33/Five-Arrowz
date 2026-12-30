@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, MessageCircle, Phone } from "lucide-react";
 import { SubpageLayout } from "@/components/SubpageLayout";
+import { RoomsPageTracker } from "@/components/RoomsPageTracker";
 import {
   AMENITY_GROUPS,
   HOTEL_INFO,
@@ -18,13 +19,28 @@ export const metadata: Metadata = {
   title:
     "Rooms & Tariffs | Five Arrowz Hotel Mumbai (Close to International Airport)",
   description:
-    "Compare all five air-conditioned room categories and verified tariffs at Five Arrowz Hotel on Andheri-Kurla Road, Mumbai — Arrowz Classic (₹3,999/-) to Arrowz Royal Suite (₹7,499/-). Extra person ₹999/-, taxes as applicable.",
+    "Compare all five air-conditioned room categories and verified tariffs at Five Arrowz Hotel in Sakinaka on Andheri-Kurla Road, Mumbai — Arrowz Classic (₹3,999/-) to Arrowz Royal Suite (₹7,499/-). Extra person ₹999/-, taxes as applicable.",
   alternates: { canonical: "/rooms" },
   openGraph: {
     title: "Rooms & Tariffs — Five Arrowz Hotel, Mumbai",
     description:
       "Five air-conditioned room categories close to Mumbai International Airport, BKC, Juhu Beach, and Mumbai Metro lines.",
     url: "/rooms",
+    images: [
+      {
+        url: "/assets/images/gallery/img_3181.webp",
+        width: 1600,
+        height: 1200,
+        alt: "Spacious air-conditioned guest room at Five Arrowz Hotel, Mumbai",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Rooms & Tariffs — Five Arrowz Hotel, Mumbai",
+    description:
+      "Five air-conditioned room categories from ₹3,999/- to ₹7,499/- close to Mumbai International Airport.",
+    images: ["/assets/images/gallery/img_3181.webp"],
   },
 };
 
@@ -48,6 +64,7 @@ export default function RoomsGuidePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(roomsListJsonLd) }}
       />
+      <RoomsPageTracker />
 
       <div className="space-y-12 sm:space-y-16">
         {/* Answer-First Header (SEO + GEO + AEO) */}
@@ -128,6 +145,8 @@ export default function RoomsGuidePage() {
                         })}
                         target="_blank"
                         rel="noopener noreferrer"
+                        data-analytics-placement="rooms_tariff_table"
+                        data-analytics-room={room.name}
                         className="inline-flex items-center gap-1.5 text-xs font-semibold text-walnut-btn hover:underline"
                       >
                         <span>Enquire</span>
@@ -217,6 +236,8 @@ export default function RoomsGuidePage() {
                       })}
                       target="_blank"
                       rel="noopener noreferrer"
+                      data-analytics-placement="rooms_detail_card"
+                      data-analytics-room={room.name}
                       className="inline-flex items-center gap-2 rounded-[5px] bg-walnut-btn px-4 py-2.5 text-xs font-semibold text-cream hover:bg-walnut-btn-hover transition-colors"
                     >
                       <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />

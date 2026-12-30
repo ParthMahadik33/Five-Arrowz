@@ -12,7 +12,12 @@ import { LocationSection } from "@/components/LocationSection";
 import { Footer } from "@/components/Footer";
 import { BookingModal } from "@/components/BookingModal";
 import { MobileStickyBooking } from "@/components/MobileStickyBooking";
-import { getDefaultBookingDates, resolveRoomOption } from "@/lib/booking";
+import {
+  calculateNights,
+  getDefaultBookingDates,
+  resolveRoomOption,
+} from "@/lib/booking";
+import { trackEnquiryStart } from "@/lib/analytics";
 import { ROOM_CATEGORIES } from "@/lib/hotel-data";
 import type { BookingDraft } from "@/lib/validations";
 
@@ -40,19 +45,44 @@ export function HomeClient() {
     setPreloadHeroVideo(true);
   }, []);
 
-  const openBookingModal = useCallback((draft?: Partial<BookingDraft>) => {
-    setBookingDraft(draft);
-    setModalOpen(true);
-  }, []);
+  const openBookingModal = useCallback(
+    (
+      source: "navbar" | "hero_booking_bar" | "mobile_sticky_bar",
+      draft?: Partial<BookingDraft>
+    ) => {
+      const nights =
+        draft?.checkIn && draft?.checkOut
+          ? calculateNights(draft.checkIn, draft.checkOut)
+          : undefined;
+      trackEnquiryStart({
+        source,
+        roomCategory: draft?.roomPreference?.replace(/\s*\(.*\)$/, ""),
+        nights: nights && nights > 0 ? nights : undefined,
+        adults: draft?.adults,
+        children: draft?.children,
+      });
+      setBookingDraft(draft);
+      setModalOpen(true);
+    },
+    []
+  );
 
   const openRoomEnquiry = useCallback((roomName: string) => {
     const defaults = getDefaultBookingDates();
+    const resolvedRoom = resolveRoomOption(roomName);
+    trackEnquiryStart({
+      source: "room_selector",
+      roomCategory: roomName,
+      nights: 1,
+      adults: 2,
+      children: 0,
+    });
     setBookingDraft({
       checkIn: defaults.checkIn,
       checkOut: defaults.checkOut,
       adults: 2,
       children: 0,
-      roomPreference: resolveRoomOption(roomName),
+      roomPreference: resolvedRoom,
     });
     setModalOpen(true);
   }, []);
@@ -73,14 +103,16 @@ export function HomeClient() {
       </a>
 
       <Navbar
-        onOpenBooking={() => openBookingModal()}
+        onOpenBooking={() => openBookingModal("navbar")}
         onMobileMenuChange={setMobileMenuOpen}
         revealed={introRevealed}
       />
 
       <main id="main-content">
         <Hero
-          onCheckAvailability={(draft) => openBookingModal(draft)}
+          onCheckAvailability={(draft) =>
+            openBookingModal("hero_booking_bar", draft)
+          }
           revealed={introRevealed}
           preloadVideo={preloadHeroVideo}
         />
@@ -98,7 +130,7 @@ export function HomeClient() {
       <Footer />
 
       <MobileStickyBooking
-        onOpenBooking={() => openBookingModal()}
+        onOpenBooking={() => openBookingModal("mobile_sticky_bar")}
         hidden={!introRevealed || modalOpen || mobileMenuOpen}
       />
 

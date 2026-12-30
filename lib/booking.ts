@@ -8,8 +8,17 @@ import {
 
 const WHATSAPP_NUMBER = "918779222831";
 
+export function buildWhatsAppHrefForPhone(
+  rawPhone: string,
+  message = `Hello ${HOTEL_INFO.name}, I would like to enquire about room availability and tariffs.`
+): string {
+  const digits = rawPhone.replace(/\D/g, "") || WHATSAPP_NUMBER;
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+}
+
 export interface PreparedEnquiryResult {
-  mode: "direct-contact" | "api";
+  mode: "server-email";
+  serverMessage: string;
   summaryText: string;
   whatsappUrl: string;
   mailtoUrl: string;
@@ -21,6 +30,7 @@ export interface PreparedEnquiryResult {
   nights: number;
   referenceSummary: {
     fullName: string;
+    email: string;
     phone: string;
     checkIn: string;
     checkOut: string;
@@ -139,6 +149,7 @@ export function formatEnquiryMessage(data: BookingEnquiryInput): string {
     `Stay Availability & Tariff Enquiry — ${HOTEL_INFO.name}`,
     "",
     `Guest Name: ${data.fullName}`,
+    `Email Address: ${data.email}`,
     `Phone Number: ${data.phone}`,
     `Check-in: ${formatDisplayDate(data.checkIn)} (Standard check-in: ${HOTEL_INFO.checkIn})`,
     `Check-out: ${formatDisplayDate(data.checkOut)} (Standard check-out: ${HOTEL_INFO.checkOut})${
@@ -161,10 +172,11 @@ export function formatEnquiryMessage(data: BookingEnquiryInput): string {
 }
 
 /**
- * Configurable booking enquiry submission handler.
- * If NEXT_PUBLIC_BOOKING_ENDPOINT is configured in the future, it posts to that endpoint.
- * Otherwise, it prepares an honest direct-desk enquiry via WhatsApp (+91 87792 22831),
- * Email (hotelfivearrowz@gmail.com), Copy, or Telephone — without fabricating live availability.
+ * Submits a stay enquiry to the server-side `/api/enquiries` endpoint, which
+ * validates inputs, checks spam/rate limits, and dispatches the enquiry email
+ * to reservations@hotelfivearrowz.com.
+ *
+ * Throws an error if the server or email provider does not accept the message.
  */
 export async function submitBookingEnquiry(
   data: BookingEnquiryInput
@@ -175,13 +187,34 @@ export async function submitBookingEnquiry(
     summaryText
   )}`;
   const subject = `Room Enquiry: ${data.roomPreference} (${data.checkIn} to ${data.checkOut}) — ${data.fullName}`;
-  const mailtoUrl = `mailto:${HOTEL_INFO.email}?subject=${encodeURIComponent(
+  const mailtoUrl = `mailto:reservations@hotelfivearrowz.com?subject=${encodeURIComponent(
     subject
   )}&body=${encodeURIComponent(summaryText)}`;
 
-  const endpoint = process.env.NEXT_PUBLIC_BOOKING_ENDPOINT;
+  const response = await fetch("/api/enquiries", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
 
-  const baseResult: Omit<PreparedEnquiryResult, "mode"> = {
+  const payload = (await response.json().catch(() => ({}))) as {
+    ok?: boolean;
+    message?: string;
+    error?: string;
+  };
+
+  if (!response.ok || !payload.ok) {
+    throw new Error(
+      payload.error ||
+        "We could not submit your enquiry right now. Please try again or contact our reservations desk directly by phone or WhatsApp."
+    );
+  }
+
+  return {
+    mode: "server-email",
+    serverMessage:
+      payload.message ||
+      "Your enquiry has been submitted successfully. Our reservations team will contact you shortly to assist with your booking.",
     summaryText,
     whatsappUrl,
     mailtoUrl,
@@ -189,10 +222,11 @@ export async function submitBookingEnquiry(
     primaryPhoneDisplay: HOTEL_INFO.phones[0].display,
     secondaryPhoneHref: HOTEL_INFO.phones[1].href,
     secondaryPhoneDisplay: HOTEL_INFO.phones[1].display,
-    email: HOTEL_INFO.email,
+    email: "reservations@hotelfivearrowz.com",
     nights,
     referenceSummary: {
       fullName: data.fullName,
+      email: data.email,
       phone: data.phone,
       checkIn: data.checkIn,
       checkOut: data.checkOut,
@@ -202,22 +236,4 @@ export async function submitBookingEnquiry(
       message: data.message || undefined,
     },
   };
-
-  if (endpoint) {
-    const response = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
-    });
-
-    if (!response.ok) {
-      throw new Error(
-        "Unable to reach the reservation enquiry service. Please contact the hotel desk directly."
-      );
-    }
-
-    return { mode: "api", ...baseResult };
-  }
-
-  return { mode: "direct-contact", ...baseResult };
 }

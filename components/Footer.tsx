@@ -90,6 +90,7 @@ export function Footer() {
                     <a
                       key={phone.raw}
                       href={phone.href}
+                      data-analytics-placement="footer"
                       className="text-ivory-text/92 hover:text-ivory-text transition-colors w-fit"
                     >
                       {phone.display}
