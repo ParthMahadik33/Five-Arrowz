@@ -211,8 +211,8 @@ export function Footer() {
 
         {/* Bottom Copyright & Legal Links */}
         <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-taupe-light/85">
-          <p>
-            &copy; {currentYear} {HOTEL_INFO.name}. All rights reserved. Managed
+          <p className="text-[13px]">
+            &copy; {currentYear} Hotel Five Arrowz. All rights reserved. Managed
             by Touchwood Hospitalities.
           </p>
 

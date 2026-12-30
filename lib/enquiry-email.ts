@@ -119,7 +119,7 @@ export function buildEnquiryEmailContent(data: BookingEnquiryInput): {
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
             <tr>
               <td style="vertical-align:middle;">
-                <p style="margin:0 0 4px;font-size:10.5px;letter-spacing:0.18em;text-transform:uppercase;color:#c9ab81;font-weight:600;">Five Arrowz Hotel · Sakinaka, Mumbai</p>
+                <p style="margin:0 0 4px;font-size:10.5px;letter-spacing:0.18em;text-transform:uppercase;color:#c9ab81;font-weight:600;">Five Arrowz Hotel · Close to International Airport, Mumbai</p>
                 <h1 style="margin:0;font-size:21px;font-weight:600;color:#faf0e6;line-height:1.25;">New Website Stay Enquiry</h1>
               </td>
               <td style="text-align:right;vertical-align:middle;width:84px;">
