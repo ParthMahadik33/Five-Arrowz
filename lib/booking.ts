@@ -174,7 +174,7 @@ export function formatEnquiryMessage(data: BookingEnquiryInput): string {
 /**
  * Submits a stay enquiry to the server-side `/api/enquiries` endpoint, which
  * validates inputs, checks spam/rate limits, and dispatches the enquiry email
- * to reservations@hotelfivearrowz.com.
+ * to hotelfivearrowz@gmail.com.
  *
  * Throws an error if the server or email provider does not accept the message.
  */
@@ -187,7 +187,7 @@ export async function submitBookingEnquiry(
     summaryText
   )}`;
   const subject = `Room Enquiry: ${data.roomPreference} (${data.checkIn} to ${data.checkOut}) — ${data.fullName}`;
-  const mailtoUrl = `mailto:mahadikparth.studyjams25@gmail.com?subject=${encodeURIComponent(
+  const mailtoUrl = `mailto:${HOTEL_INFO.email}?subject=${encodeURIComponent(
     subject
   )}&body=${encodeURIComponent(summaryText)}`;
 
@@ -222,7 +222,7 @@ export async function submitBookingEnquiry(
     primaryPhoneDisplay: HOTEL_INFO.phones[0].display,
     secondaryPhoneHref: HOTEL_INFO.phones[1].href,
     secondaryPhoneDisplay: HOTEL_INFO.phones[1].display,
-    email: "mahadikparth.studyjams25@gmail.com",
+    email: HOTEL_INFO.email,
     nights,
     referenceSummary: {
       fullName: data.fullName,

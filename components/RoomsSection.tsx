@@ -170,7 +170,7 @@ export function RoomsSection({
           </div>
 
           <p className="text-sm text-taupe-light max-w-sm leading-relaxed body-pretty">
-            Five distinct room categories, each designed for comfort,
+            Four distinct room categories, each designed for comfort,
             convenience, and a relaxed stay in Mumbai.
           </p>
         </div>

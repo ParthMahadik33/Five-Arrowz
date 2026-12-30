@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { HOTEL_INFO, type RoomCategory } from "@/lib/hotel-data";
@@ -20,15 +20,49 @@ export function RoomSelector({
   onEnquireRoom,
 }: RoomSelectorProps) {
   const selectedRoom = rooms[selectedIndex] ?? rooms[0];
+  const [photoIndex, setPhotoIndex] = useState(0);
   const touchStartX = useRef<number | null>(null);
 
-  const selectPrev = useCallback(() => {
+  const activePhotos =
+    selectedRoom?.images && selectedRoom.images.length > 0
+      ? selectedRoom.images
+      : selectedRoom
+        ? [selectedRoom.image]
+        : [];
+  const hasMultiplePhotos = activePhotos.length > 1;
+  const safePhotoIndex =
+    photoIndex < activePhotos.length ? photoIndex : 0;
+
+  // Reset to the lead photo whenever the visitor switches room categories
+  useEffect(() => {
+    setPhotoIndex(0);
+  }, [selectedIndex]);
+
+  const selectPrevRoom = useCallback(() => {
     onSelectIndex((selectedIndex - 1 + rooms.length) % rooms.length);
   }, [selectedIndex, rooms.length, onSelectIndex]);
 
-  const selectNext = useCallback(() => {
+  const selectNextRoom = useCallback(() => {
     onSelectIndex((selectedIndex + 1) % rooms.length);
   }, [selectedIndex, rooms.length, onSelectIndex]);
+
+  const showPrevPhoto = useCallback(() => {
+    if (activePhotos.length > 1) {
+      setPhotoIndex(
+        (prev) => (prev - 1 + activePhotos.length) % activePhotos.length
+      );
+    } else {
+      selectPrevRoom();
+    }
+  }, [activePhotos.length, selectPrevRoom]);
+
+  const showNextPhoto = useCallback(() => {
+    if (activePhotos.length > 1) {
+      setPhotoIndex((prev) => (prev + 1) % activePhotos.length);
+    } else {
+      selectNextRoom();
+    }
+  }, [activePhotos.length, selectNextRoom]);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0]?.clientX ?? null;
@@ -40,17 +74,17 @@ export function RoomSelector({
     const deltaX = endX - touchStartX.current;
     touchStartX.current = null;
     if (Math.abs(deltaX) < 40) return;
-    if (deltaX < 0) selectNext();
-    else selectPrev();
+    if (deltaX < 0) showNextPhoto();
+    else showPrevPhoto();
   };
 
   const handleKeyNavigation = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowDown" || e.key === "ArrowRight") {
       e.preventDefault();
-      selectNext();
+      selectNextRoom();
     } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
       e.preventDefault();
-      selectPrev();
+      selectPrevRoom();
     }
   };
 
@@ -60,26 +94,30 @@ export function RoomSelector({
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 xl:gap-10 items-start">
-      {/* LEFT: Large 4:3 Shared-Element Room Photograph (Swipeable on mobile) */}
+      {/* LEFT: Large 4:3 Actual Room Photograph Gallery (Swipeable on mobile) */}
       <div className="lg:col-span-5">
         <div
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
           className="rooms-shared-photo relative aspect-[4/3] w-full overflow-hidden rounded-[6px] bg-walnut-deep will-change-transform touch-pan-y"
         >
-          {rooms.map((room, index) => {
-            const isSelected = index === selectedIndex;
+          {activePhotos.map((src, idx) => {
+            const isCurrent = idx === safePhotoIndex;
             return (
               <Image
-                key={room.id}
-                src={room.image}
-                alt={room.imageAlt}
+                key={`${selectedRoom.id}-${src}`}
+                src={src}
+                alt={`${selectedRoom.imageAlt}${
+                  activePhotos.length > 1
+                    ? ` (Photo ${idx + 1} of ${activePhotos.length})`
+                    : ""
+                }`}
                 fill
                 sizes="(max-width: 1024px) 100vw, 42vw"
-                priority={index === 1}
+                priority={idx === 0}
                 className={cn(
                   "object-cover transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                  isSelected
+                  isCurrent
                     ? "opacity-100 scale-100"
                     : "opacity-0 scale-[1.03] pointer-events-none"
                 )}
@@ -90,32 +128,66 @@ export function RoomSelector({
           <div className="absolute left-3.5 bottom-3.5 sm:left-4 sm:bottom-4 z-10 flex items-center gap-2 sm:gap-2.5">
             <button
               type="button"
-              onClick={selectPrev}
-              aria-label="Previous room category"
+              onClick={showPrevPhoto}
+              aria-label={
+                hasMultiplePhotos
+                  ? `Previous ${selectedRoom.name} photograph`
+                  : "Previous room category"
+              }
               className="inline-flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-paper text-ink shadow-md transition-colors duration-200 hover:bg-cream cursor-pointer"
             >
               <ArrowLeft className="h-4 w-4" strokeWidth={2} />
             </button>
             <button
               type="button"
-              onClick={selectNext}
-              aria-label="Next room category"
+              onClick={showNextPhoto}
+              aria-label={
+                hasMultiplePhotos
+                  ? `Next ${selectedRoom.name} photograph`
+                  : "Next room category"
+              }
               className="inline-flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-paper text-ink shadow-md transition-colors duration-200 hover:bg-cream cursor-pointer"
             >
               <ArrowRight className="h-4 w-4" strokeWidth={2} />
             </button>
-            <span className="ml-1 font-sans text-xs font-semibold tracking-[0.08em] text-ivory-text drop-shadow-[0_1px_3px_rgba(0,0,0,0.65)]">
-              {selectedRoom.index} / 0{rooms.length}
+            <span className="ml-1 rounded-full bg-walnut-deep/65 px-2.5 py-1 backdrop-blur-xs font-sans text-xs font-semibold tracking-[0.08em] text-ivory-text">
+              {hasMultiplePhotos
+                ? `${String(safePhotoIndex + 1).padStart(2, "0")} / ${String(
+                    activePhotos.length
+                  ).padStart(2, "0")}`
+                : `${selectedRoom.index} / 0${rooms.length}`}
             </span>
           </div>
         </div>
 
-        <p className="mt-2.5 text-[11px] text-taupe-light/80">
-          Conceptual room preview inspired by Five Arrowz Hotel interiors.
-        </p>
+        {/* Subtle thumbnail pills when the selected room has multiple actual photos */}
+        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[11px] text-taupe-light/85">
+            Actual {selectedRoom.name} photograph — Five Arrowz Hotel.
+          </p>
+          {hasMultiplePhotos && (
+            <div className="flex items-center gap-1.5" role="group" aria-label={`${selectedRoom.name} photos`}>
+              {activePhotos.map((src, idx) => (
+                <button
+                  key={src}
+                  type="button"
+                  onClick={() => setPhotoIndex(idx)}
+                  aria-label={`View photo ${idx + 1} of ${selectedRoom.name}`}
+                  aria-current={idx === safePhotoIndex ? "true" : undefined}
+                  className={cn(
+                    "h-1.5 rounded-full transition-all duration-250 cursor-pointer",
+                    idx === safePhotoIndex
+                      ? "w-5 bg-rooms-cta"
+                      : "w-1.5 bg-ivory-text/40 hover:bg-ivory-text/70"
+                  )}
+                />
+              ))}
+            </div>
+          )}
+        </div>
       </div>
 
-      {/* MIDDLE: Five Selectable Room Categories */}
+      {/* MIDDLE: Four Selectable Room Categories */}
       <div
         role="tablist"
         aria-label="Choose a room category"

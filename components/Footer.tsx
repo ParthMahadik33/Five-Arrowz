@@ -212,7 +212,8 @@ export function Footer() {
         {/* Bottom Copyright & Legal Links */}
         <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-taupe-light/85">
           <p>
-            &copy; {currentYear} {HOTEL_INFO.name}. All rights reserved.
+            &copy; {currentYear} {HOTEL_INFO.name}. All rights reserved. Managed
+            by Touchwood Hospitalities.
           </p>
 
           <div className="flex items-center gap-4">
@@ -271,10 +272,10 @@ export function Footer() {
                 No payment card numbers are collected on this website. For
                 direct assistance, contact our 24-hours front desk at{" "}
                 <a
-                  href={HOTEL_INFO.phones[0].href}
+                  href={HOTEL_INFO.phones[1].href}
                   className="text-walnut-btn underline underline-offset-4"
                 >
-                  {HOTEL_INFO.phones[0].display}
+                  {HOTEL_INFO.phones[1].display}
                 </a>{" "}
                 or{" "}
                 <a

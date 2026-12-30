@@ -1,5 +1,5 @@
 import nodemailer from "nodemailer";
-import { HOTEL_INFO } from "@/lib/hotel-data";
+import { CANONICAL_PRODUCTION_URL, HOTEL_INFO } from "@/lib/hotel-data";
 import {
   calculateNights,
   formatDisplayDate,
@@ -7,7 +7,9 @@ import {
 } from "@/lib/booking";
 import type { BookingEnquiryInput } from "@/lib/validations";
 
-export const RESERVATIONS_RECIPIENT_EMAIL = "mahadikparth.studyjams25@gmail.com";
+export const RESERVATIONS_RECIPIENT_EMAIL = "hotelfivearrowz@gmail.com";
+const DEFAULT_VERIFIED_SENDER =
+  "Five Arrowz Hotel <enquiries@hotelfivearrowz.com>";
 
 export class EnquiryEmailError extends Error {
   readonly code: "NOT_CONFIGURED" | "DELIVERY_FAILED";
@@ -53,10 +55,7 @@ function getSenderEmail(provider: "resend" | "smtp"): string {
       `Five Arrowz Hotel <${process.env.SMTP_USER.trim()}>`
     );
   }
-  if (provider === "resend") {
-    return "Five Arrowz Hotel <onboarding@resend.dev>";
-  }
-  return "Five Arrowz Hotel <reservations@hotelfivearrowz.com>";
+  return DEFAULT_VERIFIED_SENDER;
 }
 
 export function buildEnquiryEmailContent(data: BookingEnquiryInput): {
@@ -77,6 +76,8 @@ export function buildEnquiryEmailContent(data: BookingEnquiryInput): {
   const safeName = sanitizeHeader(data.fullName);
   const safeRoom = sanitizeHeader(data.roomPreference);
   const safeMessage = data.message?.trim() ?? "";
+  const telHref = `tel:${data.phone.replace(/[^+\d]/g, "")}`;
+  const logoUrl = `${CANONICAL_PRODUCTION_URL}/assets/images/logo.png`;
 
   const subject = `New Stay Enquiry: ${safeRoom} (${checkInDisplay} – ${checkOutDisplay}) — ${safeName}`;
 
@@ -85,7 +86,7 @@ export function buildEnquiryEmailContent(data: BookingEnquiryInput): {
     `Notice: Website enquiry only — no room has been reserved or paid online.`,
     ``,
     `GUEST DETAILS`,
-    `Full Name: ${data.fullName}`,
+    `Guest Name: ${data.fullName}`,
     `Email Address: ${data.email}`,
     `Phone Number: ${data.phone}`,
     ``,
@@ -93,57 +94,78 @@ export function buildEnquiryEmailContent(data: BookingEnquiryInput): {
     `Check-in Date: ${checkInDisplay} (${data.checkIn})`,
     `Check-out Date: ${checkOutDisplay} (${data.checkOut})`,
     `Duration: ${nights} ${nights === 1 ? "night" : "nights"}`,
-    `Guests: ${guestSummary}`,
-    `Selected Room Category: ${data.roomPreference}`,
+    `Number of Guests: ${guestSummary}`,
+    `Room Preference: ${data.roomPreference}`,
     ``,
-    `ADDITIONAL MESSAGE`,
+    `MESSAGE`,
     safeMessage || "(None provided)",
     ``,
     `Submitted At (IST): ${submittedAtIst}`,
+    `Website: ${CANONICAL_PRODUCTION_URL}/`,
   ];
 
-  const row = (label: string, value: string) => `
+  const row = (label: string, valueHtml: string) => `
     <tr>
-      <td style="padding:10px 14px;border-bottom:1px solid #e6dacc;color:#6b5c4f;font-size:13px;width:190px;vertical-align:top;">${escapeHtml(label)}</td>
-      <td style="padding:10px 14px;border-bottom:1px solid #e6dacc;color:#2b1b12;font-size:14px;font-weight:500;">${escapeHtml(value)}</td>
+      <td style="padding:11px 16px;border-bottom:1px solid #eadfd2;color:#6e5e50;font-size:12.5px;font-weight:600;letter-spacing:0.03em;width:185px;vertical-align:top;">${escapeHtml(label)}</td>
+      <td style="padding:11px 16px;border-bottom:1px solid #eadfd2;color:#2b1b12;font-size:14px;font-weight:500;line-height:1.5;">${valueHtml}</td>
     </tr>`;
 
   const html = `<!doctype html>
 <html lang="en">
-  <body style="margin:0;padding:24px;background:#faf0e6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#2b1b12;">
+  <body style="margin:0;padding:24px 14px;background:#faf0e6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#2b1b12;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;margin:0 auto;background:#ffffff;border:1px solid #e2d4c5;border-radius:6px;overflow:hidden;">
       <tr>
-        <td style="background:#2b1b12;color:#faf0e6;padding:22px 24px;">
-          <p style="margin:0 0 4px;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#d6c3b0;">Five Arrowz Hotel · Mumbai</p>
-          <h1 style="margin:0;font-size:20px;font-weight:600;color:#faf0e6;">New Website Stay Enquiry</h1>
-        </td>
-      </tr>
-      <tr>
-        <td style="padding:18px 24px 8px;">
-          <p style="margin:0;padding:10px 14px;background:#faf0e6;border-left:3px solid #7d5a3b;font-size:12.5px;color:#4a3a2e;line-height:1.5;">
-            <strong>Enquiry Only:</strong> No room has been automatically reserved and no online payment was collected. Reply directly to this email or call the guest to confirm availability and applicable tariffs.
-          </p>
-        </td>
-      </tr>
-      <tr>
-        <td style="padding:12px 24px 20px;">
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
-            ${row("Guest Name", data.fullName)}
-            ${row("Email Address", data.email)}
-            ${row("Phone Number", data.phone)}
-            ${row("Check-in Date", `${checkInDisplay} (${data.checkIn})`)}
-            ${row("Check-out Date", `${checkOutDisplay} (${data.checkOut})`)}
-            ${row("Duration", `${nights} ${nights === 1 ? "night" : "nights"}`)}
-            ${row("Number of Guests", guestSummary)}
-            ${row("Selected Room Category", data.roomPreference)}
-            ${row("Additional Message", safeMessage || "None provided")}
-            ${row("Submitted (IST)", submittedAtIst)}
+        <td style="background:#2b1b12;color:#faf0e6;padding:24px 26px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+            <tr>
+              <td style="vertical-align:middle;">
+                <p style="margin:0 0 4px;font-size:10.5px;letter-spacing:0.18em;text-transform:uppercase;color:#c9ab81;font-weight:600;">Five Arrowz Hotel · Sakinaka, Mumbai</p>
+                <h1 style="margin:0;font-size:21px;font-weight:600;color:#faf0e6;line-height:1.25;">New Website Stay Enquiry</h1>
+              </td>
+              <td style="text-align:right;vertical-align:middle;width:84px;">
+                <img src="${logoUrl}" alt="Five Arrowz Hotel" width="68" height="54" style="display:block;margin-left:auto;height:46px;width:auto;object-fit:contain;" />
+              </td>
+            </tr>
           </table>
         </td>
       </tr>
       <tr>
-        <td style="padding:14px 24px;background:#f5ebe0;font-size:12px;color:#6b5c4f;">
-          Sent from https://www.hotelfivearrowz.com · Reply directly to respond to ${escapeHtml(data.email)}.
+        <td style="padding:18px 26px 6px;">
+          <p style="margin:0;padding:11px 14px;background:#faf0e6;border-left:3px solid #9a7b56;font-size:12.5px;color:#4a3a2e;line-height:1.55;">
+            <strong>Enquiry Only:</strong> No room has been automatically reserved and no online payment was collected. Hit <strong>Reply</strong> to email the guest directly at ${escapeHtml(data.email)} or call them to confirm availability and tariffs.
+          </p>
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:12px 26px 20px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border-top:1px solid #eadfd2;">
+            ${row("Guest Name", escapeHtml(data.fullName))}
+            ${row(
+              "Email Address",
+              `<a href="mailto:${escapeHtml(data.email)}" style="color:#5c3d28;text-decoration:underline;">${escapeHtml(data.email)}</a>`
+            )}
+            ${row(
+              "Phone Number",
+              `<a href="${escapeHtml(telHref)}" style="color:#5c3d28;text-decoration:none;font-weight:600;">${escapeHtml(data.phone)}</a>`
+            )}
+            ${row("Check-in Date", `${escapeHtml(checkInDisplay)} <span style="color:#6e5e50;font-size:12.5px;">(${escapeHtml(data.checkIn)})</span>`)}
+            ${row("Check-out Date", `${escapeHtml(checkOutDisplay)} <span style="color:#6e5e50;font-size:12.5px;">(${escapeHtml(data.checkOut)})</span>`)}
+            ${row("Stay Duration", `${nights} ${nights === 1 ? "night" : "nights"}`)}
+            ${row("Number of Guests", escapeHtml(guestSummary))}
+            ${row("Room Preference", escapeHtml(data.roomPreference))}
+            ${row(
+              "Additional Message",
+              safeMessage
+                ? escapeHtml(safeMessage).replace(/\n/g, "<br />")
+                : '<span style="color:#8a7b6e;font-weight:400;">None provided</span>'
+            )}
+            ${row("Submitted (IST)", escapeHtml(submittedAtIst))}
+          </table>
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:16px 26px;background:#f5ebe0;border-top:1px solid #e6dacc;font-size:12px;color:#6b5c4f;line-height:1.5;">
+          Sent securely from <a href="${CANONICAL_PRODUCTION_URL}/" style="color:#2b1b12;font-weight:600;text-decoration:none;">www.hotelfivearrowz.com</a> · ${escapeHtml(HOTEL_INFO.address)}
         </td>
       </tr>
     </table>
@@ -158,9 +180,10 @@ export function buildEnquiryEmailContent(data: BookingEnquiryInput): {
 }
 
 /**
- * Dispatches the stay enquiry via Resend (HTTPS API) or SMTP (nodemailer).
- * Throws `EnquiryEmailError` if no email provider is configured or delivery fails.
- * Never logs or exposes API keys or SMTP credentials.
+ * Dispatches the stay enquiry via Resend (transactional HTTPS API, recommended)
+ * or an optional transactional SMTP relay configured via environment variables.
+ * Never requires or exposes a Gmail account password.
+ * Throws `EnquiryEmailError` if unconfigured or rejected by the email provider.
  */
 export async function sendEnquiryEmail(
   data: BookingEnquiryInput
@@ -170,17 +193,19 @@ export async function sendEnquiryEmail(
   const { subject, text, html } = buildEnquiryEmailContent(data);
 
   const resendApiKey = process.env.RESEND_API_KEY?.trim();
+  const resendEndpoint =
+    process.env.RESEND_API_BASE_URL?.trim() || "https://api.resend.com";
   const smtpHost = process.env.SMTP_HOST?.trim();
   const smtpPortRaw = process.env.SMTP_PORT?.trim();
   const smtpUser = process.env.SMTP_USER?.trim();
   const smtpPass = process.env.SMTP_PASS?.trim();
 
-  // Provider 1: Resend HTTPS API (recommended for Vercel / Netlify / serverless)
+  // Provider 1 (Primary): Resend Transactional Email API
   if (resendApiKey) {
     const sender = getSenderEmail("resend");
     let response: Response;
     try {
-      response = await fetch("https://api.resend.com/emails", {
+      response = await fetch(`${resendEndpoint.replace(/\/+$/, "")}/emails`, {
         method: "POST",
         headers: {
           Authorization: `Bearer ${resendApiKey}`,
@@ -194,6 +219,7 @@ export async function sendEnquiryEmail(
           text,
           html,
         }),
+        signal: AbortSignal.timeout(10000),
       });
     } catch {
       throw new EnquiryEmailError(
@@ -227,12 +253,11 @@ export async function sendEnquiryEmail(
     };
   }
 
-  // Provider 2: Direct SMTP (Gmail App Password, Google Workspace, Zoho Mail, SES, cPanel)
+  // Provider 2 (Optional fallback): Transactional SMTP relay (SES, Postmark, Brevo, etc.)
   if (smtpHost && smtpUser && smtpPass) {
     const sender = getSenderEmail("smtp");
     const port = Number.parseInt(smtpPortRaw || "587", 10);
-    const secure =
-      process.env.SMTP_SECURE === "true" || port === 465;
+    const secure = process.env.SMTP_SECURE === "true" || port === 465;
 
     const transporter = nodemailer.createTransport({
       host: smtpHost,

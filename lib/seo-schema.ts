@@ -67,7 +67,7 @@ export function buildSiteKnowledgeGraphJsonLd() {
     logo: logoObject,
     telephone: HOTEL_INFO.phones[0].display,
     email: HOTEL_INFO.email,
-    priceRange: "₹3,999 - ₹7,499",
+    priceRange: "₹3,999 - ₹6,499",
     checkinTime: "12:00",
     checkoutTime: "11:00",
     currenciesAccepted: "INR",

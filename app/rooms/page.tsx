@@ -19,7 +19,7 @@ import {
 
 const ROOMS_TITLE = "Hotel Rooms in Mumbai | Five Arrowz Hotel";
 const ROOMS_DESCRIPTION =
-  "Explore five air-conditioned room categories at Five Arrowz Hotel in Sakinaka, Mumbai, from Arrowz Classic (₹3,999/-) to Royal Suite (₹7,499/-).";
+  "Explore four air-conditioned room categories at Five Arrowz Hotel in Sakinaka, Mumbai, from Arrowz Classic (₹3,999/-) to Arrowz Premium (₹6,499/-).";
 
 export const metadata: Metadata = {
   title: ROOMS_TITLE,
@@ -82,14 +82,14 @@ export default function RoomsGuidePage() {
           </h1>
           <p className="text-sm sm:text-base text-ink-muted leading-relaxed body-pretty">
             Five Arrowz Hotel on Andheri-Kurla Road, close to Mumbai
-            International Airport, offers five air-conditioned room categories
+            International Airport, offers four air-conditioned room categories
             ranging from{" "}
             <strong className="font-semibold text-ink">
               Arrowz Classic (₹3,999/-)
             </strong>{" "}
             to{" "}
             <strong className="font-semibold text-ink">
-              Arrowz Royal Suite (₹7,499/-)
+              Arrowz Premium (₹6,499/-)
             </strong>
             . Standard check-in is {HOTEL_INFO.checkIn}, check-out is{" "}
             {HOTEL_INFO.checkOut}, extra person tariff is{" "}
@@ -195,7 +195,7 @@ export default function RoomsGuidePage() {
                     />
                   </div>
                   <p className="mt-2 text-[11px] text-muted">
-                    Conceptual interior preview inspired by Five Arrowz Hotel.
+                    Actual {room.name} photograph — Five Arrowz Hotel, Mumbai.
                   </p>
                 </div>
 

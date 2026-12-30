@@ -133,7 +133,7 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  // 6. Send enquiry email to reservations@hotelfivearrowz.com via server-side provider
+  // 6. Send enquiry email to hotelfivearrowz@gmail.com via server-side transactional provider
   try {
     await sendEnquiryEmail(data);
     return NextResponse.json(

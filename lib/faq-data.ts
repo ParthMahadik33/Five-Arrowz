@@ -44,7 +44,7 @@ export const HOTEL_FAQS: ReadonlyArray<FaqEntry> = [
     id: "room-categories-tariffs",
     category: "rooms",
     question: "What are the room categories and tariffs at Five Arrowz Hotel?",
-    answer: `Five Arrowz Hotel offers five air-conditioned room categories: ${ROOM_CATEGORIES.map(
+    answer: `Five Arrowz Hotel offers four air-conditioned room categories: ${ROOM_CATEGORIES.map(
       (r) => `${r.name} (${r.tariff})`
     ).join(", ")}. Displayed amounts are from the hotel tariff board and taxes are applicable as per prevailing norms.`,
   },

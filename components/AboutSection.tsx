@@ -58,9 +58,9 @@ const WHY_CHOOSE_ITEMS = [
   },
   {
     index: "03",
-    title: "Five Air-Conditioned Room Categories",
+    title: "Four Air-Conditioned Room Categories",
     description:
-      "Well-appointed rooms from Arrowz Classic (₹3,999/-) to Arrowz Royal Suite (₹7,499/-) with free Wi-Fi, hot & cold water, and daily housekeeping.",
+      "Well-appointed rooms from Arrowz Classic (₹3,999/-) to Arrowz Premium (₹6,499/-) with free Wi-Fi, hot & cold water, and daily housekeeping.",
   },
   {
     index: "04",
