@@ -7,7 +7,7 @@ import {
 } from "@/lib/booking";
 import type { BookingEnquiryInput } from "@/lib/validations";
 
-export const RESERVATIONS_RECIPIENT_EMAIL = "reservations@hotelfivearrowz.com";
+export const RESERVATIONS_RECIPIENT_EMAIL = "mahadikparth.studyjams25@gmail.com";
 
 export class EnquiryEmailError extends Error {
   readonly code: "NOT_CONFIGURED" | "DELIVERY_FAILED";
@@ -45,10 +45,18 @@ function getRecipientEmail(): string {
   return configured || RESERVATIONS_RECIPIENT_EMAIL;
 }
 
-function getSenderEmail(): string {
+function getSenderEmail(provider: "resend" | "smtp"): string {
   const configured = process.env.ENQUIRY_FROM_EMAIL?.trim();
   if (configured) return sanitizeHeader(configured);
-  return `Five Arrowz Hotel Website <reservations@hotelfivearrowz.com>`;
+  if (provider === "smtp" && process.env.SMTP_USER?.trim()) {
+    return sanitizeHeader(
+      `Five Arrowz Hotel <${process.env.SMTP_USER.trim()}>`
+    );
+  }
+  if (provider === "resend") {
+    return "Five Arrowz Hotel <onboarding@resend.dev>";
+  }
+  return "Five Arrowz Hotel <reservations@hotelfivearrowz.com>";
 }
 
 export function buildEnquiryEmailContent(data: BookingEnquiryInput): {
@@ -158,7 +166,6 @@ export async function sendEnquiryEmail(
   data: BookingEnquiryInput
 ): Promise<EnquiryDeliveryResult> {
   const recipient = getRecipientEmail();
-  const sender = getSenderEmail();
   const replyTo = sanitizeHeader(data.email);
   const { subject, text, html } = buildEnquiryEmailContent(data);
 
@@ -170,6 +177,7 @@ export async function sendEnquiryEmail(
 
   // Provider 1: Resend HTTPS API (recommended for Vercel / Netlify / serverless)
   if (resendApiKey) {
+    const sender = getSenderEmail("resend");
     let response: Response;
     try {
       response = await fetch("https://api.resend.com/emails", {
@@ -219,8 +227,9 @@ export async function sendEnquiryEmail(
     };
   }
 
-  // Provider 2: Direct SMTP (Google Workspace, Zoho Mail, Amazon SES, cPanel, etc.)
+  // Provider 2: Direct SMTP (Gmail App Password, Google Workspace, Zoho Mail, SES, cPanel)
   if (smtpHost && smtpUser && smtpPass) {
+    const sender = getSenderEmail("smtp");
     const port = Number.parseInt(smtpPortRaw || "587", 10);
     const secure =
       process.env.SMTP_SECURE === "true" || port === 465;

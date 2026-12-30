@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import { HomeClient } from "@/components/HomeClient";
+import { SITE_URL } from "@/lib/hotel-data";
 import { buildSiteKnowledgeGraphJsonLd } from "@/lib/seo-schema";
 
 export const metadata: Metadata = {
   alternates: {
-    canonical: "/",
+    canonical: `${SITE_URL}/`,
+  },
+  openGraph: {
+    url: `${SITE_URL}/`,
   },
 };
 

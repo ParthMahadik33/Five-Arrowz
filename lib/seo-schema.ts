@@ -44,7 +44,7 @@ export function buildSiteKnowledgeGraphJsonLd() {
     name: HOTEL_INFO.name,
     description:
       "Five Arrowz Hotel on Andheri-Kurla Road, Sakinaka, Mumbai offers comfortable air-conditioned rooms close to Mumbai International Airport, BKC, Juhu Beach, and Marol Metro, Aqua Line (Airport Metro), and Sakinaka Metro Line connectivity.",
-    url: SITE_URL,
+    url: `${SITE_URL}/`,
     image:
       actualHotelImages.length > 0
         ? actualHotelImages
@@ -115,7 +115,7 @@ export function buildSiteKnowledgeGraphJsonLd() {
         "@type": "WebSite",
         "@id": WEBSITE_ENTITY_ID,
         name: HOTEL_INFO.name,
-        url: SITE_URL,
+        url: `${SITE_URL}/`,
         publisher: { "@id": HOTEL_ENTITY_ID },
         inLanguage: "en-IN",
       },
@@ -133,7 +133,7 @@ export function buildBreadcrumbJsonLd(
       "@type": "ListItem",
       position: idx + 1,
       name: crumb.name,
-      item: crumb.path === "/" ? SITE_URL : `${SITE_URL}${crumb.path}`,
+      item: crumb.path === "/" ? `${SITE_URL}/` : `${SITE_URL}${crumb.path}`,
     })),
   };
 }

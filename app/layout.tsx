@@ -51,7 +51,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: SITE_URL,
+    url: `${SITE_URL}/`,
     siteName: HOTEL_INFO.name,
     title: "Five Arrowz Hotel, Mumbai — Close to International Airport",
     description:

@@ -187,7 +187,7 @@ export async function submitBookingEnquiry(
     summaryText
   )}`;
   const subject = `Room Enquiry: ${data.roomPreference} (${data.checkIn} to ${data.checkOut}) — ${data.fullName}`;
-  const mailtoUrl = `mailto:reservations@hotelfivearrowz.com?subject=${encodeURIComponent(
+  const mailtoUrl = `mailto:mahadikparth.studyjams25@gmail.com?subject=${encodeURIComponent(
     subject
   )}&body=${encodeURIComponent(summaryText)}`;
 
@@ -222,7 +222,7 @@ export async function submitBookingEnquiry(
     primaryPhoneDisplay: HOTEL_INFO.phones[0].display,
     secondaryPhoneHref: HOTEL_INFO.phones[1].href,
     secondaryPhoneDisplay: HOTEL_INFO.phones[1].display,
-    email: "reservations@hotelfivearrowz.com",
+    email: "mahadikparth.studyjams25@gmail.com",
     nights,
     referenceSummary: {
       fullName: data.fullName,
